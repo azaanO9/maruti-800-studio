@@ -1,0 +1,1316 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Maruti Suzuki 800 · Interactive 3D Studio</title>
+<meta name="description" content="Explore the Maruti 800 Type 3 in 3D. Open the doors, separate the parts, inspect the F8D and drive on the test track.">
+<meta property="og:image" content="https://azaano9.github.io/maruti-800-studio/trailer/poster.jpg">
+<meta name="theme-color" content="#111617">
+<link rel="icon" href="icon.svg">
+<style>:root {
+  --lime: #c5f45b;
+  --bg: #141919;
+  --muted: #a2aeae;
+  --edge: #ffffff1b;
+  --soft: #ffffff0c;
+  --panel: 286px;
+  --gap: 24px;
+  --head: 68px;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  min-height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 38% 43%, #eef1f1 0%, #d7ddde 42%, transparent 74%),
+    linear-gradient(168deg, #aab6bd, #c7d1d6 55%, #8d999e);
+  color: #f7f9f8;
+  font:
+    13px/1.4 'Segoe UI',
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body[data-light='Sunset'] {
+  background: linear-gradient(#b37662, #ffddbb 47%, #ab8170);
+}
+body[data-light='Night'],
+body[data-light='Beams'] {
+  background: linear-gradient(#101519, #384657 47%, #0f151f);
+}
+body[data-light='Yard'] {
+  background: #99b1c1;
+}
+body:not(.driving) .drive,
+body.driving .studio,
+body.hide :is(aside, footer, #hint, #meter, #pad, #brand, #nav, #reset, #readout, #cut, #present, #caption),
+body.tour :is(header, aside, footer, #caption, #hint, #cut, #probe),
+[hidden] {
+  display: none !important;
+}
+canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+button,
+select,
+nav {
+  background: var(--soft);
+  border: 1px solid #ffffff0b;
+  border-radius: 7px;
+}
+button,
+select {
+  font-weight: 550;
+  white-space: nowrap;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+button > * {
+  pointer-events: none;
+}
+button:hover,
+select:hover {
+  background: #ffffff18;
+  border-color: #ffffff24;
+}
+button:active {
+  transform: translateY(1px);
+}
+button.on,
+#present,
+#go {
+  background: var(--lime);
+  color: #151b10;
+  border-color: transparent;
+}
+button.on:hover,
+#present:hover,
+#go:hover {
+  background: #d7ff80;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #a4cd50;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.5;
+}
+.icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex: none;
+}
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-color: #ffffff21;
+  background: #252b2c;
+}
+option {
+  color: #eee;
+  background: #222828;
+}
+header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--head);
+  padding: 0 var(--gap);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111617;
+  border-bottom: 1px solid #ffffff1b;
+  z-index: 4;
+}
+#brand,
+#actions,
+.row,
+nav,
+footer,
+.panelhead,
+.heading,
+#choose,
+.cap,
+label,
+#meter,
+#pad,
+#cut {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#brand {
+  gap: 16px;
+  white-space: nowrap;
+}
+h1,
+#load strong {
+  font:
+    italic 1000 39px/0.95 'Arial Black',
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  letter-spacing: -3px;
+  margin: 0;
+  color: var(--lime);
+  transform: skewX(-6deg);
+  padding-right: 4px;
+}
+#brand div {
+  border-left: 1px solid #ffffff2e;
+  padding-left: 15px;
+  line-height: 1.28;
+}
+#brand b {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+}
+#brand small,
+.cap,
+#viewnumber,
+#chapter,
+#meter small {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 650;
+  letter-spacing: 1.36px;
+  text-transform: uppercase;
+}
+#nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #070b0c88;
+  border-color: #ffffff1b;
+  padding: 4px;
+  border-radius: 10px;
+  gap: 3px;
+}
+#nav button {
+  color: #b6c1c1;
+  background: transparent;
+  gap: 8px;
+  padding: 8px 17px;
+  border: none;
+}
+#nav button.on {
+  background: #2c3535;
+  color: var(--lime);
+  box-shadow: inset 0 0 0 1px #ffffff0e;
+}
+#nav button:hover {
+  color: #fff;
+}
+#actions button {
+  height: 35px;
+}
+#reset,
+#hide,
+#collapse {
+  padding: 8px;
+  color: #d5dcdc;
+}
+#actions #present {
+  padding: 0 15px;
+  margin-left: 6px;
+}
+body.hide header {
+  height: auto;
+  width: auto;
+  left: auto;
+  top: 14px;
+  background: none;
+  border: 0;
+  opacity: 0.42;
+}
+body.hide header:hover {
+  opacity: 1;
+}
+body.hide #hide {
+  background: #111819d9;
+}
+aside,
+#views,
+#measure,
+#cut,
+#meter,
+#pad,
+#readout > div,
+#probe,
+#story,
+#leave {
+  position: absolute;
+  background: linear-gradient(155deg, #1a2021fa, #101415fc);
+  border: 1px solid #ffffff20;
+  border-radius: 16px;
+  box-shadow:
+    0 13px 40px -9px #0b181d35,
+    0 2px 5px #0b192018;
+  color: #f4f6f6;
+}
+aside {
+  width: var(--panel);
+  right: var(--gap);
+  top: calc(var(--head) + 20px);
+  max-height: calc(100dvh - var(--head) - 40px);
+  padding: 0 18px 14px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4b5555 transparent;
+}
+.panelhead {
+  height: 53px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  margin: 0 0 14px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #191f20;
+}
+.heading {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: -0.27px;
+  font-weight: 650;
+  gap: 10px;
+}
+.heading .icon {
+  color: var(--lime);
+  width: 18px;
+  height: 18px;
+}
+#collapse {
+  border: 0;
+  background: transparent;
+  margin-right: -7px;
+}
+#collapse:hover {
+  color: var(--lime);
+}
+.compact #toolbody {
+  display: none;
+}
+#tools.compact {
+  padding-bottom: 0;
+}
+.compact .panelhead {
+  margin-bottom: 0;
+  border: 0;
+}
+.compact #collapse {
+  transform: rotate(180deg);
+}
+.cap,
+label {
+  justify-content: space-between;
+}
+.cap {
+  line-height: 16px;
+  margin-bottom: 8px;
+}
+#openall,
+#paintName {
+  font-size: 11px;
+  letter-spacing: 0;
+  font-weight: 500;
+  text-transform: none;
+}
+#openall {
+  padding: 0;
+  background: none;
+  color: var(--lime);
+  border: none;
+}
+#paintName {
+  color: #dadfdd;
+}
+#choose {
+  gap: 7px;
+}
+#component {
+  flex: 1;
+  height: 37px;
+}
+#explode {
+  width: 38px;
+  height: 37px;
+  color: var(--lime);
+  border-color: #c5f45b32;
+  background: #c5f45b0e;
+}
+#explode:hover,
+#explode.on {
+  color: #111;
+  background: var(--lime);
+}
+#explode .icon {
+  width: 20px;
+  height: 20px;
+}
+#info,
+#tips,
+details {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #b3c1c2;
+}
+details {
+  margin-top: 10px;
+}
+summary {
+  cursor: pointer;
+}
+#credits {
+  font-size: 10px;
+  color: #a2aeae;
+}
+#credits a {
+  color: var(--lime);
+}
+#restore {
+  flex: 2;
+}
+aside .row {
+  flex-wrap: wrap;
+}
+aside .row button {
+  flex: 1;
+  font-size: 11.5px;
+  padding: 8px 4px;
+}
+aside .row + .row {
+  margin-top: 9px;
+}
+hr {
+  height: 1px;
+  margin: 14px 0;
+  background: var(--edge);
+  border: none;
+}
+#modes,
+#cameras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+#modes button {
+  height: 33px;
+  font-size: 11.5px;
+  gap: 5px;
+}
+#modes .icon {
+  width: 14px;
+  height: 14px;
+}
+#closures {
+  position: relative;
+  margin: 0 0 7px;
+}
+#parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 72px;
+}
+#parts button {
+  font-size: 11.5px;
+  height: 30px;
+  padding: 0 5px;
+}
+#parts button:nth-child(5) {
+  order: -1;
+  grid-column: 1;
+}
+#parts button:nth-child(6) {
+  order: -1;
+  grid-column: 2;
+}
+#diagram {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #94a4a6;
+}
+#diagram svg {
+  width: 62px;
+  height: 106px;
+}
+#diagram path.active {
+  fill: var(--lime);
+  stroke: var(--lime);
+}
+#tools #windows {
+  padding: 6px;
+}
+label {
+  font-weight: 500;
+  font-size: 12px;
+  margin: 11px 0 5px;
+}
+output,
+#gear,
+#speed {
+  font: 600 12px var(--mono);
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+input[type='range'] {
+  display: block;
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 14px;
+  background: none;
+  accent-color: var(--lime);
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--lime) var(--value, 50%), #424a4b var(--value, 50%));
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  border: 2px solid #212727;
+  width: 15px;
+  height: 15px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px #ffffff24;
+}
+#paint {
+  justify-content: space-between;
+  padding: 2px 3px 4px;
+}
+#paint button,
+#color {
+  position: relative;
+  flex: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid #ffffff33;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 2px 4px #0002;
+}
+#paint button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #fff4, transparent 49%, #0002 50%, transparent);
+}
+#paint button.on {
+  outline: 1.5px solid var(--lime);
+  outline-offset: 3px;
+}
+#color {
+  background: conic-gradient(#f87171, #f6db72, #87d983, #55c3d0, #9383ec, #df75ac, #f87171);
+}
+#color::-webkit-color-swatch-wrapper {
+  padding: 5px;
+}
+#color::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+#caption {
+  position: absolute;
+  left: calc(var(--gap) + 8px);
+  top: calc(var(--head) + 31px);
+  color: #172025;
+  pointer-events: none;
+  text-shadow: 0 1px 5px #ffffff38;
+}
+#viewnumber {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 11px var(--mono);
+  letter-spacing: 1.45px;
+  color: inherit;
+  opacity: 0.75;
+}
+#viewnumber:before {
+  content: '';
+  width: 23px;
+  height: 2px;
+  background: currentColor;
+}
+#viewname {
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 5px 0 12px;
+  letter-spacing: -0.85px;
+}
+#turn {
+  pointer-events: auto;
+  gap: 6px;
+  font-size: 11px;
+  background: #f3f6f577;
+  color: #182123;
+  border: 1px solid #202b2c26;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+#turn:hover,
+#turn.on {
+  background: var(--bg);
+  color: var(--lime);
+}
+body:is([data-light='Night'], [data-light='Beams']) #caption {
+  color: white;
+  text-shadow: none;
+}
+body[data-view='detail'] #caption,
+body:has(#measure.on) #caption {
+  display: none;
+}
+footer {
+  position: absolute;
+  bottom: 38px;
+  left: 0;
+  right: calc(var(--panel) + var(--gap));
+  margin: auto;
+  max-width: calc(100% - var(--panel) - 2 * var(--gap));
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+}
+#views,
+#measure {
+  pointer-events: auto;
+  position: static;
+  padding: 5px;
+  display: flex;
+  gap: 2px;
+  overflow: auto;
+  scrollbar-width: none;
+  border-radius: 13px;
+}
+#views button,
+#measure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 11px;
+  gap: 4px;
+}
+#views button {
+  flex: 1 0 54px;
+  background: transparent;
+  border: none;
+  color: #d6dfdf;
+  padding: 6px 7px;
+}
+#views button.on,
+#measure.on {
+  color: #19210d;
+  background: var(--lime);
+}
+#views button:hover:not(.on),
+#measure:hover:not(.on) {
+  background: #343d3e;
+  color: white;
+}
+#views .icon,
+#measure .icon {
+  width: 22px;
+  height: 19px;
+}
+#measure {
+  padding: 10px 13px;
+  flex: none;
+  border-radius: 13px;
+}
+#hint {
+  position: absolute;
+  bottom: 11px;
+  left: 0;
+  right: calc(var(--panel) + var(--gap));
+  text-align: center;
+  font-size: 11.5px;
+  color: #253237;
+  pointer-events: none;
+  font-weight: 500;
+}
+body:is([data-light='Night'], [data-light='Beams'], .driving) #hint {
+  color: white;
+  text-shadow: 0 1px 4px #111b23;
+}
+#dimensions {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  pointer-events: none;
+}
+#cut {
+  bottom: 115px;
+  left: calc((100% - var(--panel)) / 2);
+  transform: translateX(-50%);
+  width: 335px;
+  gap: 14px;
+  padding: 10px 13px;
+}
+#probe {
+  pointer-events: none;
+  left: 24px;
+  top: 90px;
+  font-size: 12px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+  padding: 10px 15px;
+}
+#meter {
+  bottom: 38px;
+  left: 24px;
+  gap: 21px;
+  padding: 12px 20px;
+  font-variant-numeric: tabular-nums;
+}
+#meter strong {
+  font-weight: 600;
+  font-size: 26px;
+  display: block;
+  line-height: 1.3;
+}
+#pad {
+  left: calc((100% - var(--panel)) / 2 + 40px);
+  transform: translateX(-50%);
+  bottom: 40px;
+  touch-action: none;
+  padding: 6px;
+}
+#pad button {
+  font-size: 17px;
+  user-select: none;
+  touch-action: none;
+}
+#drivepanel .row {
+  margin-top: 9px;
+}
+#drivepanel #go {
+  font-size: 13px;
+}
+#drivepanel hr {
+  margin: 12px 0;
+}
+#drivepanel #tips {
+  margin: 11px 0 0;
+}
+#readout {
+  position: absolute;
+  top: calc(var(--head) + 20px);
+  left: var(--gap);
+  width: 205px;
+  pointer-events: none;
+}
+#readout > div {
+  position: static;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+}
+#failure .cap {
+  color: #ffb879;
+}
+#damage {
+  font-size: 12px;
+  line-height: 1.58;
+}
+.wheel {
+  display: flex;
+  align-items: center;
+  font: 12px var(--mono);
+  justify-content: space-between;
+  gap: 6px;
+  margin: 7px 0;
+}
+.wheel span {
+  display: block;
+  width: 96px;
+  height: 4px;
+  background: #ffffff30;
+  border-radius: 5px;
+}
+.wheel i {
+  display: block;
+  width: 4px;
+  height: 12px;
+  background: var(--lime);
+  margin: -4px auto;
+  border-radius: 2px;
+}
+.wheel output {
+  width: 36px;
+  text-align: right;
+}
+#peaks {
+  font-size: 14px;
+}
+.wheel + .cap {
+  margin-top: 14px;
+}
+#load {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #15191a;
+  z-index: 10;
+}
+#load strong {
+  font-size: 76px;
+}
+#load div div {
+  margin: 18px 0;
+  color: #ccd5d4;
+  font-weight: 500;
+}
+#load i {
+  background: #ffffff19;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 190px;
+  height: 3px;
+}
+#load i:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: var(--lime);
+  animation: slide 1.25s ease-in-out infinite alternate;
+}
+@keyframes slide {
+  to {
+    transform: translateX(150%);
+  }
+}
+#story {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  width: min(610px, 94%);
+  padding: 15px 22px 13px;
+}
+#chapter {
+  font: 600 10px var(--mono);
+  letter-spacing: 1.45px;
+  color: var(--lime);
+}
+#headline {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+  margin: 2px 0;
+  line-height: 1.25;
+}
+#copy {
+  font-size: 13px;
+  color: #c6cfcc;
+  margin: 4px 0 11px;
+}
+#storybar,
+#timeline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#storybar button {
+  background: none;
+  border: none;
+  padding: 5px;
+}
+#storybar button:hover {
+  color: var(--lime);
+}
+#storybar #play {
+  background: var(--lime);
+  color: #172216;
+}
+#timeline {
+  flex: 1;
+  margin-left: 8px;
+}
+#timeline button {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  padding: 0;
+}
+#timeline button:before,
+#timeline button:after {
+  content: '';
+  display: block;
+  height: 3px;
+  background: #ffffff30;
+  width: 100%;
+  position: absolute;
+  border-radius: 4px;
+  left: 0;
+}
+#timeline button:after {
+  background: var(--lime);
+  width: var(--progress, 0%);
+}
+#timeline button:hover:before {
+  background: #ffffff87;
+}
+#leave {
+  right: 24px;
+  top: 24px;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+@media (max-width: 1130px) {
+  :root {
+    --panel: 244px;
+    --gap: 14px;
+    --head: 61px;
+  }
+  #brand {
+    gap: 10px;
+  }
+  #brand div {
+    padding-left: 10px;
+  }
+  #brand b {
+    font-size: 11px;
+  }
+  h1 {
+    font-size: 33px;
+  }
+  #nav button {
+    padding: 8px 11px;
+  }
+  aside {
+    padding: 0 13px 12px;
+  }
+  #views button {
+    flex-basis: 47px;
+    padding: 6px 5px;
+  }
+  #meter {
+    gap: 12px;
+    left: 12px;
+    padding: 9px;
+  }
+  #meter strong {
+    font-size: 22px;
+  }
+  #pad button {
+    padding: 7px;
+  }
+  #caption {
+    top: 78px;
+  }
+  #viewname {
+    font-size: 20px;
+  }
+  #drivepanel .row button {
+    font-size: 11px;
+  }
+}
+@media (max-height: 860px) {
+  :root {
+    --head: 58px;
+  }
+  aside {
+    top: calc(var(--head) + 12px);
+    max-height: calc(100dvh - var(--head) - 24px);
+    padding-bottom: 9px;
+  }
+  .panelhead {
+    height: 43px;
+    margin-bottom: 9px;
+  }
+  hr {
+    margin: 9px 0;
+  }
+  .cap {
+    margin-bottom: 6px;
+  }
+  #parts button,
+  #tools #windows,
+  #modes button,
+  aside .row button {
+    height: 28px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  #diagram svg {
+    height: 95px;
+  }
+  #tools label {
+    margin: 8px 0 3px;
+  }
+  #tools #component,
+  #explode {
+    height: 33px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  aside .row + .row,
+  #credits {
+    margin-top: 6px;
+  }
+  #caption {
+    top: calc(var(--head) + 18px);
+  }
+  footer {
+    bottom: 31px;
+  }
+  #hint {
+    bottom: 7px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --gap: 10px;
+    --panel: 0px;
+    --head: 54px;
+  }
+  #brand div,
+  #hint,
+  #actions button span,
+  #nav .icon,
+  #caption {
+    display: none;
+  }
+  #brand h1 {
+    font-size: 26px;
+  }
+  #actions #hide {
+    font-size: 0;
+  }
+  #nav {
+    left: 43%;
+    padding: 3px;
+  }
+  #nav button {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  #actions {
+    gap: 3px;
+  }
+  #actions button,
+  #actions #present {
+    height: 30px;
+    width: 30px;
+    padding: 0;
+    margin: 0;
+  }
+  aside {
+    top: auto;
+    bottom: 71px;
+    right: 10px;
+    width: calc(100% - 20px);
+    max-height: 27dvh;
+    padding: 0 13px 10px;
+  }
+  #drivepanel {
+    bottom: 62px;
+  }
+  .panelhead {
+    height: 38px;
+    margin-bottom: 7px;
+  }
+  .heading {
+    font-size: 13px;
+  }
+  #meter {
+    top: 64px;
+    bottom: auto;
+    left: 10px;
+    padding: 6px;
+    gap: 10px;
+  }
+  #meter strong {
+    font-size: 18px;
+  }
+  #meter small {
+    font-size: 9px;
+  }
+  footer {
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+    max-width: 100%;
+  }
+  #views,
+  #measure {
+    padding: 4px;
+    border-radius: 10px;
+  }
+  #views button,
+  #measure {
+    font-size: 10px;
+    gap: 2px;
+  }
+  #measure {
+    padding: 9px 6px;
+  }
+  #views button {
+    padding: 5px 4px;
+    flex-basis: 44px;
+  }
+  #views .icon,
+  #measure .icon {
+    height: 18px;
+  }
+  #pad {
+    left: 50%;
+    bottom: 8px;
+  }
+  #pad button {
+    padding: 7px 12px;
+  }
+  #readout {
+    top: 119px;
+    left: 10px;
+    transform: scale(0.78);
+    transform-origin: top left;
+  }
+  #probe {
+    left: 8px;
+    top: 63px;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+  #cut {
+    bottom: calc(27dvh + 82px);
+    left: 50%;
+    width: 300px;
+  }
+  #story {
+    bottom: 10px;
+    padding: 13px 15px;
+  }
+  #headline {
+    font-size: 18px;
+  }
+  #copy {
+    font-size: 12px;
+  }
+  #leave {
+    right: 12px;
+    top: 12px;
+  }
+}
+@media (max-width: 370px) {
+  #nav button {
+    padding: 7px 5px;
+  }
+  #brand h1 {
+    font-size: 22px;
+  }
+  #nav {
+    left: 42%;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #meter,
+  #readout {
+    transform: scale(0.69);
+    transform-origin: top left;
+  }
+  #readout {
+    top: 102px;
+  }
+  #story {
+    bottom: 6px;
+    padding: 10px 14px;
+  }
+  #chapter,
+  #copy {
+    display: none;
+  }
+  #headline {
+    font-size: 15px;
+  }
+  #caption,
+  #hint {
+    display: none;
+  }
+  #tools,
+  #drivepanel {
+    max-height: calc(100dvh - 132px);
+    width: 224px;
+    top: calc(var(--head) + 6px);
+  }
+  #pad {
+    bottom: 8px;
+  }
+  footer {
+    bottom: 6px;
+  }
+}
+
+#diagram path[id] {
+  pointer-events: all;
+  cursor: pointer;
+}
+#diagram path[id]:hover,
+#diagram path.hovering {
+  fill: #c5f45b70;
+  stroke: var(--lime);
+}
+#parts button.hovering {
+  border-color: var(--lime);
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  #drivepanel {
+    max-height: 31dvh;
+  }
+}
+@media (max-width: 480px) {
+  #viewname {
+    font-size: 17px;
+  }
+}
+#drivepanel .row:has(#rails) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1130px) {
+  #drivepanel #cameras button {
+    font-size: 10.5px;
+    padding-inline: 2px;
+  }
+}
+</style>
+<style>
+#film{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ffffff21;border-radius:7px;text-decoration:none;color:#ecf4ee;height:35px;padding:0 12px;font-weight:600;font-size:12px}
+#film:hover,#film:focus-visible{background:#ffffff1a;color:var(--lime)}
+body.hide #film{display:none}
+#load i{margin:auto}
+#load a{color:var(--lime);text-decoration:none;margin:0 8px}
+#load a:hover{text-decoration:underline}
+#load #status{padding:0 15px;max-width:490px}
+@media(max-width:990px){#film span{display:none}#film{padding:0;width:35px}}
+@media(max-width:850px){#actions #reset span,#actions #hide span{display:none}}
+@media(max-width:800px){#film{height:30px;width:30px}body:not(.hide) #nav{position:static;transform:none}}
+@media(max-width:365px){#actions{gap:2px}#actions #hide{display:none}body.hide #actions #hide{display:flex}}
+</style><body>
+<header>
+<section id=brand><h1>800</h1><div><b>MARUTI SUZUKI</b><br><small>TYPE 3 &nbsp; / &nbsp; 796 CC</small></div></section>
+<nav id=nav><button id=showroom class=on>Showroom</button><button id=track>Test track</button></nav>
+<div id=actions>
+ <a id="film" href="trailer/" aria-label="Watch trailer" title="Watch trailer">
+ <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Trailer</span></a>
+<button id=reset title="Reset vehicle" aria-label="Reset">Reset</button>
+<button id=hide title="Hide controls · H" aria-label="Hide UI">Hide UI</button>
+<button class=studio id=present title="Guided presentation">Present</button>
+</div></header>
+<div class=studio id=caption><div id=viewnumber>CAMERA &nbsp; 01 / 11</div><div id=viewname>Front three-quarter</div>
+<button id=turn title="Toggle the turntable">Auto orbit</button></div>
+<div id=showcase hidden>
+  <button id=leave aria-label="Exit presentation">Exit</button>
+  <div id=story>
+    <div id=chapter></div><h2 id=headline></h2><p id=copy></p>
+    <div id=storybar><button aria-label="Previous chapter" id=prev></button><button id=play aria-label="Pause presentation"></button><button aria-label="Next chapter" id=next></button><div id=timeline></div></div>
+  </div>
+</div>
+<aside class=studio id=tools>
+<div class=panelhead><div class=heading id=inspector>Vehicle inspector</div><button id=collapse type=button aria-label="Collapse inspector" title="Collapse inspector"></button></div>
+<div id=toolbody>
+<div class=cap>Components</div><div id=choose><select aria-label="Inspect component" id=component><option value="">Whole vehicle</option></select><button id=explode aria-label="Exploded vehicle" title="Exploded vehicle"></button></div>
+<div id=explode-controls hidden><div id=space-wrap><label for=spread>Separation<output id=gap>0%</output></label><input type=range id=spread min=0 max=100 value=0></div>
+<div id=travel-wrap hidden><label for=travel>Wheel travel<output id=stroke>0 mm</output></label><input type=range id=travel min=-60 max=85 value=0></div>
+<div id=survey hidden><select id=datum aria-label="Body service dimensions" style="width:100%;background:#27302d;color:#e8eee9;border:1px solid #37423e;padding:8px;border-radius:6px;margin-top:9px"></select><p id=reading style="font-size:11px"></p></div><button id=loose hidden style="width:100%;margin:5px 0">Individual parts</button><div id=memberbox hidden><button id=single style="width:100%">Isolate part</button></div><p id=info></p><div class=row><button id=restore>Whole vehicle</button><button id=refit>Fit</button></div></div><hr>
+<div class=cap>Surface</div><div class=row id=modes></div><hr>
+<div id=access><div class=cap>Access <button id=openall>Open all</button></div><div id=closures>
+<div id=diagram aria-hidden="true">
+<svg viewBox="0 0 76 134" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+ <path fill="#2a3234" d="M18 4Q38 0 58 4Q66 5 67 17L69 108Q69 126 60 130Q38 133 16 130Q7 126 7 108L9 17Q10 5 18 4Z"/>
+ <path id=d4 fill="#424d50" d="M12 28L14 11Q38 7 62 11L64 28Q38 23 12 28Z"/>
+ <path fill="#101619" d="M12 31Q38 24 64 31L58 47Q38 44 18 47ZM19 108H57L62 120Q38 123 14 120Z"/>
+ <path stroke="#5a6769" d="M20 51Q38 49 56 51V105H20Z"/>
+ <path id=d0 d="M10 34L16 49V73H9Z"/><path id=d1 d="M66 34L60 49V73H67Z"/>
+ <path id=d2 d="M9 76H16V106L9 112Z"/><path id=d3 d="M67 76H60V106L67 112Z"/>
+ <path id=d5 d="M14 124Q38 127 62 124L58 129H18Z"/>
+ <path d="M9 40L2 42V46L9 45M67 40L74 42V46L67 45M23 6H16L13 9M53 6H60L63 9M11 116V121L14 125M65 116V121L62 125"/>
+</svg></div>
+<div id=parts></div></div>
+<div class=row><button id=windows>Front windows ↓</button></div><label>Steering<output id=deg>0°</output></label><input aria-label=Steering id=steer type=range min=-32 max=32 value=0>
+<hr></div><div class=cap>Finish <span id=paintName>Superior white</span></div><div id=paint class=row></div><div class=row><button id=finish>Matte</button><button id=lamps>Lights</button><button id=strips class=on>Trim</button></div>
+<hr><div class=cap>Lighting</div><div class=row id=light></div>
+<details id=credits><summary>Asset credit</summary>Car Battery by <a target="_blank" rel="noopener" href="https://vinish.dev/free-3d-models/car-parts">vinish.dev</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Resized, recoloured and fitted with cables and mounts.</details></div></aside>
+<footer class=studio><section id=views></section><button id=measure title="Orthographic side, front, rear and top with dimensions">Dimensions</button></footer>
+<aside id=drivepanel class=drive>
+<div class=panelhead><h2 class=heading id=proving>Proving ground</h2></div><div class=cap>Scenario</div><select id=course aria-label=Scenario><option value=Barrier>Full-width impact</option><option value=Offset>Offset impact</option><option value=Bumps>Speed breakers</option><option value=Mirror>Mirror strikes</option><option value=Course>Free drive</option></select>
+<label>Launch speed<output id=launchval>50 km/h</output></label><input id=launch aria-label="Launch speed" type=range min=0 max=100 value=50 step=5>
+<div id=hump hidden><label for=scale>Hump height<output id=scaleval>100%</output></label><input id=scale type=range min=50 max=150 step=5 value=100></div>
+<label>Grip<output id=gripval>100%</output></label><input id=grip aria-label=Grip type=range min=20 max=120 value=100 step=5>
+<div class=row><button id=go>Launch</button><button id=repair>Repair</button></div>
+<div class=row><button id=pause>Pause</button><button id=slow>¼ speed</button><button id=sound>Audio</button></div>
+<hr><div class=cap>Camera</div><div class=row id=cameras></div>
+<div class=row><button id=beams>Beams</button><button id=rails>Chassis</button><button id=dent>Push panel</button><button id=inspect>Inspect impact</button></div>
+<label>Peak impact <output id=impact>—</output></label><label>Peak deformation <output id=def>0 mm</output></label>
+<div class=row><button id=save>Save deformed GLB</button></div><p id=tips>W S · Accelerate, brake or reverse<br>A D · Steer &nbsp; Space · Handbrake<br>R · Reset &nbsp; P · Pause &nbsp; C · Camera</p></aside>
+<div class=drive id=readout><div id=suspension hidden><div class=cap>Wheel travel · mm</div>
+<div class=wheel id=wheel0>FL<span><i></i></span><output>0</output></div>
+<div class=wheel id=wheel1>FR<span><i></i></span><output>0</output></div>
+<div class=wheel id=wheel2>RL<span><i></i></span><output>0</output></div>
+<div class=wheel id=wheel3>RR<span><i></i></span><output>0</output></div>
+<div class=cap>Peak travel / vertical g</div><output id=peaks></output></div>
+<div id=failure hidden><div class=cap>Damage</div><div id=damage></div></div></div>
+<div class=drive id=meter><div><strong id=speed>0</strong><small>km/h</small></div><div><strong id=gear>1</strong><small>gear</small></div><div><strong id=rpm>890</strong><small>rpm</small></div><div><strong id=time>0.0</strong><small>sec</small></div></div>
+<div class=drive id=pad><button data-key=KeyA>←</button><button data-key=KeyD>→</button><button data-key=KeyW>↑</button><button data-key=KeyS>↓</button><button data-key=Space>Brake</button></div>
+<section id=cut hidden><button id=cycle class=on>Cycle</button><input type=range id=rev min=850 max=5500 value=1500 step=50 aria-label="Engine RPM"><output id=revval>1500 rpm</output></section><div id=hint></div>
+<div id=load role=status><div><strong>800</strong><div id="status">Loading the 3D studio</div><i></i><div><a href="trailer/">Watch trailer</a> · <a href="https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip">Download ZIP</a></div></div></div>
+
+<script>
+function unavailable(text) {
+ const layer = document.getElementById('load')
+ if(window.ready) return
+ layer.querySelector('#status').textContent = text
+ layer.querySelector('i').hidden = true
+}
+window.addEventListener('error',function(e) {
+ if (!window.ready && e.message) unavailable('The 3D studio could not start. Try a browser with WebGL 2 and hardware acceleration enabled.')
+})
+const script = document.createElement('script')
+script.src='studio05.js'
+script.onerror=()=>unavailable('Download interrupted. Refresh to try again.')
+script.onload=()=>{ if(!window.ready && !document.querySelector('#load i').hidden)document.querySelector('#status').textContent='Building the vehicle' }
+document.body.appendChild(script)
+</script></body></html>
