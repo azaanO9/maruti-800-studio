@@ -1,12 +1,14 @@
 # Maruti Suzuki 800 · Type 3
 
+**[Launch the interactive 3D studio](https://azaano9.github.io/maruti-800-studio/)** · [Watch the 86-second trailer](https://azaano9.github.io/maruti-800-studio/trailer/)
+
 **[Download Studio 05 with the editable models (244 MB ZIP)](https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip)** · [Release notes](https://github.com/azaanO9/maruti-800-studio/releases/latest) · [User guide](GUIDE.md)
 
-Explore a right-hand-drive Maruti 800 in an offline 3D showroom. Open the doors, lift the bonnet, inspect the F8D engine or take the car around a test track.
+Explore a right-hand-drive Maruti 800 in a 3D showroom in your browser. Open the doors, lift the bonnet, inspect the F8D engine or take the car around a test track.
 
 ![Studio 05 exterior, right-hand-drive cabin and engine bay](Studio05-Views.jpg)
 
-## Start the viewer
+## Use the viewer offline
 
 1. Download the complete ZIP above and extract it.
 2. Open **Studio.html** in desktop Chrome or Edge with hardware acceleration enabled. No account, installation or server is required.
@@ -34,3 +36,7 @@ The reconstruction uses the 3,335 × 1,440 × 1,405 mm body envelope and a 2,175
 
 Anyone may download and use this project. Third-party assets remain subject to their own terms. See the [battery attribution and modifications](accessory-source/CREDITS.txt), [Three.js licence](Three-LICENSE.txt), [font licence](Font-LICENSE.txt) and [guide](GUIDE.md) for credits and references. This is an independent reconstruction with no manufacturer affiliation.
 
+
+## GitHub Pages
+
+The live preview is served from `docs/` on `main`. After rebuilding the viewer, run `node pages.cjs` to regenerate the web entry point and script from `Studio.html`. The trailer page and its media live in `docs/trailer/`.
