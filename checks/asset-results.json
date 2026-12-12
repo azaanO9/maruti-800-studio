@@ -2,7 +2,7 @@
   "glb": {
     "errors": 0,
     "warnings": 0,
-    "triangles": 4741924,
+    "triangles": 4980476,
     "animations": [
       "Front L",
       "Front R",
@@ -30,15 +30,15 @@
       "HVAC_SYSTEM",
       "FUEL_AND_EXHAUST"
     ],
-    "meshes": 5058
+    "meshes": 5071
   },
   "obj": {
-    "objects": 5058,
+    "objects": 5071,
     "materials": 79,
-    "positions": 2383434,
-    "normals": 2055867,
-    "quads": 2263466,
+    "positions": 2502736,
+    "normals": 2165711,
+    "quads": 2382742,
     "triangles": 214992,
-    "quadPercent": 91.33
+    "quadPercent": 91.72
   }
 }

@@ -10,12 +10,12 @@
     "limits": "Does not test inter-part gaps, collisions, vertex-only contacts, self-intersection, manufacturing tolerances or physical gauge."
   },
   "totals": {
-    "meshes": 5058,
-    "renderVertices": 3279053,
-    "triangles": 4741924,
-    "weldedVertices": 2383434,
-    "edges": 7112886,
-    "gridShells": 582,
+    "meshes": 5071,
+    "renderVertices": 3399099,
+    "triangles": 4980476,
+    "weldedVertices": 2502736,
+    "edges": 7470714,
+    "gridShells": 593,
     "boundaryEdges": 0,
     "nonmanifoldEdges": 0,
     "windingEdges": 0,
@@ -25,17 +25,17 @@
     "zeroVolumeMeshes": 0,
     "negativeVolumeMeshes": 0,
     "nonfiniteVertices": 0,
-    "shells": 6695,
+    "shells": 6708,
     "zeroVolumeShells": 0,
     "negativeVolumeShells": 0
   },
   "gauge": {
-    "nodes": 819564,
+    "nodes": 870769,
     "nominalMinMM": 0.55,
     "nominalMaxMM": 56.2,
     "pairedMinMM": 0.5499375015208499,
     "pairedMaxMM": 56.20001220703125,
-    "largestGaugeErrorMM": 0.00008384606531386396,
+    "largestGaugeErrorMM": 0.00008447076639273021,
     "minimumProjectedRatio": 0.42995410652862526,
     "projectionBelow75pct": 281,
     "outwardOffsets": 0,
@@ -127,7 +127,7 @@
         "pairedMinMM": 0.84996,
         "pairedMeanMM": 0.85,
         "pairedMaxMM": 0.85004,
-        "projectedMinimumMM": 0.43122,
+        "projectedMinimumMM": 0.43118,
         "projectionBelow75pct": 4
       },
       {
@@ -136,7 +136,7 @@
         "pairedMinMM": 0.84996,
         "pairedMeanMM": 0.85,
         "pairedMaxMM": 0.85004,
-        "projectedMinimumMM": 0.42938,
+        "projectedMinimumMM": 0.4294,
         "projectionBelow75pct": 4
       },
       {
@@ -205,9 +205,9 @@
     ]
   },
   "curvature": {
-    "triangles": 1551718,
+    "triangles": 1648246,
     "flagged": 0,
-    "areaMM2": 40730397.811486945,
+    "areaMM2": 40805034.74443996,
     "flaggedAreaMM2": 0,
     "parts": [],
     "minimumAreaRatio": 0.1900659050704157,
@@ -299,33 +299,33 @@
       "pairedMaxMM": 1.05007,
       "projectedMinimumMM": 1.04993,
       "projectionBelow75pct": 0,
-      "areaMM2": 865204.257,
-      "signedVolumeMM3": 451535.01526,
+      "areaMM2": 839944.042,
+      "signedVolumeMM3": 439369.27339,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1592.12,
-            677.39,
-            -276.63
+            1594.08,
+            676.41,
+            -271.81
           ],
-          "depthMM": 1.04999
+          "depthMM": 1.05002
         },
         {
           "xyzMM": [
-            1597.16,
-            730.77,
-            2.45
+            1598.74,
+            729.8,
+            2.4
           ],
-          "depthMM": 1.04998
+          "depthMM": 1.05005
         },
         {
           "xyzMM": [
-            1586.66,
-            783.61,
-            321.94
+            1584.81,
+            784.1,
+            313.59
           ],
-          "depthMM": 1.02935
+          "depthMM": 1.04681
         }
       ]
     },
@@ -527,31 +527,31 @@
       "pairedMaxMM": 3.90005,
       "projectedMinimumMM": 3.89995,
       "projectionBelow75pct": 0,
-      "areaMM2": 519064.42,
-      "signedVolumeMM3": 997275.54139,
+      "areaMM2": 517694.323,
+      "signedVolumeMM3": 994597.63739,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
             -320.56,
-            1077.88,
-            -586.36
+            1079.11,
+            -585.92
           ],
           "depthMM": 3.89995
         },
         {
           "xyzMM": [
             -84.98,
-            1137.9,
-            -564.72
+            1138.86,
+            -564.35
           ],
-          "depthMM": 3.89999
+          "depthMM": 3.9
         },
         {
           "xyzMM": [
             102.45,
-            1182.32,
-            -546.9
+            1183.06,
+            -546.62
           ],
           "depthMM": 3.89999
         }
@@ -563,10 +563,10 @@
       "pairedMinMM": 0.84996,
       "pairedMeanMM": 0.85,
       "pairedMaxMM": 0.85004,
-      "projectedMinimumMM": 0.43122,
+      "projectedMinimumMM": 0.43118,
       "projectionBelow75pct": 4,
-      "areaMM2": 975978.894,
-      "signedVolumeMM3": 412973.25171,
+      "areaMM2": 975709.509,
+      "signedVolumeMM3": 412859.28491,
       "shells": 1,
       "probes": [
         {
@@ -641,17 +641,17 @@
       "pairedMaxMM": 1.10006,
       "projectedMinimumMM": 1.09994,
       "projectionBelow75pct": 0,
-      "areaMM2": 57772.42,
-      "signedVolumeMM3": 31340.44,
+      "areaMM2": 57994.136,
+      "signedVolumeMM3": 31455.89957,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1096.6,
+            1096.61,
             701.53,
             -675.12
           ],
-          "depthMM": 1.1
+          "depthMM": 1.09998
         },
         {
           "xyzMM": [
@@ -679,33 +679,33 @@
       "pairedMaxMM": 3.90005,
       "projectedMinimumMM": 3.89995,
       "projectionBelow75pct": 0,
-      "areaMM2": 537311.126,
-      "signedVolumeMM3": 1033432.65422,
+      "areaMM2": 535703.155,
+      "signedVolumeMM3": 1030297.48313,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
             446.14,
-            1083.81,
-            -584.21
+            1085.04,
+            -583.76
           ],
-          "depthMM": 3.89996
+          "depthMM": 3.89997
         },
         {
           "xyzMM": [
             645.53,
-            1141.86,
-            -563.2
+            1142.81,
+            -562.84
           ],
-          "depthMM": 3.90002
+          "depthMM": 3.89998
         },
         {
           "xyzMM": [
             819.6,
-            1185,
-            -545.9
+            1185.75,
+            -545.61
           ],
-          "depthMM": 3.9
+          "depthMM": 3.89999
         }
       ]
     },
@@ -717,33 +717,33 @@
       "pairedMaxMM": 3.90005,
       "projectedMinimumMM": 3.89995,
       "projectionBelow75pct": 0,
-      "areaMM2": 162424.235,
-      "signedVolumeMM3": 308388.21435,
+      "areaMM2": 161689.992,
+      "signedVolumeMM3": 306975.41337,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
             1122.25,
-            1092.63,
-            -581.11
+            1093.83,
+            -580.67
           ],
-          "depthMM": 3.89997
+          "depthMM": 3.89998
         },
         {
           "xyzMM": [
             1166.35,
-            1142.51,
-            -562.52
+            1143.47,
+            -562.15
           ],
-          "depthMM": 3.9
+          "depthMM": 3.90001
         },
         {
           "xyzMM": [
             1201.7,
-            1179.89,
-            -547.05
+            1180.67,
+            -546.75
           ],
-          "depthMM": 3.90001
+          "depthMM": 3.90002
         }
       ]
     },
@@ -869,31 +869,31 @@
       "pairedMaxMM": 3.90005,
       "projectedMinimumMM": 3.89995,
       "projectionBelow75pct": 0,
-      "areaMM2": 519064.42,
-      "signedVolumeMM3": 997270.33773,
+      "areaMM2": 517694.323,
+      "signedVolumeMM3": 994593.48504,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
             -319.61,
-            1073.01,
-            588.13
+            1074.27,
+            587.68
           ],
-          "depthMM": 3.89994
+          "depthMM": 3.89995
         },
         {
           "xyzMM": [
             -83.18,
-            1133.07,
-            566.58
+            1134.05,
+            566.21
           ],
           "depthMM": 3.9
         },
         {
           "xyzMM": [
             105.09,
-            1177.51,
-            548.7
+            1178.28,
+            548.41
           ],
           "depthMM": 3.89998
         }
@@ -905,10 +905,10 @@
       "pairedMinMM": 0.84996,
       "pairedMeanMM": 0.85,
       "pairedMaxMM": 0.85004,
-      "projectedMinimumMM": 0.42938,
+      "projectedMinimumMM": 0.4294,
       "projectionBelow75pct": 4,
-      "areaMM2": 975977.711,
-      "signedVolumeMM3": 412972.99415,
+      "areaMM2": 975708.185,
+      "signedVolumeMM3": 412859.03882,
       "shells": 1,
       "probes": [
         {
@@ -983,8 +983,8 @@
       "pairedMaxMM": 1.10006,
       "projectedMinimumMM": 1.09994,
       "projectionBelow75pct": 0,
-      "areaMM2": 57772.42,
-      "signedVolumeMM3": 31340.48582,
+      "areaMM2": 57994.136,
+      "signedVolumeMM3": 31455.93236,
       "shells": 1,
       "probes": [
         {
@@ -993,7 +993,7 @@
             699.3,
             672.66
           ],
-          "depthMM": 1.1
+          "depthMM": 1.09998
         },
         {
           "xyzMM": [
@@ -1021,33 +1021,33 @@
       "pairedMaxMM": 3.90005,
       "projectedMinimumMM": 3.89995,
       "projectionBelow75pct": 0,
-      "areaMM2": 537311.126,
-      "signedVolumeMM3": 1033433.77558,
+      "areaMM2": 535703.155,
+      "signedVolumeMM3": 1030298.13849,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
             451.23,
-            1079.09,
-            585.94
+            1080.35,
+            585.49
           ],
-          "depthMM": 3.89997
+          "depthMM": 3.89995
         },
         {
           "xyzMM": [
             651.01,
-            1137.16,
-            565.01
+            1138.14,
+            564.63
           ],
-          "depthMM": 3.90001
+          "depthMM": 3.89999
         },
         {
           "xyzMM": [
             825.46,
-            1180.31,
-            547.65
+            1181.08,
+            547.36
           ],
-          "depthMM": 3.9
+          "depthMM": 3.89999
         }
       ]
     },
@@ -1059,33 +1059,33 @@
       "pairedMaxMM": 3.90005,
       "projectedMinimumMM": 3.89995,
       "projectionBelow75pct": 0,
-      "areaMM2": 162424.234,
-      "signedVolumeMM3": 308392.69584,
+      "areaMM2": 161689.992,
+      "signedVolumeMM3": 306979.8565,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
             1126.04,
-            1088.48,
-            582.63
+            1089.71,
+            582.18
           ],
           "depthMM": 3.89997
         },
         {
           "xyzMM": [
             1170.51,
-            1138.37,
-            564.06
+            1139.34,
+            563.68
           ],
-          "depthMM": 3.89999
+          "depthMM": 3.90003
         },
         {
           "xyzMM": [
             1206.24,
-            1175.75,
-            548.51
+            1176.55,
+            548.21
           ],
-          "depthMM": 3.90001
+          "depthMM": 3.9
         }
       ]
     },
@@ -2232,13 +2232,13 @@
     {
       "id": "Rear apron/Wrap corner #1",
       "nominalMM": 3.5,
-      "pairedMinMM": 3.49993,
+      "pairedMinMM": 3.49994,
       "pairedMeanMM": 3.5,
       "pairedMaxMM": 3.50006,
-      "projectedMinimumMM": 3.43528,
+      "projectedMinimumMM": 3.42456,
       "projectionBelow75pct": 0,
-      "areaMM2": 193906.669,
-      "signedVolumeMM3": 331914.03509,
+      "areaMM2": 193056.792,
+      "signedVolumeMM3": 330513.57051,
       "shells": 1,
       "probes": [
         {
@@ -2275,8 +2275,8 @@
       "pairedMaxMM": 3.50006,
       "projectedMinimumMM": 3.49994,
       "projectionBelow75pct": 0,
-      "areaMM2": 99378.456,
-      "signedVolumeMM3": 168689.72558,
+      "areaMM2": 96784.397,
+      "signedVolumeMM3": 164234.64948,
       "shells": 1,
       "probes": [
         {
@@ -2346,13 +2346,13 @@
     {
       "id": "Rear apron/Wrap corner #2",
       "nominalMM": 3.5,
-      "pairedMinMM": 3.49993,
+      "pairedMinMM": 3.49994,
       "pairedMeanMM": 3.5,
       "pairedMaxMM": 3.50006,
-      "projectedMinimumMM": 3.37815,
+      "projectedMinimumMM": 3.3664,
       "projectionBelow75pct": 0,
-      "areaMM2": 193908.906,
-      "signedVolumeMM3": 331906.31048,
+      "areaMM2": 193053.646,
+      "signedVolumeMM3": 330502.12048,
       "shells": 1,
       "probes": [
         {
@@ -2389,8 +2389,8 @@
       "pairedMaxMM": 3.50006,
       "projectedMinimumMM": 3.49994,
       "projectionBelow75pct": 0,
-      "areaMM2": 99378.455,
-      "signedVolumeMM3": 168686.1374,
+      "areaMM2": 96784.397,
+      "signedVolumeMM3": 164230.05633,
       "shells": 1,
       "probes": [
         {
@@ -2427,8 +2427,8 @@
       "pairedMaxMM": 3.50004,
       "projectedMinimumMM": 3.49996,
       "projectionBelow75pct": 0,
-      "areaMM2": 219112.647,
-      "signedVolumeMM3": 362692.90255,
+      "areaMM2": 217178.591,
+      "signedVolumeMM3": 359436.17074,
       "shells": 1,
       "probes": [
         {
@@ -2541,33 +2541,33 @@
       "pairedMaxMM": 1.80007,
       "projectedMinimumMM": 1.79993,
       "projectionBelow75pct": 0,
-      "areaMM2": 103631.557,
-      "signedVolumeMM3": 91994.7854,
+      "areaMM2": 105296.816,
+      "signedVolumeMM3": 93550.2166,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1585.6,
+            1585.36,
             626.05,
-            -538.19
+            -534.9
           ],
-          "depthMM": 1.79971
+          "depthMM": 1.79995
         },
         {
           "xyzMM": [
-            1571.87,
+            1572.93,
             661.17,
-            -620.34
+            -618.03
           ],
-          "depthMM": 1.79971
+          "depthMM": 1.79997
         },
         {
           "xyzMM": [
-            1553.19,
+            1554.17,
             693.79,
-            -666.26
+            -665.11
           ],
-          "depthMM": 1.79935
+          "depthMM": 1.79979
         }
       ]
     },
@@ -2655,33 +2655,33 @@
       "pairedMaxMM": 1.80007,
       "projectedMinimumMM": 1.79993,
       "projectionBelow75pct": 0,
-      "areaMM2": 103631.573,
-      "signedVolumeMM3": 91994.45115,
+      "areaMM2": 105296.816,
+      "signedVolumeMM3": 93550.17412,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1585.67,
+            1585.47,
             626.88,
-            537.09
+            533.75
           ],
-          "depthMM": 1.79966
+          "depthMM": 1.79991
         },
         {
           "xyzMM": [
-            1572.02,
+            1573.13,
             662.01,
-            619.48
+            617.16
           ],
-          "depthMM": 1.79947
+          "depthMM": 1.79994
         },
         {
           "xyzMM": [
-            1553.41,
+            1554.42,
             694.63,
-            665.78
+            664.63
           ],
-          "depthMM": 1.79959
+          "depthMM": 1.79979
         }
       ]
     },
@@ -2840,18 +2840,18 @@
     {
       "id": "Quarter R/Quarter #1",
       "nominalMM": 0.85,
-      "pairedMinMM": 0.84996,
+      "pairedMinMM": 0.84995,
       "pairedMeanMM": 0.85,
       "pairedMaxMM": 0.85004,
-      "projectedMinimumMM": 0.84996,
+      "projectedMinimumMM": 0.84995,
       "projectionBelow75pct": 0,
-      "areaMM2": 336087.252,
-      "signedVolumeMM3": 142282.46783,
+      "areaMM2": 334215.931,
+      "signedVolumeMM3": 141485.92852,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1194.18,
+            1194.17,
             698.61,
             -694.76
           ],
@@ -2859,7 +2859,7 @@
         },
         {
           "xyzMM": [
-            1318.78,
+            1318.79,
             732.02,
             -685.81
           ],
@@ -2878,76 +2878,76 @@
     {
       "id": "Quarter R/Arch flare #1",
       "nominalMM": 0.88,
-      "pairedMinMM": 0.87995,
+      "pairedMinMM": 0.87996,
       "pairedMeanMM": 0.88,
-      "pairedMaxMM": 0.88006,
-      "projectedMinimumMM": 0.87995,
+      "pairedMaxMM": 0.88005,
+      "projectedMinimumMM": 0.87996,
       "projectionBelow75pct": 0,
-      "areaMM2": 71888.965,
-      "signedVolumeMM3": 30827.63832,
+      "areaMM2": 73216.764,
+      "signedVolumeMM3": 31382.13465,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1153,
-            581.07,
-            -707.89
+            1166.59,
+            580.38,
+            -707.6
           ],
-          "depthMM": 0.87965
+          "depthMM": 0.87958
         },
         {
           "xyzMM": [
-            929.58,
-            561.53,
-            -710.73
+            932.08,
+            562.08,
+            -710.69
           ],
-          "depthMM": 0.8774
+          "depthMM": 0.87741
         },
         {
           "xyzMM": [
-            770.28,
-            422.33,
+            770.29,
+            422.35,
             -700.45
           ],
-          "depthMM": 0.87394
+          "depthMM": 0.87396
         }
       ]
     },
     {
       "id": "Quarter R/Arch fold #1",
       "nominalMM": 1.1,
-      "pairedMinMM": 1.09995,
+      "pairedMinMM": 1.09996,
       "pairedMeanMM": 1.1,
       "pairedMaxMM": 1.10004,
-      "projectedMinimumMM": 1.09995,
+      "projectedMinimumMM": 1.09996,
       "projectionBelow75pct": 0,
-      "areaMM2": 12674.455,
-      "signedVolumeMM3": 6149.15497,
+      "areaMM2": 12752.301,
+      "signedVolumeMM3": 6184.34324,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1147.16,
-            576.89,
-            -691.43
+            1151.19,
+            576.73,
+            -691.36
           ],
-          "depthMM": 1.09999
+          "depthMM": 1.09997
         },
         {
           "xyzMM": [
-            926.18,
-            566.53,
-            -691.53
+            927.69,
+            566.86,
+            -691.51
           ],
-          "depthMM": 1.09995
+          "depthMM": 1.09988
         },
         {
           "xyzMM": [
-            764.06,
-            432.22,
-            -685.13
+            764.3,
+            432.85,
+            -685.15
           ],
-          "depthMM": 1.09977
+          "depthMM": 1.09974
         }
       ]
     },
@@ -3263,21 +3263,21 @@
       "pairedMaxMM": 0.85005,
       "projectedMinimumMM": 0.84995,
       "projectionBelow75pct": 0,
-      "areaMM2": 338940.902,
-      "signedVolumeMM3": 143261.66218,
+      "areaMM2": 337069.953,
+      "signedVolumeMM3": 142465.19504,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1195.39,
+            1195.38,
             697.44,
             694.82
           ],
-          "depthMM": 0.84999
+          "depthMM": 0.85
         },
         {
           "xyzMM": [
-            1320.02,
+            1320.03,
             730.73,
             677.86
           ],
@@ -3296,76 +3296,76 @@
     {
       "id": "Quarter L/Arch flare #1",
       "nominalMM": 0.88,
-      "pairedMinMM": 0.87995,
+      "pairedMinMM": 0.87996,
       "pairedMeanMM": 0.88,
-      "pairedMaxMM": 0.88006,
-      "projectedMinimumMM": 0.87995,
+      "pairedMaxMM": 0.88005,
+      "projectedMinimumMM": 0.87996,
       "projectionBelow75pct": 0,
-      "areaMM2": 71888.961,
-      "signedVolumeMM3": 30827.42004,
+      "areaMM2": 73216.759,
+      "signedVolumeMM3": 31381.79061,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1150.83,
-            582.24,
-            707.61
+            1165.49,
+            581.53,
+            707.3
           ],
-          "depthMM": 0.87978
+          "depthMM": 0.87977
         },
         {
           "xyzMM": [
-            926.85,
-            561.69,
-            710.8
+            929.89,
+            562.38,
+            710.75
           ],
-          "depthMM": 0.87757
+          "depthMM": 0.87758
         },
         {
           "xyzMM": [
-            769.52,
-            420.21,
+            769.53,
+            420.24,
             700.86
           ],
-          "depthMM": 0.87031
+          "depthMM": 0.87038
         }
       ]
     },
     {
       "id": "Quarter L/Arch fold #1",
       "nominalMM": 1.1,
-      "pairedMinMM": 1.09995,
+      "pairedMinMM": 1.09996,
       "pairedMeanMM": 1.1,
       "pairedMaxMM": 1.10004,
-      "projectedMinimumMM": 1.09995,
+      "projectedMinimumMM": 1.09996,
       "projectionBelow75pct": 0,
-      "areaMM2": 12674.455,
-      "signedVolumeMM3": 6148.97988,
+      "areaMM2": 12752.301,
+      "signedVolumeMM3": 6184.1775,
       "shells": 1,
       "probes": [
         {
           "xyzMM": [
-            1143.92,
-            576.67,
-            691.93
+            1148.48,
+            576.5,
+            691.85
           ],
-          "depthMM": 1.09997
+          "depthMM": 1.09998
         },
         {
           "xyzMM": [
-            923.03,
-            565.43,
-            692.04
+            924.91,
+            565.86,
+            692.01
           ],
-          "depthMM": 1.09994
+          "depthMM": 1.09986
         },
         {
           "xyzMM": [
-            763.31,
-            429.05,
-            685.38
+            763.58,
+            429.82,
+            685.42
           ],
-          "depthMM": 1.09979
+          "depthMM": 1.09976
         }
       ]
     },
@@ -3545,11 +3545,11 @@
     },
     "Tailgate": {
       "meshes": 33,
-      "renderVertices": 82434,
-      "triangles": 106940,
-      "weldedVertices": 53544,
-      "edges": 160410,
-      "gridShells": 7,
+      "renderVertices": 133116,
+      "triangles": 208064,
+      "weldedVertices": 104106,
+      "edges": 312096,
+      "gridShells": 9,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
       "windingEdges": 0,
@@ -3563,12 +3563,12 @@
       "shells": 47
     },
     "Maruti Suzuki 800 Type 3": {
-      "meshes": 799,
-      "renderVertices": 511877,
-      "triangles": 591748,
-      "weldedVertices": 297464,
-      "edges": 887622,
-      "gridShells": 42,
+      "meshes": 802,
+      "renderVertices": 540119,
+      "triangles": 648080,
+      "weldedVertices": 325636,
+      "edges": 972120,
+      "gridShells": 45,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
       "windingEdges": 0,
@@ -3579,14 +3579,14 @@
       "negativeVolumeMeshes": 0,
       "zeroVolumeShells": 0,
       "negativeVolumeShells": 0,
-      "shells": 828
+      "shells": 831
     },
     "Front R": {
       "meshes": 131,
-      "renderVertices": 110526,
-      "triangles": 183792,
-      "weldedVertices": 92146,
-      "edges": 275688,
+      "renderVertices": 114924,
+      "triangles": 192532,
+      "weldedVertices": 96516,
+      "edges": 288798,
       "gridShells": 13,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
@@ -3602,10 +3602,10 @@
     },
     "Rear R": {
       "meshes": 115,
-      "renderVertices": 99338,
-      "triangles": 170528,
-      "weldedVertices": 85482,
-      "edges": 255792,
+      "renderVertices": 108845,
+      "triangles": 189404,
+      "weldedVertices": 94920,
+      "edges": 284106,
       "gridShells": 11,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
@@ -3621,10 +3621,10 @@
     },
     "Front L": {
       "meshes": 131,
-      "renderVertices": 110526,
-      "triangles": 183792,
-      "weldedVertices": 92146,
-      "edges": 275688,
+      "renderVertices": 114924,
+      "triangles": 192532,
+      "weldedVertices": 96516,
+      "edges": 288798,
       "gridShells": 13,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
@@ -3640,10 +3640,10 @@
     },
     "Rear L": {
       "meshes": 115,
-      "renderVertices": 99338,
-      "triangles": 170528,
-      "weldedVertices": 85482,
-      "edges": 255792,
+      "renderVertices": 108845,
+      "triangles": 189404,
+      "weldedVertices": 94920,
+      "edges": 284106,
       "gridShells": 11,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
@@ -3886,12 +3886,12 @@
       "shells": 204
     },
     "Combination -1": {
-      "meshes": 169,
-      "renderVertices": 97025,
-      "triangles": 163472,
-      "weldedVertices": 82036,
-      "edges": 245208,
-      "gridShells": 8,
+      "meshes": 174,
+      "renderVertices": 103681,
+      "triangles": 176404,
+      "weldedVertices": 88512,
+      "edges": 264606,
+      "gridShells": 11,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
       "windingEdges": 0,
@@ -3902,7 +3902,7 @@
       "negativeVolumeMeshes": 0,
       "zeroVolumeShells": 0,
       "negativeVolumeShells": 0,
-      "shells": 169
+      "shells": 174
     },
     "Headlamp L": {
       "meshes": 204,
@@ -3924,12 +3924,12 @@
       "shells": 204
     },
     "Combination 1": {
-      "meshes": 169,
-      "renderVertices": 97025,
-      "triangles": 163472,
-      "weldedVertices": 82036,
-      "edges": 245208,
-      "gridShells": 8,
+      "meshes": 174,
+      "renderVertices": 103681,
+      "triangles": 176404,
+      "weldedVertices": 88512,
+      "edges": 264606,
+      "gridShells": 11,
       "boundaryEdges": 0,
       "nonmanifoldEdges": 0,
       "windingEdges": 0,
@@ -3940,7 +3940,7 @@
       "negativeVolumeMeshes": 0,
       "zeroVolumeShells": 0,
       "negativeVolumeShells": 0,
-      "shells": 169
+      "shells": 174
     },
     "Wing R": {
       "meshes": 27,

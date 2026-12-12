@@ -905,7 +905,7 @@ function frame(t) {
     if (frameOnly) chassisView(true)
     telemetry()
     if (beams.visible) beams.update(v.cage)
-    signal.emissive.setHex(v.braking || control.hand ? 0xff0a01 : 0)
+    signal.emissive.setHex(v.braking || control.hand ? 0xff1803 : lamp.emissive.getHex() ? 0x960405 : 0).multiplyScalar(1.7)
     $('speed').textContent = Math.round(Math.abs(v.u) * 3.6)
     $('gear').textContent = v.gear < 0 ? 'R' : v.gear
     $('rpm').textContent = Math.round(v.rpm)
@@ -919,7 +919,7 @@ function frame(t) {
     }
   } else {
     windows(elapsed)
-    signal.emissive.setHex(lamp.emissive.getHex() ? 0x660100 : 0)
+    signal.emissive.setHex(lamp.emissive.getHex() ? 0x960405 : 0).multiplyScalar(1.7)
     for (let k in controls) {
       let axis = k == 'Bonnet' || k == 'Tailgate' ? 'z' : 'y',
         target = state[k]
@@ -961,6 +961,7 @@ window.onresize = size
 $('paint').firstChild.click()
 $('strips').click()
 switchMode(false)
+if (location.hash === '#rear') document.getElementById('views').children[Object.keys(views).indexOf('Rear')].click()
 const showcase = mountShowcase({ c, size, draw: () => (dirty = true) })
 window.lab = {
   get vehicle() {

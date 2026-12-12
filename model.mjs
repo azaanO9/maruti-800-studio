@@ -249,8 +249,9 @@ const shutlines = [
   [
     [266, 1055],
     [570, 1059],
-    [591, 1077],
-    [625, 1089],
+    [596, 1075],
+    [606, 1082],
+    [625, 1087],
     [699, 1098],
     [751, 1101],
     [815, 1100],
@@ -387,8 +388,10 @@ function ring(f, r = 0.08) {
   return pts
 }
 function pane(g, f, dir, pad = 0.065) {
-  let boundary = ring(f, 0.012),
-    inner = ring((u, v) => f(L(pad, 1 - pad, u), L(pad, 1 - pad, v)), 0.085)
+  // Evaluate the perimeter in parameter space. Interpolating across the
+  // curved belt in XYZ left small triangular openings between stations.
+  const uvRing = ring((u,v)=>[u,v], g===boot ? 0.002 : 0.006)
+  const inner = ring((u, v) => f(L(pad, 1 - pad, u), L(pad, 1 - pad, v)), 0.085)
   function sample(a, u) {
     let i = (u * a.length) | 0
     return a[i % a.length].map((x, k) => L(x, a[(i + 1) % a.length][k], u * a.length - i))
@@ -397,9 +400,14 @@ function pane(g, f, dir, pad = 0.065) {
     g,
     'Window surround',
     paint,
-    100,
-    9,
-    (u, v) => sample(boundary, u).map((x, i) => L(x, sample(inner, u)[i], v) + dir[i] * 4 * sin(v * PI)),
+    g===boot ? 500 : 200,
+    12,
+    (u,v)=>{
+      const coords = sample(uvRing,u)
+      const rim = f(...coords)
+      const inside=sample(inner,u)
+      return rim.map((x,i)=>L(x,inside[i],v)+dir[i]*(g===boot ? 1.45 : 2.4)*sin(v*PI))
+    },
     dir,
   )
   path(g, 'Weatherstrip', seal, inner, 8, true)
@@ -510,59 +518,71 @@ function tail(u, v) {
   // of the skin, preserving the silhouette as the hatch rotates.
   const z = cubic(
     [
-      [538, 451],
-      [554, 450],
-      [580, 454],
-      [615, 466],
-      [685, 492],
-      [739, 518],
-      [766, 539],
-      [779, 562],
-      [786, 594],
-      [791, 630],
-      [812, 650],
-      [869, 643],
+      [538, 452],
+      [550, 450],
+      [590, 455],
+      [650, 471],
+      [719, 498],
+      [755, 519],
+      [772, 535],
+      [781, 554],
+      [786, 574],
+      [789, 612],
+      [793, 625],
+      [801, 633],
+      [818, 635],
+      [871, 632],
       [928, 626],
     ],
     y,
   )
   const x = cubic(
     [
-      [538, 1572],
-      [549, 1580],
-      [614, 1599],
-      [629, 1600],
-      [735, 1597],
-      [769, 1595],
-      [775, 1591],
-      [780, 1592],
-      [783, 1596],
-      [804, 1595],
-      [871, 1588],
-      [889, 1582],
-      [918, 1553],
-      [928, 1553],
+      [538, 1573],
+      [544, 1580],
+      [560, 1586],
+      [620, 1598],
+      [692, 1600],
+      [756, 1597],
+      [770, 1595],
+      [777, 1592.5],
+      [782, 1593],
+      [789, 1596],
+      [810, 1596],
+      [868, 1586],
+      [900, 1567],
+      [919, 1553],
+      [928, 1545],
     ],
     y,
   )
-  return [x - t * t * L(15, 34, v) - 15 * t ** 8 * smooth((y - 790) / 88), y, t * z]
+  // Fit the rear pane and liftgate to one quadratic cross section at
+  // the belt. Use the physical half breadth for crown across the lock ledge.
+  const reach = x-(z*t/626)**2 * L(25,41,v)
+  const rim = 1553-49*t*t+(919+9*t*t-y)*(.64+.18*t*t)
+  return [L(reach,rim,smooth((y-875)/43)), y, t*z]
 }
-grid(boot, 'Liftgate', paint, 140, 112, tail, rear)
-for (let k of [0, 1])
-  path(
-    boot,
-    'Tailgate gap',
-    seal,
-    seq(80, (t) => tail(k, t)),
-    3.6,
-  )
-path(
-  boot,
-  'Lower hem',
-  paint,
-  seq(68, (t) => tail(t, 0)),
-  5,
-)
+const lampHeight = 390*.628
+function tailLamp(s,u,v,offset=0){
+  const p=tail((s+1)/2,v*.628), angle=u*PI/2
+  const edge=abs(p[2])+4.6
+  const wrap=width(1536,p[1])-3.8
+  return [1536+(p[0]-1536+offset)*cos(angle), p[1], s*L(edge,wrap+offset,sin(angle))]
+}
+grid(boot, 'Liftgate', paint, 140, 196, tail, rear)
+for(let k of [0,1]){
+  // Recess the seal into the shut face. It follows the curve into the
+  // glass surround, with no projecting bead at the lamp's upper corner.
+  const sign=2*k-1
+  path(boot,'Tailgate gap',seal,seq(152,t=>{
+    const [x,y,z]=tail(k,t)
+    return [x-1.55,y, z+sign*1.65]
+  }),2.36)
+}
+grid(boot,'Lower hem',paint,140,9,(u,v)=>{
+  const [x,y,z]=tail(u,0)
+  return [x-31*v, y-2.5*sin(v*PI),z]
+},[0,-1,0])
 grid(
   boot,
   'Hatch lining',
@@ -581,8 +601,8 @@ for (let i of [0, 1])
     boot,
     'Hatch return',
     paint,
-    5,
-    36,
+    7,
+    196,
     (u, v) => {
       let p = tail(i, v)
       p[0] -= u * 53
@@ -590,28 +610,29 @@ for (let i of [0, 1])
     },
     [0, 0, 2 * i - 1],
   )
-path(
-  boot,
-  'Pressed lettering ledge',
-  paint,
-  seq(90, (u) => {
-    let t = 2 * u - 1
-    return [1596 - 18 * t * t, 782, 421 * t]
-  }),
-  2.2,
-)
+// Rolled edge tucked behind the catch. Bridge the inner flange to the
+// trim panel so the rear horizon cannot show through below the hatch.
+grid(boot,'Hatch lining flange',paint,118,8,(u,v)=>{
+  const [x,y,z]=tail(u,0)
+  return [x-31-20*v,y+24*v,z*(1-.024*v)]
+},[0,-1,0])
+grid(car,'Tailgate sill seal',seal,112,7,(u,v)=>{
+  const [x,,z]=tail(u,0)
+  return [x-4+13*v,518+19*v,z*1.032]
+},rear)
+// The lettering ledge is stamped into the liftgate surface above.
 grid(
   boot,
   'Lock escutcheon',
   graphite,
   30,
   21,
-  (u, v) => [1616 + 3 * sin(PI * v), 711 + 57 * v, (2 * u - 1) * (27 + 10 * v)],
+  (u, v) => [1604 + 2 * sin(PI * v)-2*(2*u-1)**2, 709 + 60 * v, (2 * u - 1) * (32 + 11 * v)],
   rear,
 )
-box(boot, 'Latch', black, [1604, 741, 0], [25, 53, 61], 10)
-cyl(boot, 'Cylinder', chrome, [1614, 743, 0], [1620, 743, 0], 13)
-box(boot, 'Keyway', voids, [1621, 743, 0], [2, 14, 3], 0)
+box(boot, 'Latch', black, [1598, 741, 0], [12, 53, 61], 10)
+cyl(boot, 'Cylinder', chrome, [1604, 743, 0], [1609, 743, 0], 13)
+box(boot, 'Keyway', voids, [1610, 743, 0], [2, 14, 3], 0)
 for (let s of [-1, 1]) {
   let d = [0, 0, s],
     side = (x, y, o = 0) => [x, y, s * (width(x, y) + o)],
@@ -672,16 +693,18 @@ for (let s of [-1, 1]) {
     for (let i of [0, 1]) {
       let pts = seq(58, (t) => surf(i, t))
       if (g === b && i === 1) {
-        pts = pts.filter((p) => p[1] >= 620)
-        pts.unshift(side(cutX(2, 621) - 2.4, 621, -2))
+        pts = seq(68,t=>{
+          const y=L(621,931,t)
+          return side(cutX(2,y),y,-2.9-3.1*smooth((y-818)/38))
+        })
       }
       if (g != car) {
         path(
           g,
           'Gap',
           seal,
-          pts.map(([x, y, z]) => [x, y, z - s * 2]),
-          3.7,
+          g===b && i===1 ? pts : pts.map(([x, y, z]) => [x, y, z - s * 2]),
+          g===b && i===1 ? 2.6 : 3.35,
         )
         grid(
           g,
@@ -728,15 +751,17 @@ for (let s of [-1, 1]) {
         g,
         'Door lower fold',
         paint,
-        96,
-        9,
+        g===b ? 254 : 96,
+        12,
         (u, v) => {
           let [x, y, z] = surf(u, 0)
-          return [x, y, L(z, s * 610, v)]
+          // Roll the inner hem into the door, away from the tyre.
+          const lip = g===b ? smooth((x-667)/62)*v : 0
+          return [x-26*lip*clamp((1085-x)/310),y+31*lip*clamp((y-266)/270),L(z,s*610,v)]
         },
         up,
       )
-      let centre = (x0 + x1) / 2
+      const centre = (x0 + x1) / 2
       box(g, 'Armrest', black, [centre, 631, s * 590], [321, 48, 73], 22)
       box(g, 'Pocket liner', voids, [centre, 655, s * 583], [164, 3, 31], 1)
       box(g, 'Release bezel', seal, [centre - 60, 760, s * 611], [147, 64, 21], 10)
@@ -817,17 +842,16 @@ for (let s of [-1, 1]) {
       }
       grid(g, 'Arch flare', paint, 82, 16, (u, v) => f(u, 26 * v), d)
       if (x === R && h === 1) {
-        const seam = seq(98, (t) => {
-          let [x, y] = f(t, 26)
-          if (t < 0.038) {
-            const turn = 1 - t / 0.038
-            x -= 7 * turn
-            y += 5 * turn ** 3
-          }
-          return side(x, y, 1)
+        const seam = seq(104,(t)=>{
+          const [x,y]=f(.024+.976*t,27)
+          return side(x,y,-.75)
         })
-        seam.unshift(side(cutX(2, 621) - 2, 621), side(cutX(2, 612) - 2, 612), side(cutX(2, 607) - 2, 607))
-        path(g, 'Rear wheel opening seam', seal, seam, 2.22)
+        const [xx,yy]=seam[0]
+        const curve=seq(20,(t)=>{
+          const a=PI*t*.5
+          return side(xx+(cutX(2,621)-xx)*cos(a),621+(yy-621)*sin(a),L(-2.9,-.75,t))
+        })
+        path(g,'Rear wheel opening seam',seal,[...curve.slice(0,-1),...seam],2.45)
       }
       grid(
         g,
@@ -883,12 +907,17 @@ for (let s of [-1, 1]) {
     seq(34, (u) => side(L(-746, 756, u), 266, -3)),
     2.7,
   )
+  grid(car,'Rocker end return',graphite,11,14,(u,v)=>{
+    const y=205+61*v
+    return [752-3*sin(PI*v),y,s*L(width(752,y),506,u)]
+  },rear)
   for (let x of [-715, 214]) box(car, 'Post', paint, [x, 577, s * 601], [58, 653, 80], 19)
   let line = (p, q, r, t) => (u, v) => {
     let x = L(L(p, q, u), L(r, t, u), v)
     if (p < 0) x += 17 * v ** 8 * (1 - u)
     if (q == 1490) x -= 21 * v ** 9 * u
-    return side(x, L(belt(x) - 2, 1339, v), -6 + 2.8 * sin(PI * u) * sin(PI * v))
+    const roll=2.4*bump(min(u,1-u)*(q-p)/7)
+    return side(x,L(belt(x),1339,v),-3.3-roll-(2.7-roll)*smooth(v/.12)+2.8*sin(PI*u)*sin(PI*v))
   }
   pane(a, line(-682, 229, -218, 288), d, 0.052)
   pane(b, line(235, 1081, 294, 955), d, 0.054)
@@ -898,8 +927,11 @@ for (let s of [-1, 1]) {
       edge(0.5, 0)[0] < 0 ? a : b,
       'B pillar joint',
       seal,
-      seq(42, (t) => edge(1, t)),
-      2.5,
+      seq(64,t=>{
+        const [x,y,z]=edge(1,t)
+        return [x+2.9,y,z-s*2]
+      }),
+      2.64,
     )
   path(
     b,
@@ -938,18 +970,21 @@ for (let s of [-1, 1]) {
       56,
       (u, v) => {
         let p = f((s + 1) / 2, v),
-          q = side(L(x1, x2, v) + (x1 < 0 ? 17 : -21) * v ** 8, L(belt(x1), 1339, v), -6)
+          q = f===back? line(1087,1490,961,1140)(1,v) :
+            side(L(x1, x2, v)+17*v**8,L(belt(x1),1339,v),-6)
+        if(f===back){
+          p[2]+=s*3.45
+          return mix(p,q,u).map((x,i)=>x+(i===2?s*5:i===0?2:0)*sin(PI*u))
+        }
         return mix(p, q, u).map((x, i) => x + (i == 2 ? s * 11 : 0) * sin(PI * u))
       },
       d,
     )
-    path(
-      car,
-      'Pillar edge',
-      paint,
-      seq(55, (t) => f((s + 1) / 2, t)),
-      7,
-    )
+    path(car,'Pillar edge',f===back?seal:paint,seq(68,t=>{
+      const p=f((s+1)/2,t)
+      if(f===back){p[0]-=1.5;p[2]+=s*1.65}
+      return p
+    }),f===back?2.36:7)
   }
   grid(
     car,
@@ -1772,9 +1807,12 @@ for (let i = 0; i < 4; i++)
   path(
     boot,
     'Defroster',
-    satin,
-    seq(45, (t) => back(0.102 + 0.796 * t, 0.18 + 0.12 * i)),
-    0.75,
+    graphite,
+    seq(86,t=>{
+      const [x,y,z]=back(.083+.834*t,.231+.132*i)
+      return [x-3.35,y-2.86,z]
+    }),
+    .29,
   )
 
 // Bumper mouldings swept around both fenders with recessed apertures
@@ -1847,8 +1885,9 @@ for (let e of [-1, 1]) {
       const corner = 1498 - 10 * smooth((y - 300) / 135)
       const t = clamp((h - 790) / 160)
       X = L(1667.5 - dx - 24, corner, 1 - cos(a)) - 11 * sin(a) * cos(a) - (corner - end) * t + 9 * t ** 9
-      // Turn the tip back into the wheel tub instead of a blunt flat cut.
+      // Turn the tip back into the wheel tub and wrap it under the rear lamp.
       Z = 585 + (135 - 0.54 * dx) * sin(a) - 13 * t * t - 16 * t ** 10
+      if(!fr) X+=11*sin(a)**2*smooth((y-481)/49)
     }
     return [e * X, y, s * Z]
   }
@@ -2254,22 +2293,26 @@ for (let s of [-1, 1]) {
     )
   // wraparound rear combination lamps
   let rearLamp = group('Combination ' + s)
-  const tf = (u, v, offset = 0) => {
-    const p = tail((s + 1) / 2, v * 0.628),
-      y = p[1],
-      a = (u * PI) / 2
-    const z = L(abs(p[2]) + 3, width(1536, y) - 2.3, sin(a))
-    return [1536 + (p[0] - 1536 + offset + 3) * cos(a), y, s * (z + offset * sin(a))]
-  }
+  const tf=(u,v,o=0)=>tailLamp(s,u,v,o)
   grid(rearLamp, 'Gasket', seal, 66, 65, (u, v) => tf(u, v), rear)
   path(
     rearLamp,
     'Outer seal',
     seal,
-    ring((u, v) => tf(u, v, 2), 0.042),
-    4,
+    ring((u, v) => tf(u,v,1.4),.046),
+    2.48,
     true,
   )
+  // Close off the space underneath the combination light and roll
+  // the backing lip around the outboard edge to meet the bumper.
+  grid(rearLamp,'Lower mounting lip',graphite,80,9,(u,v)=>{
+    const [x,y,z]=tf(u,0,-1.4)
+    return [x+5*v*cos(u*PI/2),y-16*v,z+s*4*v*sin(u*PI/2)]
+  },rear)
+  grid(rearLamp,'Lower mounting shelf',graphite,80,8,(u,v)=>{
+    const [x,y,z]=tf(u,0,-1.4)
+    return [x+5*cos(u*PI/2)+42*v,y-12+5*v,z+s*4*sin(u*PI/2)]
+  },up)
   // At the outer corner a red perimeter wraps around the quarter panel.
   // The horizontal clear strip and circular lens are both moulded into it.
   grid(
@@ -2292,21 +2335,20 @@ for (let s of [-1, 1]) {
     36,
     (u, v) => {
       const [a, b] = roundUV(u, v, 0.06, 0.17)
-      return tf(0.048 + 0.56 * a, 0.121 + 0.205 * b, 6.5 + sin(b * PI * 20) * 0.6)
+      return tf(0.043 + 0.78 * a, 0.109 + 0.159 * b, 6.5 + sin(b * PI * 20) * 0.6)
     },
     rear,
   )
   // Project circular facets onto the curved lens in model space, with
   // the lateral coordinate held constant as the inner edge sweeps outward.
-  const facet = (z, y, o) => {
-    const v = (y - 538) / (390 * 0.628),
-      p = tail((s + 1) / 2, v * 0.628)
-    const u = (2 / PI) * Math.asin(clamp((z - abs(p[2]) - 3) / (width(1536, y) - 5.3 - abs(p[2]))))
-    return tf(u, v, o)
+  const facet=(z,y,o)=>{
+    const v=(y-538)/lampHeight
+    const left=abs(tf(0,v)[2]), right=abs(tf(1,v)[2])
+    return tf(2/PI*Math.asin(clamp((z-left)/(right-left))),v,o)
   }
   for (let [cy, r, col] of [
-    [725, 27, signal],
-    [640, 50, lamp],
+    [739, 27, amber],
+    [654, 42, signal],
   ]) {
     const optic = (u, v) => {
       const a = u * tau,
@@ -2314,24 +2356,24 @@ for (let s of [-1, 1]) {
       return facet(
         598 + k * cos(a),
         cy + k * sin(a),
-        8 + 4 * (1 - v * v) + 0.21 * cos(16 * a) * v + 0.12 * cos(9 * PI * v),
+        2.8 + 1.45 * (1 - v * v) + 0.1 * cos(16 * a) * v + 0.09 * cos(9 * PI * v),
       )
     }
     grid(rearLamp, 'Indicator lens', col, 88, 30, optic, rear)
     for (let r of [0.973, 0.899])
-      path(rearLamp, 'Round optic', r > 0.92 ? red : col, seq(78, (t) => optic(t, r)).slice(1), 1.8, true)
+      path(rearLamp, 'Round optic', r > 0.92 ? red : col, seq(78, (t) => optic(t, r)).slice(1), .92, true)
     for (let j = -10; j <= 10; j++) {
       let y = (j * r) / 11,
         half = sqrt(r * r - y * y)
       path(
         rearLamp,
         'Lens flute',
-        cy === 725 ? signal : steel,
+        cy === 739 ? amber : signal,
         seq(24, (t) => {
           const x = half * (2 * t - 1)
-          return facet(598 + x, cy + y, 8.55 + 4 * (1 - (x * x + y * y) / (r * r)))
+          return facet(598 + x, cy + y, 3.01+1.45*(1-(x*x+y*y)/(r*r)))
         }),
-        0.93,
+        0.48,
       )
     }
   }
@@ -2339,19 +2381,30 @@ for (let s of [-1, 1]) {
     car,
     'Corner cap',
     paint,
-    42,
-    46,
+    54,
+    96,
     (u, v) => {
-      const a = tf(u, 1),
-        b = tail((s + 1) / 2, 0.628 + 0.372 * v),
-        y = b[1]
-      const edge = 1536 - 46 * smooth((y - 872) / 47)
-      const c = [
-        L(b[0], edge, 1 - cos((PI * u) / 2)),
-        y,
-        s * L(abs(b[2]), width(edge, y) - 2.3, sin((PI * u) / 2)),
+      // Run the outboard edge along the exact quarter-panel boundary.
+      // At the lamp, start on the seal. At the top, finish on the C-pillar.
+      const a=tf(u,1)
+      const h=tail((s+1)/2,.628+.372*v)
+      const atBelt = smooth((h[1]-belt(1536))/(928-belt(1536)))
+      const edge = 1536-46*atBelt
+      const y = min(h[1],belt(edge))
+      const d = y-sideCrease(edge)
+      const stamp=1.8*bump(d/5)-2.1*bump((d-7)/10)-3.3*smooth(d/44)
+      const outZ=width(edge,y)+stamp-2.4*bump((1536-edge)/7)
+      const x=h[0]-1.3*(1-v)
+      const z=abs(h[2])+3.45
+      const angle=u*PI/2
+      const corner=[
+        L(x,edge,1-cos(angle)),
+        L(h[1],y,u),
+        s*L(z,outZ,sin(angle))
       ]
-      return mix([a[0], y, a[2]], c, smooth(v / 0.094))
+      const pillar=[L(x,edge,u)+2*sin(PI*u),corner[1],s*(L(z,outZ,u)+5*sin(PI*u))]
+      const skin=mix(corner,pillar,smooth((v-.57)/.43))
+      return mix([a[0],h[1],a[2]],skin,smooth(v/.132))
     },
     rear,
   )
@@ -2420,7 +2473,7 @@ const ctx = {
   red,
   glass,
   optical,
-  tail,
+  tailLamp,
   back,
   width,
   bonnet,

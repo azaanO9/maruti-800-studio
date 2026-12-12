@@ -1,5 +1,6 @@
 const fs = require('node:fs')
 const original = fs.readFileSync('Studio.html','utf8')
+const version = require('node:crypto').createHash('sha256').update(original).digest('hex').slice(0,12)
 const start = original.lastIndexOf('<script>'), end = original.lastIndexOf('</script>')
 if (start < 0 || end < start) throw Error('Rebuild Studio.html before preparing Pages')
 fs.mkdirSync('docs', {recursive:true})
@@ -40,7 +41,7 @@ window.addEventListener('error',function(e) {
  if (!window.ready && e.message) unavailable('The 3D studio could not start. Try a browser with WebGL 2 and hardware acceleration enabled.')
 })
 const script = document.createElement('script')
-script.src='studio05.js'
+script.src='studio05.js?v=${version}'
 script.onerror=()=>unavailable('Download interrupted. Refresh to try again.')
 script.onload=()=>{ if(!window.ready && !document.querySelector('#load i').hidden)document.querySelector('#status').textContent='Building the vehicle' }
 document.body.appendChild(script)

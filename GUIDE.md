@@ -1,6 +1,8 @@
-# Maruti Suzuki 800 Type 3  ·  Studio 05 · MPI AC
+# Maruti Suzuki 800 Type 3  ·  Studio 05.1 · MPI AC
 
 Open **Studio.html** in desktop Chrome or Edge with WebGL 2 and hardware acceleration. It runs locally with the model, engine synthesiser, lights and road environment embedded. Initial mesh construction can take several seconds. Reload an older tab to pick up the new build.
+
+Select **Rear** or add `#rear` to the viewer URL to start at the tailgate. Toggle the lights to inspect the red lamp chambers. Select either tail lamp in Components and adjust the spread to examine the separate lenses and housings.
 
 ## Inspect the reconstruction
 
@@ -61,8 +63,8 @@ Click Audio to enable sound. Open **Engine sound** for volume, the [2002 800 rec
 
 ## Editable files
 
-- **Type3.glb** holds 5,058 meshes with PBR materials, baked vertex shading and 4,741,924 triangles. Sixteen collections organise the body, cabin and mechanical systems. Brake parts that move with the hubs remain under Running gear. Import this file for the joint hierarchy and animations.
-- **Type3.obj** and **Type3.mtl** provide the static car with split normals, 5,058 named objects and 79 material definitions. Keep the two files together. The OBJ contains 2,263,466 quads and 214,992 triangles. Quads account for 91.33% of faces. Import grouped by object for panel editing. Positions are welded within individual parts.
+- **Type3.glb** holds 5,071 meshes with PBR materials, baked vertex shading and 4,980,476 triangles. Sixteen collections organise the body, cabin and mechanical systems. Brake parts that move with the hubs remain under Running gear. Import this file for the joint hierarchy and animations.
+- **Type3.obj** and **Type3.mtl** provide the static car with split normals, 5,071 named objects and 79 material definitions. Keep the two files together. The OBJ contains 2,382,742 quads and 214,992 triangles. Quads account for 91.72% of faces. Import grouped by object for panel editing. Positions are welded within individual parts.
 - **Type3-mm.obj** uses engineering coordinates in millimetres. X points rearwards, Y to the driver's right, Z upwards. Use the same MTL. Its origin lies on the ground at the centre of the length and width. The surface probe and engineering CSV files use these axes.
 - The rendering source uses millimetres. Type3.glb and Type3.obj use metres with +Y up, the nose towards −X and the driver's left towards +Z. The viewer supplies runtime movement, the illustrative cutaway, mirror views, damage, lights, track and sound.
 
@@ -104,7 +106,7 @@ The following are nominal renderer pivots (X, up, left) in millimetres. Each ± 
 
 The earlier [body study](body-study/NOTES.md) covers the photo references, drawing alignment, 1,890 coordinates on 18 surfaces and 1,080 end-view rays. The 76 side-profile stations in `checks/outline.csv` have a mean absolute top-outline difference of 6.6 mm against image 10, reaching 48 mm near the rear. The same reference sheets guided the fit. They lack a calibrated metric depth scale and matching side passes. A physical scan or factory CAD would be needed to establish independent accuracy.
 
-The static [solid audit](checks/solids.json) found 6,695 connected shells across 5,058 meshes. After positional welding within each mesh, the audit found no boundary edges, non-manifold edges, winding conflicts, collapsed triangles or zero-volume shells. All 261 spot checks on 87 parts reached the corresponding inside surface. [Asset validation](checks/asset-results.json) reported no glTF errors or warnings. The [component test](checks/component-results.json) exercises selection and suspension linkage movement. These tests cover digital geometry and selected poses. They cannot rule out self-intersections, contact between separate components or collisions during movement and deformation. Hidden details and gauges are estimates. A single production UV atlas is absent.
+The static [solid audit](checks/solids.json) found 6,708 connected shells across 5,071 meshes. After positional welding within each mesh, the audit found no boundary edges, non-manifold edges, winding conflicts, collapsed triangles or zero-volume shells. All 261 spot checks on 87 parts reached the corresponding inside surface. [Asset validation](checks/asset-results.json) reported no glTF errors or warnings. The [component test](checks/component-results.json) exercises selection and suspension linkage movement. These tests cover digital geometry and selected poses. They cannot rule out self-intersections, contact between separate components or collisions during movement and deformation. Hidden details and gauges are estimates. A single production UV atlas is absent.
 
 The model uses a 240 Hz plastic spring lattice and trilinear interpolation with additional panel buckling driven by local longitudinal compression. A separate chassis calculation integrates tyre slip, suspension, front-wheel drive, braking, yaw, roll and pitch. Impacts can bend wheels, reduce engine output, deform panels, crack or perforate lamp covers, break glass and shear mirrors. The damage thresholds, suspension rates, grip, vehicle mass distribution and engine response are estimates. Barriers use planar contact and body panels remain attached. It does not simulate full rollovers, sheet-metal tearing or validated occupant safety. High-energy impacts can produce visible intersections. Slow devices may run below real time.
 
@@ -144,6 +146,7 @@ node checks/roundtrip.mjs
 node checks/clearance.mjs
 node checks/present.cjs
 node checks/components.cjs
+node checks/rear.cjs
 node checks/inspect.cjs
 node checks/qa.cjs
 node checks/impacts.cjs Barrier Offset Bumps Mirror

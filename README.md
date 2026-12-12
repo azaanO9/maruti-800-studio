@@ -2,11 +2,15 @@
 
 **[Launch the interactive 3D studio](https://azaano9.github.io/maruti-800-studio/)** · [Watch the 86-second trailer](https://azaano9.github.io/maruti-800-studio/trailer/)
 
-**[Download Studio 05 with the editable models (244 MB ZIP)](https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip)** · [Release notes](https://github.com/azaanO9/maruti-800-studio/releases/latest) · [User guide](GUIDE.md)
+**[Download Studio 05.1 with the editable models (ZIP)](https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip)** · [Release notes](https://github.com/azaanO9/maruti-800-studio/releases/latest) · [User guide](GUIDE.md)
 
 Explore a right-hand-drive Maruti 800 in a 3D showroom in your browser. Open the doors, lift the bonnet, inspect the F8D engine or take the car around a test track.
 
 ![Studio 05 exterior, right-hand-drive cabin and engine bay](Studio05-Views.jpg)
+
+[Inspect the updated rear view](https://azaano9.github.io/maruti-800-studio/#rear) · [See the tail lamp up close](previews/RearLampDetail.jpg)
+
+Studio 05.1 refines the rear door and tailgate seams, reshapes the wheel arch returns and separates the red stop lenses from the clear reversing strips. The trailer shows the original Studio 05 build.
 
 ## Use the viewer offline
 

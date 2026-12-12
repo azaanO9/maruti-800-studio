@@ -1,8 +1,8 @@
 {
   "counts": {
-    "objects": 5058,
-    "faces": 2478458,
-    "edgePairs": 4849420,
+    "objects": 5071,
+    "faces": 2597734,
+    "edgePairs": 5087972,
     "boundary": 0,
     "nonManifold": 0,
     "winding": 0,

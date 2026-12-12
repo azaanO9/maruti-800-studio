@@ -1,6 +1,6 @@
 // Lamp coordinates are millimetres in the common, pre-fit body frame.
 // Keep the original fracture-grid vertices in their original order.
-import { Float32BufferAttribute } from 'three'
+import { Float32BufferAttribute, FrontSide } from 'three'
 
 export function buildLamps(ctx) {
   const {
@@ -16,8 +16,8 @@ export function buildLamps(ctx) {
     L,
     clamp,
     smooth,
-    tail,
-    width,
+    tailLamp,
+    amber,
     rear,
     chrome,
     steel,
@@ -33,13 +33,17 @@ export function buildLamps(ctx) {
   } = ctx
   const { sin, cos, PI, abs, hypot, min } = Math,
     tau = 2 * PI
-  const ruby = mat('Ruby acrylic', 0xb7090b, 0.19, 0.15, 0.57)
-  const clear = mat('Clear acrylic', 0xf3f7f8, 0.18, 0.22, 0.68)
+  const ruby = mat('Ruby acrylic', 0xbb080b, 0.165, 0.12, 0.40)
+  const clear = mat('Clear acrylic', 0xe5e8e6, 0.21, 0.34, 0.78)
   const reflector = mat('Vacuum aluminium', 0xc6cbd0, 0.22, 0.88)
   const brass = mat('Socket contacts', 0xb58e50, 0.32, 0.68)
   const cable = mat('Insulation', 0x61342a, 0.62)
   const bulb = mat('Bulb glass', 0xdad6c9, 0.09, 0.23, 0.32)
   const scarlet = mat('Stop optic', 0xbe0408, 0.15, 0.22, 0.5)
+  // Tail and brake modes drive the same stop chamber. The amber and
+  // clear compartments keep their own non-emissive materials.
+  scarlet.emissive = signal.emissive
+  ruby.side = scarlet.side = clear.side = FrontSide
   const garnet = mat('Reflector red', 0x6f0206, 0.22, 0.6)
 
   // Share the perimeter vertices between face, rounded side walls and back.
@@ -349,12 +353,7 @@ export function buildLamps(ctx) {
 
     // Rear housing. The hatch edge is curved in both X and Z. Use the
     // exact same stations as the tail skin to keep the reveal continuous.
-    const tf = (u, v, o = 0) => {
-      const p = tail((s + 1) / 2, 0.628 * v),
-        a = (u * PI) / 2
-      const z = L(abs(p[2]) + 3, width(1536, p[1]) - 2.3, sin(a))
-      return [1536 + (p[0] - 1533 + o) * cos(a), p[1], s * (z + o * sin(a))]
-    }
+    const tf=(u,v,o=0)=>tailLamp(s,u,v,o)
     const rearCast = (u, v) => {
       const p = tf(u, v),
         left = abs(tf(0, v)[2]),
@@ -374,9 +373,9 @@ export function buildLamps(ctx) {
       return p
     }
     const sockets = [
-      [598, 725, 27],
-      [598, 640, 49],
-      [520, 585, 20],
+      [598, 739, 27],
+      [598, 654, 42],
+      [520, 585, 17],
     ]
     const gasket = comb.getObjectByName('Gasket'),
       base = gasket.geometry.attributes.position
@@ -412,7 +411,7 @@ export function buildLamps(ctx) {
     // Keep the moulded reversing lens in front of the red combination lens.
     reverse.renderOrder=4
     reverse.geometry.userData.mm = 0.84
-    const stripe = (u, v, o) => tf(0.048 + 0.56 * u, 0.121 + 0.205 * v, o)
+    const stripe = (u, v, o) => tf(0.043 + 0.78 * u, 0.109 + 0.159 * v, o)
     // Ease the two tight corners around the wrap without reindexing either fracture surface.
     function easeLens(mesh, w, h, xRadius, yRadius, evalPoint) {
       const geo = mesh.geometry,
@@ -430,9 +429,9 @@ export function buildLamps(ctx) {
       geo.computeVertexNormals()
     }
     easeLens(tailCover, 88, 94, 0.075, 0.075, (a, b) =>
-      tf(0.012 + 0.97 * a, 0.018 + 0.963 * b, 4 + 1.5 * sin(PI * b) + 0.074 * sin(54 * PI * b)),
+      tf(0.012 + 0.97 * a, 0.018 + 0.963 * b, 4.8 + 1.5 * sin(PI * b) + 0.024 * sin(54 * PI * b)),
     )
-    easeLens(reverse, 80, 36, 0.063, 0.165, (a, b) => stripe(a, b, 6.5 + 0.22 * sin(20 * PI * b)))
+    easeLens(reverse, 80, 36, 0.063, 0.165, (a, b) => stripe(a,b,7.55+.085*sin(20*PI*b)))
     grid(
       comb,
       'Clear strip reflector',
@@ -451,8 +450,8 @@ export function buildLamps(ctx) {
       comb,
       'Reverse lamp rim',
       red,
-      ring((u, v) => stripe(u, v, 6.2), 0.094),
-      1.53,
+      ring((u, v) => stripe(u,v,7.16),0.094),
+      1.12,
       true,
     )
     for (let i = 1; i < 24; i++) {
@@ -460,8 +459,8 @@ export function buildLamps(ctx) {
         comb,
         'Reverse prism',
         reflector,
-        seq(10, (t) => stripe(i / 24, 0.046 + 0.908 * t, 6.8)),
-        0.6,
+        seq(10, (t) => stripe(i / 24, 0.046 + 0.908 * t, 7.28)),
+        0.43,
       )
     }
     // Fluted reflectors with raised optical rims, two red combination
@@ -475,7 +474,7 @@ export function buildLamps(ctx) {
       const dish = grid(
         comb,
         'Tail reflector',
-        idx === 2 ? reflector : idx === 1 ? signal : red,
+        idx === 2 ? reflector : idx === 1 ? signal : amber,
         64,
         17,
         point,
@@ -495,10 +494,15 @@ export function buildLamps(ctx) {
       const at = (d) => faceXY(cz, cy, d)
       cyl(comb, 'Bulb ferrule', satin, at(31), at(16), r * 0.224, 24, r * 0.19)
       cyl(comb, 'Tail capsule', bulb, at(16), at(1.5), r * 0.158, 24, r * 0.18)
-      cyl(comb, 'Tail filament', idx === 2 ? reflector : signal, at(13), at(4), 2.1, 16)
+      cyl(comb, 'Tail filament', idx === 2 ? reflector : idx === 1 ? signal : amber, at(13), at(4), 2.1, 16)
       const v = (cy - 538) / (390 * 0.628),
         u = clamp((cz - abs(rearCast(0, v)[2])) / (abs(rearCast(1, v)[2]) - abs(rearCast(0, v)[2])))
       connector(comb, s, [rearCast(u, v)[0], cy, s * cz], -1, idx === 1 ? 22 : 15)
+    }
+    // The lower red reflex band is separate from the white reversing chamber.
+    grid(comb,'Reflex panel',red,66,8,(u,v)=>tf(.05+.76*u,.037+.052*v,6.12+.16*cos(52*PI*u)),rear).geometry.userData.mm=.66
+    for (const v of [.289,.694]) {
+      path(comb,'Prism boundary',garnet,seq(72,u=>tf(.035+.925*u,v,4.9+1.5*sin(PI*v))),.55)
     }
     let cell = 0,
       flute = 0
@@ -507,14 +511,14 @@ export function buildLamps(ctx) {
         m.material = cell++ === 0 ? ruby : scarlet
         m.geometry.userData.mm = 0.66
       }
-      if (m.name === 'Round optic' && m.material === lamp) m.material = garnet
-      if (m.name === 'Lens flute') m.material = flute++ < 21 ? signal : ruby
+      if (m.name === 'Round optic' && m.material === red) m.material = garnet
+      if (m.name === 'Lens flute') m.material = flute++ < 21 ? amber : signal
     }
     // Inboard screw heads and rubber seats follow the sweep of the hatch gap.
     for (let [u, v] of [
-      [0.086, 0.393],
-      [0.137, 0.862],
-      [0.835, 0.136],
+      [0.075, 0.383],
+      [0.085, 0.876],
+      [0.88, 0.149],
     ]) {
       const p = (t) => tf(u, v, t)
       cyl(comb, 'Lens grommet', garnet, p(3.5), p(6.8), 5.4, 24)
@@ -532,7 +536,7 @@ export function buildLamps(ctx) {
     }
     for (const m of comb.children) {
       m.userData.lampLayer =
-        /^(Prismatic cover|Reverse prismatic|Indicator lens|Round optic|Lens flute|Reverse prism|Lens weld|Reverse lamp rim|Lens screw|Lens grommet|Screw recess)/.test(
+        /^(Reflex panel|Prism boundary|Prismatic cover|Reverse prismatic|Indicator lens|Round optic|Lens flute|Reverse prism|Lens weld|Reverse lamp rim|Lens screw|Lens grommet|Screw recess)/.test(
           m.name,
         )
           ? 'glass'

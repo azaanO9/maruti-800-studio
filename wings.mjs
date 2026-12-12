@@ -125,6 +125,15 @@ export function buildWings(ctx) {
     const nextX = x + (r * dx) / (a * rho)
     // The lower end of each pressing runs into its bumper horizontally.
     let X = tail ? L(x, nextX, q) : nextX
+    if(axle===R && tail && y>=527){
+      // Keep the bumper junction horizontal while spreading the lip along
+      // the superellipse. The same cut angle is used by the flare below.
+      const tilt=1-smooth((y-527)/45)
+      const reach=(a+r)*pow(max(0,1-((y-266)/(b+r))**e),1/e)
+      const weight=tilt*(1-smooth(dist/45))
+      X=L(X,axle+reach+dist,weight)
+      nextY=L(nextY,y,weight)
+    }
     if (axle === R) {
       const corner = 1 - smooth(abs(x - cutX(2, y)) / 98)
       X = L(X, cutX(2, nextY) + (door ? -2.4 : 2.4) + (x - cutX(2, y) - (door ? -2.4 : 2.4)), corner)
@@ -365,7 +374,9 @@ export function buildWings(ctx) {
           ],
           v,
         )
-        const [x, y] = archPoint(axle, t, r)
+        const cut = (527-266)/(B+r)
+        const lower = Math.atan2(cut,pow(1-cut**e,1/e))/PI
+        const [x, y] = archPoint(axle, isFront?t:L(lower,b,u), r)
         const height = cubic(
           [
             [0, 0.35],
@@ -436,7 +447,7 @@ export function buildWings(ctx) {
         panel(
           well,
           'Door aperture return',
-          paint,
+          liner,
           58,
           12,
           (u, v) => {

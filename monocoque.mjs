@@ -457,9 +457,9 @@ export function buildBIW(ctx) {
       rear,
       'Seat riser end gusset',
       [
-        [688, 248, 454 * s],
-        [739, 358, 435 * s],
-        [828, 488, 356 * s],
+        [662, 248, 454 * s],
+        [679, 358, 400 * s],
+        [755, 488, 343 * s],
       ],
       82,
       17,
@@ -598,7 +598,7 @@ export function buildBIW(ctx) {
     press(
       side,
       'Rear aperture return',
-      [[mx, my, mz], pt(1290, 1154, 486), [ox - 20, oy, oz], pt(1518, 741, 451), pt(1520, 524, 433)],
+      [[mx, my, mz], pt(1290, 1154, 476), [ox - 35, oy, oz - s * 22], pt(1518, 741, 451), pt(1520, 524, 433)],
       81,
       32,
       [-1, 0, 0],
