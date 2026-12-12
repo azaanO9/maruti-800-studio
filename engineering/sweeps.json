@@ -1,0 +1,158 @@
+{
+  "method": "Skin vertices to adjacent triangles in mm. Open fractions 0, .03, .1, .25, .5, .75, 1. Each panel moves alone. Unsigned sampling cannot exclude intersections.",
+  "rows": [
+    {
+      "moving": "Front L Front skin",
+      "against": "Wing L Wing",
+      "gaps": [
+        4.176,
+        3.256,
+        3.258,
+        6.375,
+        12.455,
+        14.036,
+        11.27
+      ]
+    },
+    {
+      "moving": "Rear L Rear skin",
+      "against": "Front L Front skin",
+      "gaps": [
+        4.483,
+        3.196,
+        3.042,
+        6.456,
+        11.438,
+        13.503,
+        10.832
+      ]
+    },
+    {
+      "moving": "Rear L Rear skin",
+      "against": "Quarter L Quarter",
+      "gaps": [
+        4.247,
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15"
+      ]
+    },
+    {
+      "moving": "Tailgate Liftgate",
+      "against": "Quarter L Quarter",
+      "gaps": [
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15"
+      ]
+    },
+    {
+      "moving": "Bonnet Bonnet skin",
+      "against": "Wing L Fender crown",
+      "gaps": [
+        2.38,
+        2.406,
+        2.434,
+        2.449,
+        2.436,
+        2.643,
+        3.175
+      ]
+    },
+    {
+      "moving": "Front R Front skin",
+      "against": "Wing R Wing",
+      "gaps": [
+        4.176,
+        3.256,
+        3.258,
+        6.375,
+        12.455,
+        14.036,
+        11.27
+      ]
+    },
+    {
+      "moving": "Rear R Rear skin",
+      "against": "Front R Front skin",
+      "gaps": [
+        4.483,
+        3.196,
+        3.042,
+        6.456,
+        11.438,
+        13.503,
+        10.832
+      ]
+    },
+    {
+      "moving": "Rear R Rear skin",
+      "against": "Quarter R Quarter",
+      "gaps": [
+        4.247,
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15"
+      ]
+    },
+    {
+      "moving": "Tailgate Liftgate",
+      "against": "Quarter R Quarter",
+      "gaps": [
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15",
+        ">=15"
+      ]
+    },
+    {
+      "moving": "Bonnet Bonnet skin",
+      "against": "Wing R Fender crown",
+      "gaps": [
+        2.38,
+        2.406,
+        2.434,
+        2.449,
+        2.436,
+        2.639,
+        3.175
+      ]
+    }
+  ],
+  "radial": [
+    {
+      "corner": "Steer L",
+      "part": "Rotor hat",
+      "offsetMM": 0
+    },
+    {
+      "corner": "Axle L",
+      "part": "Drum friction track",
+      "offsetMM": 0
+    },
+    {
+      "corner": "Steer R",
+      "part": "Rotor hat",
+      "offsetMM": 0
+    },
+    {
+      "corner": "Axle R",
+      "part": "Drum friction track",
+      "offsetMM": 0
+    }
+  ],
+  "seatToBrakeX": 576
+}

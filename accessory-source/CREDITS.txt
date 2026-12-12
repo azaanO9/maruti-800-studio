@@ -1,0 +1,16 @@
+"Car Battery" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Source catalogue
+https://vinish.dev/free-3d-models/car-parts
+
+Original asset, retained without modification in car-battery.glb
+https://vinish-models.pages.dev/car-parts/car-battery.glb
+
+Adaptation for the Maruti 800 model
+The six imported components were resized to a nominal 197 x 129 x 227 mm B20 replacement envelope. The carry strap was omitted and the lead posts moved beneath the insulated terminal covers. The model uses new finishes, service markings, a tray with brackets, a hold-down bridge and cables. The mounting details are illustrative. No manufacturer supplied a scan or approved this model.
+
+Reference for replacement battery dimensions
+https://battery4u.in/product-category/car-battery-price/maruti-suzuki-car-battery/maruti-800-car-battery/
+
+To reproduce the offline geometry from the original file, run node accessory-source/convert.mjs in the project folder. The script checks the source hash, extracts indexed geometry and checks closure by position. The bundled viewer reads the converted mesh without network requests.

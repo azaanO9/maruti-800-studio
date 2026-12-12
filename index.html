@@ -1,0 +1,69 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>800 • Studio &amp; proving ground</title>
+<link rel="stylesheet" href="studio.css">
+<body>
+<header>
+<section id=brand><h1>800</h1><div><b>MARUTI SUZUKI</b><br><small>TYPE 3 &nbsp; / &nbsp; 796 CC</small></div></section>
+<nav id=nav><button id=showroom class=on>Showroom</button><button id=track>Test track</button></nav>
+<div id=actions>
+<button id=reset title="Reset vehicle" aria-label="Reset">Reset</button>
+<button id=hide title="Hide controls · H" aria-label="Hide UI">Hide UI</button>
+<button class=studio id=present title="Guided presentation">Present</button>
+</div></header>
+<div class=studio id=caption><div id=viewnumber>CAMERA &nbsp; 01 / 11</div><div id=viewname>Front three-quarter</div>
+<button id=turn title="Toggle the turntable">Auto orbit</button></div>
+<div id=showcase hidden>
+  <button id=leave aria-label="Exit presentation">Exit</button>
+  <div id=story>
+    <div id=chapter></div><h2 id=headline></h2><p id=copy></p>
+    <div id=storybar><button aria-label="Previous chapter" id=prev></button><button id=play aria-label="Pause presentation"></button><button aria-label="Next chapter" id=next></button><div id=timeline></div></div>
+  </div>
+</div>
+<aside class=studio id=tools>
+<div class=panelhead><div class=heading id=inspector>Vehicle inspector</div><button id=collapse type=button aria-label="Collapse inspector" title="Collapse inspector"></button></div>
+<div id=toolbody>
+<div class=cap>Components</div><div id=choose><select aria-label="Inspect component" id=component><option value="">Whole vehicle</option></select><button id=explode aria-label="Exploded vehicle" title="Exploded vehicle"></button></div>
+<div id=explode-controls hidden><div id=space-wrap><label for=spread>Separation<output id=gap>0%</output></label><input type=range id=spread min=0 max=100 value=0></div>
+<div id=travel-wrap hidden><label for=travel>Wheel travel<output id=stroke>0 mm</output></label><input type=range id=travel min=-60 max=85 value=0></div>
+<div id=survey hidden><select id=datum aria-label="Body service dimensions" style="width:100%;background:#27302d;color:#e8eee9;border:1px solid #37423e;padding:8px;border-radius:6px;margin-top:9px"></select><p id=reading style="font-size:11px"></p></div><button id=loose hidden style="width:100%;margin:5px 0">Individual parts</button><div id=memberbox hidden><button id=single style="width:100%">Isolate part</button></div><p id=info></p><div class=row><button id=restore>Whole vehicle</button><button id=refit>Fit</button></div></div><hr>
+<div class=cap>Surface</div><div class=row id=modes></div><hr>
+<div id=access><div class=cap>Access <button id=openall>Open all</button></div><div id=closures>
+<div id=diagram aria-hidden="true">
+<svg viewBox="0 0 76 134" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+ <path fill="#2a3234" d="M18 4Q38 0 58 4Q66 5 67 17L69 108Q69 126 60 130Q38 133 16 130Q7 126 7 108L9 17Q10 5 18 4Z"/>
+ <path id=d4 fill="#424d50" d="M12 28L14 11Q38 7 62 11L64 28Q38 23 12 28Z"/>
+ <path fill="#101619" d="M12 31Q38 24 64 31L58 47Q38 44 18 47ZM19 108H57L62 120Q38 123 14 120Z"/>
+ <path stroke="#5a6769" d="M20 51Q38 49 56 51V105H20Z"/>
+ <path id=d0 d="M10 34L16 49V73H9Z"/><path id=d1 d="M66 34L60 49V73H67Z"/>
+ <path id=d2 d="M9 76H16V106L9 112Z"/><path id=d3 d="M67 76H60V106L67 112Z"/>
+ <path id=d5 d="M14 124Q38 127 62 124L58 129H18Z"/>
+ <path d="M9 40L2 42V46L9 45M67 40L74 42V46L67 45M23 6H16L13 9M53 6H60L63 9M11 116V121L14 125M65 116V121L62 125"/>
+</svg></div>
+<div id=parts></div></div>
+<div class=row><button id=windows>Front windows ↓</button></div><label>Steering<output id=deg>0°</output></label><input aria-label=Steering id=steer type=range min=-32 max=32 value=0>
+<hr></div><div class=cap>Finish <span id=paintName>Superior white</span></div><div id=paint class=row></div><div class=row><button id=finish>Matte</button><button id=lamps>Lights</button><button id=strips class=on>Trim</button></div>
+<hr><div class=cap>Lighting</div><div class=row id=light></div>
+<details id=credits><summary>Asset credit</summary>Car Battery by <a target="_blank" rel="noopener" href="https://vinish.dev/free-3d-models/car-parts">vinish.dev</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Resized, recoloured and fitted with cables and mounts.</details></div></aside>
+<footer class=studio><section id=views></section><button id=measure title="Orthographic side, front, rear and top with dimensions">Dimensions</button></footer>
+<aside id=drivepanel class=drive>
+<div class=panelhead><h2 class=heading id=proving>Proving ground</h2></div><div class=cap>Scenario</div><select id=course aria-label=Scenario><option value=Barrier>Full-width impact</option><option value=Offset>Offset impact</option><option value=Bumps>Speed breakers</option><option value=Mirror>Mirror strikes</option><option value=Course>Free drive</option></select>
+<label>Launch speed<output id=launchval>50 km/h</output></label><input id=launch aria-label="Launch speed" type=range min=0 max=100 value=50 step=5>
+<div id=hump hidden><label for=scale>Hump height<output id=scaleval>100%</output></label><input id=scale type=range min=50 max=150 step=5 value=100></div>
+<label>Grip<output id=gripval>100%</output></label><input id=grip aria-label=Grip type=range min=20 max=120 value=100 step=5>
+<div class=row><button id=go>Launch</button><button id=repair>Repair</button></div>
+<div class=row><button id=pause>Pause</button><button id=slow>¼ speed</button><button id=sound>Audio</button></div>
+<hr><div class=cap>Camera</div><div class=row id=cameras></div>
+<div class=row><button id=beams>Beams</button><button id=rails>Chassis</button><button id=dent>Push panel</button><button id=inspect>Inspect impact</button></div>
+<label>Peak impact <output id=impact>—</output></label><label>Peak deformation <output id=def>0 mm</output></label>
+<div class=row><button id=save>Save deformed GLB</button></div><p id=tips>W S · Accelerate, brake or reverse<br>A D · Steer &nbsp; Space · Handbrake<br>R · Reset &nbsp; P · Pause &nbsp; C · Camera</p></aside>
+<div class=drive id=readout><div id=suspension hidden><div class=cap>Wheel travel · mm</div>
+<div class=wheel id=wheel0>FL<span><i></i></span><output>0</output></div>
+<div class=wheel id=wheel1>FR<span><i></i></span><output>0</output></div>
+<div class=wheel id=wheel2>RL<span><i></i></span><output>0</output></div>
+<div class=wheel id=wheel3>RR<span><i></i></span><output>0</output></div>
+<div class=cap>Peak travel / vertical g</div><output id=peaks></output></div>
+<div id=failure hidden><div class=cap>Damage</div><div id=damage></div></div></div>
+<div class=drive id=meter><div><strong id=speed>0</strong><small>km/h</small></div><div><strong id=gear>1</strong><small>gear</small></div><div><strong id=rpm>890</strong><small>rpm</small></div><div><strong id=time>0.0</strong><small>sec</small></div></div>
+<div class=drive id=pad><button data-key=KeyA>←</button><button data-key=KeyD>→</button><button data-key=KeyW>↑</button><button data-key=KeyS>↓</button><button data-key=Space>Brake</button></div>
+<section id=cut hidden><button id=cycle class=on>Cycle</button><input type=range id=rev min=850 max=5500 value=1500 step=50 aria-label="Engine RPM"><output id=revval>1500 rpm</output></section><div id=hint></div>
+<div id=load role=status><div><strong>800</strong><div>Building the vehicle</div><i></i></div></div>
+<script src="studio.js"></script></body></html>

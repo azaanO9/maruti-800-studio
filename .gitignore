@@ -1,0 +1,7 @@
+node_modules/
+studio.js
+*.zip
+Type3.glb
+Type3.obj
+Type3-mm.obj
+.env*

@@ -1,0 +1,44 @@
+{
+  "glb": {
+    "errors": 0,
+    "warnings": 0,
+    "triangles": 4741924,
+    "animations": [
+      "Front L",
+      "Front R",
+      "Rear L",
+      "Rear R",
+      "Bonnet",
+      "Tailgate",
+      "Turn left"
+    ],
+    "collections": [
+      "Body shell",
+      "Doors and lids",
+      "Bumpers and grille",
+      "Lamps",
+      "Running gear",
+      "Engine bay",
+      "Cabin",
+      "BODY_IN_WHITE",
+      "FRONT_SUSPENSION",
+      "REAR_SUSPENSION",
+      "STEERING_SYSTEM",
+      "TRANSMISSION_AND_DRIVETRAIN",
+      "BRAKING_SYSTEM",
+      "ELECTRICAL_SYSTEM",
+      "HVAC_SYSTEM",
+      "FUEL_AND_EXHAUST"
+    ],
+    "meshes": 5058
+  },
+  "obj": {
+    "objects": 5058,
+    "materials": 79,
+    "positions": 2383434,
+    "normals": 2055867,
+    "quads": 2263466,
+    "triangles": 214992,
+    "quadPercent": 91.33
+  }
+}

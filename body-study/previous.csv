@@ -1,0 +1,49 @@
+section,height_mm,reference_mm,model_mm,difference_mm
+Half width,460,723,719.4,-3.6
+Half width,490,721.5,719.6,-1.9
+Half width,510,717,716.7,-0.3
+Half width,530,709.5,716.4,6.9
+Half width,555,708,717.3,9.3
+Half width,590,706.5,718.5,12
+Half width,620,704,718.6,14.6
+Half width,655,697,715.8,18.8
+Half width,680,695.5,719.3,23.8
+Half width,700,700,719.3,19.3
+Half width,715,698.5,716.3,17.8
+Half width,730,691,715.5,24.5
+Half width,750,688,714.7,26.7
+Half width,770,688,715.1,27.1
+Half width,795,682,715.1,33.1
+Half width,820,678,712.3,34.3
+Half width,850,666.5,702.9,36.4
+Half width,875,659,696.3,37.3
+Half width,900,650.5,689.4,38.9
+Half width,1110,585,626.8,41.8
+Half width,1150,567.5,612.2,44.7
+Half width,1200,550.5,590.9,40.4
+Half width,1250,525.5,571.4,45.9
+Half width,1290,505,553.2,48.2
+Half width,1340,477.5,525,47.5
+Half width,1360,461.5,522,60.5
+Half width,1380,429.5,517.7,88.2
+Wing to Front skin,805,-716,-682.5,33.5
+Front skin to Rear skin,805,223,208,-15
+Rear skin to Quarter,805,1107,1088,-19
+Wing to Front skin,755,-725,-682.5,42.5
+Front skin to Rear skin,755,220,208,-12
+Rear skin to Quarter,755,1107,1088,-19
+Wing to Front skin,700,-728,-682.5,45.5
+Front skin to Rear skin,700,217,208,-9
+Rear skin to Quarter,700,1101,1088,-13
+Wing to Front skin,660,-728,-682.5,45.5
+Front skin to Rear skin,660,214,208,-6
+Rear skin to Quarter,660,1098,1088,-10
+Wing to Front skin,620,-728,-682.5,45.5
+Front skin to Rear skin,620,211,208,-3
+Rear skin to Quarter,620,1086,1088,2
+Wing to Front skin,550,-728,-682.5,45.5
+Front skin to Rear skin,550,208,208,0
+Wing to Front skin,520,-725,-682.5,42.5
+Front skin to Rear skin,520,208,208,0
+Wing to Front skin,470,-722,-682.5,39.5
+Front skin to Rear skin,470,206,208,2

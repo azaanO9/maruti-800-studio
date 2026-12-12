@@ -1,0 +1,79 @@
+{
+  "batches": {
+    "car": 856,
+    "biw": 82,
+    "xray": 856,
+    "underside": 758,
+    "power": 55,
+    "internals": 15,
+    "transmission": 17,
+    "steering": 28,
+    "lines": 68,
+    "electric": 31,
+    "air": 10,
+    "cooling": 10,
+    "fuel": 5,
+    "exhaust": 6,
+    "cluster": 15,
+    "fig56": 45,
+    "fig57": 60,
+    "fig60": 54,
+    "fig73": 30,
+    "fig74": 14,
+    "fig75": 34,
+    "fig76": 25,
+    "fig80": 55,
+    "assembly": 856,
+    "headL": 22,
+    "headR": 22,
+    "tailL": 25,
+    "tailR": 25,
+    "nose": 21,
+    "back": 13,
+    "grille": 12,
+    "wingL": 20,
+    "wingR": 20,
+    "quarterL": 17,
+    "quarterR": 13,
+    "frontDoorL": 30,
+    "frontDoorR": 30,
+    "rearDoorL": 25,
+    "rearDoorR": 25,
+    "hood": 7,
+    "hatch": 16,
+    "frontWheelL": 23,
+    "frontWheelR": 23,
+    "rearWheelL": 23,
+    "rearWheelR": 23,
+    "frontBrakeL": 13,
+    "frontBrakeR": 13,
+    "rearBrakeL": 13,
+    "rearBrakeR": 13,
+    "suspension": 185,
+    "frontAxle": 94,
+    "rearAxle": 91,
+    "structure": 20,
+    "cabin": 116,
+    "controls": 71,
+    "motor": 75,
+    "battery": 16
+  },
+  "strut": {
+    "neutral": {
+      "length": 495.50846065899833,
+      "upper": [
+        -941.1429191022686,
+        747.3147298690317,
+        450
+      ]
+    },
+    "loaded": {
+      "length": 429.30708403540893,
+      "upper": [
+        -941.1429191022686,
+        747.3147298690317,
+        449.99999999999994
+      ]
+    }
+  }
+}

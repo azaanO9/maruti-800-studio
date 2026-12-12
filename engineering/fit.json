@@ -1,0 +1,321 @@
+{
+  "meshes": 5058,
+  "size": [
+    3334.99,
+    1404.88,
+    1440
+  ],
+  "low": [
+    [
+      "Mud flap",
+      "Wheelhouse FR",
+      153.15
+    ],
+    [
+      "Mud flap",
+      "Wheelhouse RR",
+      153.15
+    ],
+    [
+      "Mud flap",
+      "Wheelhouse FL",
+      153.15
+    ],
+    [
+      "Mud flap",
+      "Wheelhouse RL",
+      153.15
+    ],
+    [
+      "Catalyst shell",
+      "Exhaust system",
+      171
+    ],
+    [
+      "Rear combination loom",
+      "Electrical",
+      174.04
+    ],
+    [
+      "Rear combination loom",
+      "Electrical",
+      174.27
+    ],
+    [
+      "Front exhaust",
+      "Exhaust system",
+      179.97
+    ],
+    [
+      "Rail kick-up",
+      "Structure • front L",
+      180
+    ]
+  ],
+  "hubs": [
+    [
+      -1090,
+      260,
+      607.5
+    ],
+    [
+      -1090,
+      260,
+      -607.5
+    ],
+    [
+      1085,
+      260,
+      600
+    ],
+    [
+      1085,
+      260,
+      -600
+    ]
+  ],
+  "track": [
+    1215,
+    1200
+  ],
+  "base": 2175,
+  "bonnet": [
+    [
+      "Battery polarity",
+      [
+        9.56,
+        [
+          -1170.39,
+          842.6,
+          257.63
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Intake duct",
+      [
+        11.56,
+        [
+          -1240.13,
+          815.2,
+          -117.07
+        ],
+        "Pressed reinforcement"
+      ]
+    ],
+    [
+      "Battery ferrule",
+      [
+        11.86,
+        [
+          -1191.69,
+          835.6,
+          256.93
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Battery cable boot",
+      [
+        13.27,
+        [
+          -1183.19,
+          836,
+          261.43
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Bellows",
+      [
+        14.21,
+        [
+          -1238.93,
+          811.11,
+          -223
+        ],
+        "Pressed reinforcement"
+      ]
+    ],
+    [
+      "Battery lead",
+      [
+        15.65,
+        [
+          -1186.36,
+          833.01,
+          256.61
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Battery posts",
+      [
+        20.19,
+        [
+          -1164.69,
+          833.23,
+          256.93
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Reservoir",
+      [
+        21.36,
+        [
+          -1372.77,
+          749.46,
+          -467.48
+        ],
+        "Pressed reinforcement"
+      ]
+    ],
+    [
+      "Coolant cap",
+      [
+        25.64,
+        [
+          -1312.83,
+          767,
+          -472.05
+        ],
+        "Pressed reinforcement"
+      ]
+    ],
+    [
+      "Battery stud boot",
+      [
+        29.04,
+        [
+          -1090.6,
+          836,
+          374
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Battery tie rod",
+      [
+        29.19,
+        [
+          -1089.59,
+          836,
+          375.07
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Battery clamp nut",
+      [
+        35.7,
+        [
+          -1091.94,
+          829,
+          376.85
+        ],
+        "Inner pressing"
+      ]
+    ]
+  ],
+  "struts": [
+    [
+      -941.1429191022686,
+      747.3147298690317,
+      450
+    ],
+    [
+      -941.1429191022686,
+      747.3147298690317,
+      -450
+    ]
+  ],
+  "drive": [
+    {
+      "a": [
+        -1077,
+        300,
+        292
+      ],
+      "b": [
+        -1090,
+        260,
+        475
+      ],
+      "i": -1,
+      "j": 0,
+      "anchor": ""
+    },
+    {
+      "a": [
+        -1077,
+        300,
+        -42
+      ],
+      "b": [
+        -1090,
+        260,
+        -475
+      ],
+      "i": -1,
+      "j": 1,
+      "anchor": ""
+    }
+  ],
+  "pedals": [
+    [
+      -478,
+      401,
+      -215
+    ],
+    [
+      -478,
+      401,
+      -338
+    ],
+    [
+      -478,
+      401,
+      -461
+    ]
+  ],
+  "movement": {
+    "Front L": [
+      -172.52,
+      0,
+      430.71
+    ],
+    "Front R": [
+      -172.52,
+      0,
+      -430.71
+    ],
+    "Rear L": [
+      -175.59,
+      0,
+      464.12
+    ],
+    "Rear R": [
+      -175.59,
+      0,
+      -464.12
+    ],
+    "Tailgate": [
+      227.18,
+      582.88,
+      0
+    ],
+    "Bonnet": [
+      74.91,
+      314.57,
+      0
+    ]
+  }
+}

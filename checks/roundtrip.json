@@ -1,0 +1,54 @@
+{
+  "objects": 5058,
+  "xyzMillimetres": [
+    3335,
+    1405,
+    1440
+  ],
+  "motions": [
+    {
+      "clip": "Front L",
+      "travelDegrees": [
+        60.73
+      ]
+    },
+    {
+      "clip": "Front R",
+      "travelDegrees": [
+        60.73
+      ]
+    },
+    {
+      "clip": "Rear L",
+      "travelDegrees": [
+        60.73
+      ]
+    },
+    {
+      "clip": "Rear R",
+      "travelDegrees": [
+        60.73
+      ]
+    },
+    {
+      "clip": "Bonnet",
+      "travelDegrees": [
+        64.17
+      ]
+    },
+    {
+      "clip": "Tailgate",
+      "travelDegrees": [
+        86.52
+      ]
+    },
+    {
+      "clip": "Turn left",
+      "travelDegrees": [
+        13.18,
+        11.69,
+        169.02
+      ]
+    }
+  ]
+}
