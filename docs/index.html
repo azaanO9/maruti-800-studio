@@ -1350,7 +1350,7 @@ window.addEventListener('error',function(e) {
  if (!window.ready && e.message) unavailable('The 3D studio could not start. Try a browser with WebGL 2 and hardware acceleration enabled.')
 })
 const script = document.createElement('script')
-script.src='studio05.js?v=10ad516fd550'
+script.src='studio05.js?v=ed46a61a786c'
 script.onerror=()=>unavailable('Download interrupted. Refresh to try again.')
 script.onload=()=>{ if(!window.ready && !document.querySelector('#load i').hidden)document.querySelector('#status').textContent='Building the vehicle' }
 document.body.appendChild(script)

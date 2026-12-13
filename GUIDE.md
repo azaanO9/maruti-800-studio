@@ -1,8 +1,8 @@
-# Maruti Suzuki 800 Type 3  ·  Studio 05.2 · MPI AC
+# Maruti Suzuki 800 Type 3  ·  Studio 05.3 · MPI AC
 
 Open **Studio.html** in desktop Chrome or Edge with WebGL 2 and hardware acceleration. It runs locally with the model, engine synthesiser, lights and road environment embedded. Initial mesh construction can take several seconds. Reload an older tab to pick up the new build.
 
-Select **Rear** or add `#rear` to the viewer URL to start at the tailgate. Toggle the lights to inspect the red lamp chambers. Select either tail lamp in Components and adjust the spread to examine the separate lenses and housings.
+Select **Rear** or add `#rear` to the viewer URL to start at the tailgate. The painted shoulders overlap the closed hatch slightly to conceal its two outer seams. The hatch remains a separate moving part. Toggle the lights to inspect the red lamp chambers. Select either tail lamp in Components and adjust the spread to examine the separate lenses and housings.
 
 ## Inspect the reconstruction
 

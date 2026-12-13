@@ -36,8 +36,8 @@
     "pairedMinMM": 0.5499375015208499,
     "pairedMaxMM": 56.20001220703125,
     "largestGaugeErrorMM": 0.00008447076639273021,
-    "minimumProjectedRatio": 0.42995410652862526,
-    "projectionBelow75pct": 281,
+    "minimumProjectedRatio": 0.4060894996086325,
+    "projectionBelow75pct": 375,
     "outwardOffsets": 0,
     "oblique": [
       {
@@ -50,6 +50,15 @@
         "projectionBelow75pct": 76
       },
       {
+        "id": "Maruti Suzuki 800 Type 3/Corner cap #1",
+        "nominalMM": 1.05,
+        "pairedMinMM": 1.04993,
+        "pairedMeanMM": 1.05,
+        "pairedMaxMM": 1.05007,
+        "projectedMinimumMM": 0.45144,
+        "projectionBelow75pct": 50
+      },
+      {
         "id": "Wheelhouse RR/Inner arch #1",
         "nominalMM": 1.35,
         "pairedMinMM": 1.34994,
@@ -57,6 +66,15 @@
         "pairedMaxMM": 1.35006,
         "projectedMinimumMM": 0.58045,
         "projectionBelow75pct": 46
+      },
+      {
+        "id": "Maruti Suzuki 800 Type 3/Corner cap #2",
+        "nominalMM": 1.05,
+        "pairedMinMM": 1.04993,
+        "pairedMeanMM": 1.05,
+        "pairedMaxMM": 1.05007,
+        "projectedMinimumMM": 0.42639,
+        "projectionBelow75pct": 44
       },
       {
         "id": "Wheelhouse RL/Inner arch #1",
@@ -207,10 +225,10 @@
   "curvature": {
     "triangles": 1648246,
     "flagged": 0,
-    "areaMM2": 40805034.74443996,
+    "areaMM2": 40808356.33233889,
     "flaggedAreaMM2": 0,
     "parts": [],
-    "minimumAreaRatio": 0.1900659050704157,
+    "minimumAreaRatio": 0.19000241248325656,
     "percentOfGridArea": 0
   },
   "issues": [],

@@ -1,4 +1,4 @@
-# Studio 05.2 · verification record
+# Studio 05.3 · verification record
 
 The measurement checks cover the neutral MPI AC reconstruction and the poses described below. The reference drawings belong to the user. [Audit and source register](../engineering/AUDIT.md).
 
@@ -15,7 +15,7 @@ The measurement checks cover the neutral MPI AC reconstruction and the poses des
 | [Mesh audit](solids.json) | 5,071 objects, 6,708 connected shells, 3,399,099 render vertices, 593 grid shells. Zero open boundaries, nonmanifold edges, collapsed triangles, inconsistent windings or zero-volume shells in the per-object audit. 261 of 261 inner-wall probes succeeded. |
 | [glTF](asset-results.json) | 4,980,476 triangles, 16 top-level groups and 7 rotation clips. Khronos validator returned zero errors and warnings. [Independent reopen](roundtrip.json) confirms the dimensions and return of the joints to neutral. |
 | [OBJ](topology.json) | 2,382,742 quads and 214,992 triangles. 91.72% quads by face count. 5,087,972 paired edges. The [unit check](../engineering/units.json) compared every vertex and normal, plus the face records of both OBJs. |
-| [Rear view](rear.cjs) | Chrome opened at the rear, switched the stop optics on and off with the lights and isolated both lamp assemblies with the spread set to 98%. |
+| [Rear view](rear.cjs) | Chrome opened at the rear, raised and closed the tailgate, switched the stop optics on and off with the lights and isolated both lamp assemblies with the spread set to 98%. |
 | [Impact inspection](impact-review.cjs) | Full-width, offset and mirror scenarios in Chrome. Checked extraction, isolation, original mesh comparison, paused clock, return, resume and repair. The offset GLB passed glTF validation. |
 | Crash update timing | On the development machine, 24 sampled deformation calls after a 50 km/h barrier launch averaged 329 ms in 05.1 and 12 ms in 05.2. Each sample followed four physics steps. Timings cover CPU deformation work only and exclude rendering, frame uploads and paused snapshots. |
 | Browser | Components, service spans, individual isolation, spread and restoration, travel, inspection passes, open panels, steering, driving, impact export, right-hand-drive view and F8D section tested in Chrome. |

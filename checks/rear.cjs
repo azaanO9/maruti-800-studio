@@ -18,6 +18,15 @@ const assert = require('node:assert/strict')
     await p.evaluate(() => document.getElementById('measure').click())
     await capture('Rear')
     await p.evaluate(() => document.getElementById('measure').click())
+    await capture('RearClosed')
+    const hatch = () => p.evaluate(() => document.querySelector('#parts').lastElementChild.click())
+    for (const open of [true, false]) {
+      await hatch()
+      await p.waitForFunction(open => {
+        const angle = lab.rig.children[0].getObjectByName('Tailgate').rotation.z
+        return Math.abs(angle - (open ? 1.51 : 0)) < 0.005
+      }, open)
+    }
     for (const on of [true, false]) {
       await p.evaluate(() => document.getElementById('lamps').click())
       await p.waitForFunction(on => {

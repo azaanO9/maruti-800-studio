@@ -571,12 +571,12 @@ function tailLamp(s,u,v,offset=0){
 }
 grid(boot, 'Liftgate', paint, 140, 196, tail, rear)
 for(let k of [0,1]){
-  // Recess the seal into the shut face. It follows the curve into the
-  // glass surround, with no projecting bead at the lamp's upper corner.
+  // Keep the lower edge seal beside the lamp, then turn it inside the
+  // hatch above the lens. The painted edge meets the fixed corner cap.
   const sign=2*k-1
   path(boot,'Tailgate gap',seal,seq(152,t=>{
     const [x,y,z]=tail(k,t)
-    return [x-1.55,y, z+sign*1.65]
+    return [x-1.55-9*smooth((t-.611)/.018),y, z+sign*1.65]
   }),2.36)
 }
 grid(boot,'Lower hem',paint,140,9,(u,v)=>{
@@ -605,7 +605,7 @@ for (let i of [0, 1])
     196,
     (u, v) => {
       let p = tail(i, v)
-      p[0] -= u * 53
+      p[0] -= u * 53 + 1.4 * (1-u) * smooth((v-.61)/.016)
       return p
     },
     [0, 0, 2 * i - 1],
@@ -973,7 +973,10 @@ for (let s of [-1, 1]) {
           q = f===back? line(1087,1490,961,1140)(1,v) :
             side(L(x1, x2, v)+17*v**8,L(belt(x1),1339,v),-6)
         if(f===back){
-          p[2]+=s*3.45
+          // Flush lap under the rear window frame. Keep the gasket behind
+          // the painted surface, so it is visible only with the lid raised.
+          p[2]-=s*1.25
+          p[0]+=.18
           return mix(p,q,u).map((x,i)=>x+(i===2?s*5:i===0?2:0)*sin(PI*u))
         }
         return mix(p, q, u).map((x, i) => x + (i == 2 ? s * 11 : 0) * sin(PI * u))
@@ -982,7 +985,7 @@ for (let s of [-1, 1]) {
     )
     path(car,'Pillar edge',f===back?seal:paint,seq(68,t=>{
       const p=f((s+1)/2,t)
-      if(f===back){p[0]-=1.5;p[2]+=s*1.65}
+      if(f===back){p[0]-=10.55;p[2]+=s*1.65}
       return p
     }),f===back?2.36:7)
   }
@@ -2394,8 +2397,8 @@ for (let s of [-1, 1]) {
       const d = y-sideCrease(edge)
       const stamp=1.8*bump(d/5)-2.1*bump((d-7)/10)-3.3*smooth(d/44)
       const outZ=width(edge,y)+stamp-2.4*bump((1536-edge)/7)
-      const x=h[0]-1.3*(1-v)
-      const z=abs(h[2])+3.45
+      const x=h[0]+.18
+      const z=abs(h[2])-1.25
       const angle=u*PI/2
       const corner=[
         L(x,edge,1-cos(angle)),
@@ -2404,7 +2407,7 @@ for (let s of [-1, 1]) {
       ]
       const pillar=[L(x,edge,u)+2*sin(PI*u),corner[1],s*(L(z,outZ,u)+5*sin(PI*u))]
       const skin=mix(corner,pillar,smooth((v-.57)/.43))
-      return mix([a[0],h[1],a[2]],skin,smooth(v/.132))
+      return mix(skin,[a[0],h[1],a[2]],smooth(u/.25)*(1-smooth(v/.132)))
     },
     rear,
   )
@@ -2593,4 +2596,54 @@ powertrain(ctx)
 services(ctx)
 fascia(ctx)
 giveThickness(car)
+
+// Match paint normals across the moving joint while leaving every panel
+// independently hinged. The fixed patch inherits the tangent of the lid
+// along its inner edge, fading to its own curvature over the shoulder.
+// Carry the finish around the first support loop of a flush edge.
+// The second loop still shades the inside wall when the hatch opens.
+function flushLip(panel, include) {
+  const {index, attributes, userData} = panel.geometry
+  const {gridCols, gridRows} = userData
+  const first = (gridCols-1)*(gridRows-1)*12
+  for(let t=first;t<index.count;t+=18){
+    const face=index.getX(t+1), lip=index.getX(t+2)
+    if(include(face,gridCols)) attributes.normal.copyAt(lip,attributes.normal,face)
+  }
+}
+function matchHatchEdge(panel, lid, start, end, span, column=0) {
+  const {gridRows: rows, gridCols: cols} = panel.geometry.userData
+  const outer = panel.geometry.attributes.normal
+  const source = lid.geometry.attributes.normal
+  const a = new T.Vector3(), b = new T.Vector3(), n = new T.Vector3()
+  for(let j=0;j<rows;j++){
+    const t = L(start,end,j/(rows-1))
+    const lo = Math.floor(t)
+    a.fromBufferAttribute(source,lo*span+column)
+    b.fromBufferAttribute(source,Math.ceil(t)*span+column)
+    a.lerp(b,t-lo).normalize()
+    for(let i=0;i<=5;i++){
+      const k=j*cols+i
+      n.fromBufferAttribute(outer,k).lerp(a,1-smooth(i/5)).normalize()
+      outer.setXYZ(k,n.x,n.y,n.z)
+    }
+  }
+}
+const hatchSkin = boot.getObjectByName('Liftgate')
+const hatchFrame = boot.getObjectByName('Window surround')
+flushLip(hatchFrame,(i,cols)=>i<cols)
+flushLip(hatchSkin,(i,cols)=>i>=123*cols)
+for(const panel of car.children) {
+  if(!panel.isMesh || !['Corner cap','Pillar'].includes(panel.name)) continue
+  const p=panel.geometry.attributes.position
+  if(p.getX(0)<0)continue
+  flushLip(panel,(i,cols)=>i%cols===0)
+  const left=p.getZ(0)>0
+  if(panel.name==='Corner cap'){
+    const col=left?140:0
+    matchHatchEdge(panel,hatchSkin,196*.628,196,141,col)
+  } else {
+    matchHatchEdge(panel,hatchFrame,left?400:250,left?500:150,1)
+  }
+}
 for (const material of [glass, lens]) material.side = T.FrontSide
