@@ -1211,3 +1211,30 @@ body:is([data-light='Night'], [data-light='Beams'], .driving) #hint {
     padding-inline: 2px;
   }
 }
+
+#checkParts {
+  pointer-events:auto;
+  color:var(--lime);
+  margin-top:10px;
+  width:100%;
+  padding:7px;
+  background:#c5f45b10;
+  border:1px solid #c5f45b55;
+}
+#damageReview { padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--edge) }
+#damageReview .cap {color:var(--lime); display:flex; justify-content:space-between}
+#partState {color:#ffb879}
+#reviewHelp {font-size:11px; margin:7px 0 0; color:var(--muted)}
+#refitPart {color:var(--lime)}
+body.reviewing :is(#readout,#pad,#meter) {display:none}
+body.reviewing #drivepanel .panelhead {height:42px; margin-bottom:10px}
+body.reviewing #drivepanel #tips {display:none}
+@media (max-width:800px) and (orientation:portrait) {
+  body.reviewing #drivepanel {bottom:10px; max-height:36dvh}
+  body.reviewing #drivepanel .panelhead {display:none}
+  #damageReview {padding-top:10px}
+  #partReview label {margin:6px 0 2px}
+  #partReview .row {margin-top:5px}
+}
+#resumeDrive {padding:4px 7px; color:var(--lime);font-size:11px;letter-spacing:0; text-transform:none}
+#reviewCount {margin-right:auto}

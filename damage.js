@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { bindMaterial } from './crash-skin.js'
 import { height } from './physics.mjs'
 const { cos, sin, abs, min, max, hypot, PI } = Math
 const V = T.Vector3
@@ -170,6 +171,7 @@ export function createDamage(env, meshes, glassSound) {
   const debris = [],
     extras = [],
     changes = [],
+    detached = new Map(),
     failed = new Set(),
     notes = []
   let last = 0,
@@ -236,6 +238,7 @@ export function createDamage(env, meshes, glassSound) {
       o.castShadow = true
       group.add(o)
     }
+    detached.set(key, group)
     spawn(v, group, ...center.toArray(), 0.7 - v.u * 0.31, 1.2, s * min(3, speed * 0.12), 0.056, 11 * s)
     scatter(v, ...center.toArray(), 18)
     notes.push(id + ' mirror detached')
@@ -272,6 +275,7 @@ export function createDamage(env, meshes, glassSound) {
           if (!b.m.emissive || /brow|return/i.test(b.name)) continue
           restore(b)
           let m = b.m.clone()
+          if (b.gpu) bindMaterial(m)
           m.emissive.set(0)
           if (!m.transparent) m.color.multiplyScalar(0.48)
           if (/^Diffuser/.test(b.name) && speed > 10) b.mesh.visible = false
@@ -345,6 +349,7 @@ export function createDamage(env, meshes, glassSound) {
     for (let fn of changes) fn()
     changes.length = notes.length = extras.length = debris.length = 0
     failed.clear()
+    detached.clear()
     last = time = 0
     version = -1
   }
@@ -360,5 +365,5 @@ export function createDamage(env, meshes, glassSound) {
     }
     return false
   }
-  return { extras, notes, reset, push, update, failed }
+  return { extras, notes, reset, push, update, failed, detached }
 }

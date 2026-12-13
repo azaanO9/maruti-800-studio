@@ -1,3 +1,4 @@
+import { installSkin, streamSkin } from './crash-skin.js'
 import { figure } from './figures.js'
 import { classify } from './parts.js'
 import shade from './shade.bin'
@@ -183,6 +184,8 @@ for (let b of batches.values()) {
     layer: b.layer,
     name: b.name,
     m: b.mat,
+    originalMaterial: b.mat,
+    originalIndex: geo.index,
     base: geo.attributes.position.array.slice(),
     norm: geo.attributes.normal.array.slice(),
   }
@@ -209,16 +212,28 @@ for (let b of batches.values()) {
 if (aoIndex != shade.length) throw Error('Bake shade.bin again')
 batches.clear()
 const delta = new Float32Array(template.p.length)
-let last = -1
-export function deform(cage, reset = false) {
-  if (!reset && last == cage.version) return
+let last = -1, installed = false, streaming = false
+export function installCrashSkin() {
+  installSkin(batches3D)
+  installed = true
+}
+export function deform(cage, reset = false, snapshot = false) {
+  if (!reset && last === cage.version && !(snapshot && streaming)) return
+  const wasStreaming = streaming
+  streaming = installed && !reset && !snapshot && cage.version > 0
   last = cage.version
   for (let i = 0; i < delta.length; i++) delta[i] = (cage.p[i] - cage.rest[i]) * 1000
-  for (let { mesh, base, norm, weights: w, part, unit } of batches3D) {
+  streamSkin(delta, streaming)
+  for (const b of batches3D) {
+    const { mesh, base, norm, weights: w, part, unit } = b
     if (!w) continue
+    const onGPU = streaming && b.gpu
+    if (b.gpu) mesh.frustumCulled = !onGPU
+    if (onGPU && (wasStreaming || !b.baked)) continue
     let g = mesh.geometry,
       p = g.attributes.position
-    if (reset) {
+    if (reset || onGPU) {
+      b.baked = false
       p.array.set(base)
       g.attributes.normal.array.set(norm)
       g.attributes.normal.needsUpdate = true
@@ -295,7 +310,8 @@ export function deform(cage, reset = false) {
           }
         }
       }
-      if (!cage.activity || cage.activity <= 0.015 || cage.version % 4 == 0) g.computeVertexNormals()
+      b.baked = true
+      if (!streaming || !cage.activity) g.computeVertexNormals()
     }
     p.needsUpdate = true
     g.boundingSphere = null

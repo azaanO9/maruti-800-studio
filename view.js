@@ -1,3 +1,4 @@
+import { impactInspector } from './impact-inspector.js'
 import { survey } from './survey.js'
 import { mountShowcase } from './showcase.js'
 import { catalog, paired, matches, explosion } from './parts.js'
@@ -9,7 +10,7 @@ import { section } from './cutaway.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { car, joints as J, paint, lamp, signal, optical } from './model.mjs'
-import { batches3D as meshes, beamView, deform, runningGear } from './assemble.js'
+import { batches3D as meshes, beamView, deform, installCrashSkin, runningGear } from './assemble.js'
 import { createAudio } from './audio.js'
 import { createDamage } from './damage.js'
 import { Vehicle, dt, setHumpScale } from './physics.mjs'
@@ -39,6 +40,7 @@ const env = space(sc, r),
 sc.add(rig)
 rig.add(car, beams)
 surfaceFinish(meshes)
+installCrashSkin()
 const mirrors = rearViews(r, sc, rig, meshes)
 beams.visible = false
 const cut = section()
@@ -151,6 +153,10 @@ function size() {
   dirty = true
 }
 function view(k) {
+  if (driving && review.active) {
+    if (k === 'Driver' || k === 'Chase' || dent) endReview()
+    else review.leavePart()
+  }
   if (selected) clearComponent()
   kview = k
   probePoint()
@@ -573,7 +579,16 @@ $('save').onclick = async () => {
     rig.updateMatrixWorld(true)
     for (let { mesh, m } of meshes.concat(effects.extras))
       if (mesh.visible) {
-        let o = new T.Mesh(mesh.geometry, m)
+        // Keep the GPU-only binding out of glTF, without copying vertex data.
+        let geometry = mesh.geometry
+        if (geometry.attributes.impactBind) {
+          const g = new T.BufferGeometry()
+          g.setIndex(geometry.index)
+          for (const [key, attr] of Object.entries(geometry.attributes))
+            if (key !== 'impactBind') g.setAttribute(key, attr)
+          geometry = g
+        }
+        let o = new T.Mesh(geometry, m)
         o.name = mesh.parent.name + ' ' + mesh.name + ' ' + m.name
         if (mesh.parent.userData.link) o.geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld)
         else mesh.matrixWorld.decompose(o.position, o.quaternion, o.scale)
@@ -601,6 +616,7 @@ $('hide').onclick = () => {
   size()
 }
 function ray(e) {
+  if (driving) deform(v.cage, false, true)
   cam.updateMatrixWorld(true)
   rig.updateMatrixWorld(true)
   let test = new T.Raycaster()
@@ -610,7 +626,14 @@ function ray(e) {
     false,
   )[0]
 }
+const press = new T.Vector2()
+r.domElement.addEventListener('pointerdown', (e) => press.set(e.clientX, e.clientY))
 r.domElement.addEventListener('click', (e) => {
+  if (review.active && e.detail === 1 && !dent) {
+    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 5 || !rig.visible) return
+    review.pick(ray(e)?.object)
+    return
+  }
   if (selected && !solo && car.visible && e.detail === 1) {
     const h = ray(e),
       b = h && meshes.find((b) => b.mesh === h.object)
@@ -653,6 +676,7 @@ function setDent(on) {
     : hint
 }
 $('dent').onclick = () => {
+  if (review.active) endReview()
   if (!dent) {
     if (showBeams) $('beams').click()
     $('cameras').children[1].click()
@@ -674,13 +698,18 @@ r.domElement.addEventListener('pointerdown', (e) => {
   v.cage.hit(p.x, p.y, p.z, dir.x, dir.z, 11.5)
   if (paused) {
     for (let j = 0; j < 300; j++) v.cage.step(dt)
-    deform(v.cage)
+    deform(v.cage, false, true)
   }
   dirty = true
 })
 function pause(on) {
+  if (on) {
+    deform(v.cage, false, true)
+    for (const crack of effects.extras) crack.follow()
+  }
   paused = on
   if (!on) {
+    endReview()
     setDent(false)
     env.obstacles.visible = true
     $('inspect').classList.remove('on')
@@ -692,13 +721,18 @@ function pause(on) {
   $('pause').textContent = paused ? 'Resume' : 'Pause'
   dirty = true
 }
-$('inspect').onclick = () => {
-  if ($('inspect').classList.contains('on')) {
-    setDent(false)
-    env.obstacles.visible = true
-    $('inspect').classList.remove('on')
-    return
-  }
+function endReview(keepHidden = false) {
+  review.close()
+  env.obstacles.visible = !keepHidden
+  $('inspect').classList.remove('on')
+  dirty = true
+}
+$('inspect').onclick = () => (review.active ? endReview() : inspectImpact(false))
+$('checkParts').onclick = () => inspectImpact(true)
+$('resumeDrive').onclick = () => pause(false)
+function inspectImpact(pullFirst) {
+  if (showBeams) $('beams').click()
+  if (frameOnly) chassisView(false)
   pause(true)
   setDent(false)
   $('cameras').children[1].click()
@@ -712,6 +746,7 @@ $('inspect').onclick = () => {
     c.update()
   }
   env.obstacles.visible = false
+  review.open(v, pullFirst)
   $('inspect').classList.add('on')
   $('hint').innerText = 'Paused with obstacles hidden   ·   Drag to examine the damage   ·   Resume to drive'
 }
@@ -730,10 +765,12 @@ function chassisView(keep) {
   dirty = true
 }
 $('rails').onclick = () => {
+  if (review.active) endReview(true)
   if (showBeams) $('beams').click()
   chassisView(!frameOnly)
 }
 $('beams').onclick = () => {
+  if (review.active) endReview(true)
   if (frameOnly) chassisView(false)
   showBeams = !showBeams
   if (showBeams) setDent(false)
@@ -743,6 +780,7 @@ $('beams').onclick = () => {
 $('launch').oninput = () => ($('launchval').textContent = $('launch').value + ' km/h')
 $('grip').oninput = () => ($('gripval').textContent = $('grip').value + '%')
 function respawn(speed = 0) {
+  endReview()
   keys.clear()
   acc = 0
   effects.reset()
@@ -772,12 +810,14 @@ $('go').onclick = () => {
   respawn(+$('launch').value)
 }
 $('repair').onclick = () => {
+  endReview()
   effects.reset()
   v.repair()
   deform(v.cage, true)
   dirty = true
 }
 function switchMode(on) {
+  endReview()
   if (selected) clearComponent()
   chassisView(false)
   driving = on
@@ -828,11 +868,13 @@ for (let b of $('pad').children) {
 }
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Escape') {
+    if (review.active) review.leavePart()
     probePoint()
     dirty = true
   }
   if (e.code == 'KeyH' && !e.repeat) $('hide').click()
   if (!driving) return
+  if (review.active && e.target.matches('select,input,button') && /^(Arrow|Space)/.test(e.code)) return
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault()
   keys.add(e.code)
   if (e.repeat) return
@@ -850,6 +892,17 @@ window.addEventListener('blur', () => {
 })
 const audio = createAudio($('sound'))
 const effects = createDamage(env, meshes, audio.breakGlass)
+const review = impactInspector({
+  scene: sc,
+  rig,
+  env,
+  meshes,
+  controls: c,
+  effects,
+  redraw: () => {
+    dirty = true
+  },
+})
 function telemetry() {
   $('suspension').hidden = v.course !== 'Bumps'
   $('peaks').textContent = Math.round(v.travelPeak * 1000) + ' mm  /  ' + v.peakG.toFixed(2) + ' g'
@@ -865,6 +918,7 @@ function telemetry() {
     if (v.wheelDamage[i] > 0.18) notes.push(['FL', 'FR', 'RL', 'RR'][i] + ' suspension')
   if (v.fault >= 1) notes.push('Engine stalled')
   else if (v.fault > 0.12) notes.push('Power reduced')
+  if (!notes.length && v.cage.damage > 0.001) notes.push('Body deformation')
   $('failure').hidden = !notes.length
   $('damage').textContent = notes.join('  ·  ')
 }
@@ -900,12 +954,14 @@ function frame(t) {
     env.follow(v)
     rig.position.y = v.heave
     rig.rotation.set(-v.roll, 0, -v.pitch)
-    deform(v.cage)
+    deform(v.cage, false, paused)
     effects.update(v)
     if (frameOnly) chassisView(true)
     telemetry()
     if (beams.visible) beams.update(v.cage)
-    signal.emissive.setHex(v.braking || control.hand ? 0xff1803 : lamp.emissive.getHex() ? 0x960405 : 0).multiplyScalar(1.7)
+    signal.emissive
+      .setHex(v.braking || control.hand ? 0xff1803 : lamp.emissive.getHex() ? 0x960405 : 0)
+      .multiplyScalar(1.7)
     $('speed').textContent = Math.round(Math.abs(v.u) * 3.6)
     $('gear').textContent = v.gear < 0 ? 'R' : v.gear
     $('rpm').textContent = Math.round(v.rpm)
@@ -961,7 +1017,9 @@ window.onresize = size
 $('paint').firstChild.click()
 $('strips').click()
 switchMode(false)
-if (location.hash === '#rear') document.getElementById('views').children[Object.keys(views).indexOf('Rear')].click()
+if (location.hash === '#impact') $('track').click()
+if (location.hash === '#rear')
+  document.getElementById('views').children[Object.keys(views).indexOf('Rear')].click()
 const showcase = mountShowcase({ c, size, draw: () => (dirty = true) })
 window.lab = {
   get vehicle() {

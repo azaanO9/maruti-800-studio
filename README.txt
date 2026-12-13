@@ -1,6 +1,7 @@
-MARUTI SUZUKI 800   /   TYPE 3   /   STUDIO 05.1
+MARUTI SUZUKI 800   /   TYPE 3   /   STUDIO 05.2
 
 Open Studio.html in desktop Chrome or Edge. The showroom is embedded and works offline.
+Test track > Launch > Inspect parts lets you pull out and compare damaged parts.
 Select Rear to inspect the revised tailgate, rear door seams and lights.
 Use Components > Body-in-white > Service dimensions for the workshop drawings.
 Use Components > 56, 57A, 60, 73, 74, 75, 76A and 80A for exploded figure studies.

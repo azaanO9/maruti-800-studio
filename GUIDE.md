@@ -1,4 +1,4 @@
-# Maruti Suzuki 800 Type 3  ·  Studio 05.1 · MPI AC
+# Maruti Suzuki 800 Type 3  ·  Studio 05.2 · MPI AC
 
 Open **Studio.html** in desktop Chrome or Edge with WebGL 2 and hardware acceleration. It runs locally with the model, engine synthesiser, lights and road environment embedded. Initial mesh construction can take several seconds. Reload an older tab to pick up the new build.
 
@@ -53,6 +53,14 @@ Choose a scenario, set launch speed and grip, then click **Launch**. Press **W**
 | Mirror strikes | Use Orbit and launch straight at 45 km/h. The two posts catch the left and then right mirrors. Try quarter speed. |
 | Free drive | Start from rest with W. Compare braking and cornering as grip changes. |
 
+### Inspect individual parts after a crash
+
+Use **Test track → Launch**. Once damage appears, **Inspect parts** in the damage readout pauses the simulation and pulls out the first affected assembly. **Inspect impact** starts with the whole vehicle. Pick another part on the car or in the list. The list includes breakage, reported faults and parts with at least 2 mm of local mesh displacement.
+
+**Pull out** moves a display copy up to 1 m. **Isolate** hides the car for a closer look. **Show original** toggles the intact mesh where available. **Max mesh shift** is the largest local vertex displacement from the original shape in this simulation. It excludes pull-out distance and wheel motion. Rigid translations can contribute, so the figure cannot establish material damage or repair cost. Broken mirrors are shown at their mounting location for inspection.
+
+**Put back on car** or Escape returns to the damaged vehicle. **Resume drive** continues with the same damage. These controls leave the simulation and deformed GLB export intact.
+
 **Inspect impact** pauses and hides obstacles. Drag in Orbit or Nose to inspect the damage, use Beams for the lattice, **Chassis** for the exposed running gear and rails, or choose **Save deformed GLB** for the static car in its current pose. Detached world debris is excluded. **Push panel** changes the cursor to apply a local impulse on click. Clicking the glass or a mirror can break it. Select Push panel again to orbit. **Repair** restores the car in place. **Reset** returns to the start. Switching to the showroom clears damage.
 
 The suspension lane uses nominal heights of 75, 55, 93, 93, 54, 54 and 125 mm, with an isolated hump on each side and a final raised table. Wheel travel is signed displacement relative to the body. Positive indicates compression. Lift indicates unloaded tyres. Peak travel is the maximum absolute excursion. Vertical g is the sprung body's peak vertical acceleration excluding gravity.
@@ -85,7 +93,7 @@ Click Audio to enable sound. Open **Engine sound** for volume, the [2002 800 rec
 | `solids.mjs` | Panel backs and edge walls, thickness control at tight radii, periodic seams and tube ends |
 | `showcase.js`, `studio.css`, `index.html` | Presentation, line icons, inspector layout and controls |
 | `assemble.js`, `parts.js`, `view.js` | Viewer assembly, part selection and rendering |
-| `physics.mjs`, `damage.js` | Driving, suspension and deformation in the interactive build |
+| `physics.mjs`, `damage.js`, `crash-skin.js`, `impact-inspector.js` | Driving, suspension and deformation in the interactive build |
 
 ### Pivots and motion
 
@@ -107,6 +115,8 @@ The following are nominal renderer pivots (X, up, left) in millimetres. Each ± 
 The earlier [body study](body-study/NOTES.md) covers the photo references, drawing alignment, 1,890 coordinates on 18 surfaces and 1,080 end-view rays. The 76 side-profile stations in `checks/outline.csv` have a mean absolute top-outline difference of 6.6 mm against image 10, reaching 48 mm near the rear. The same reference sheets guided the fit. They lack a calibrated metric depth scale and matching side passes. A physical scan or factory CAD would be needed to establish independent accuracy.
 
 The static [solid audit](checks/solids.json) found 6,708 connected shells across 5,071 meshes. After positional welding within each mesh, the audit found no boundary edges, non-manifold edges, winding conflicts, collapsed triangles or zero-volume shells. All 261 spot checks on 87 parts reached the corresponding inside surface. [Asset validation](checks/asset-results.json) reported no glTF errors or warnings. The [component test](checks/component-results.json) exercises selection and suspension linkage movement. These tests cover digital geometry and selected poses. They cannot rule out self-intersections, contact between separate components or collisions during movement and deformation. Hidden details and gauges are estimates. A single production UV atlas is absent.
+
+The live renderer streams a 14 × 7 × 7 deformation field to the GPU. Glass and lens fracture paths follow CPU vertices. Pausing for inspection or export builds a full-resolution snapshot and can briefly delay the switch.
 
 The model uses a 240 Hz plastic spring lattice and trilinear interpolation with additional panel buckling driven by local longitudinal compression. A separate chassis calculation integrates tyre slip, suspension, front-wheel drive, braking, yaw, roll and pitch. Impacts can bend wheels, reduce engine output, deform panels, crack or perforate lamp covers, break glass and shear mirrors. The damage thresholds, suspension rates, grip, vehicle mass distribution and engine response are estimates. Barriers use planar contact and body panels remain attached. It does not simulate full rollovers, sheet-metal tearing or validated occupant safety. High-energy impacts can produce visible intersections. Slow devices may run below real time.
 
@@ -150,6 +160,7 @@ node checks/rear.cjs
 node checks/inspect.cjs
 node checks/qa.cjs
 node checks/impacts.cjs Barrier Offset Bumps Mirror
+node checks/impact-review.cjs
 node audio-work/qa.cjs
 ```
 

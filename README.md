@@ -2,11 +2,19 @@
 
 **[Launch the interactive 3D studio](https://azaano9.github.io/maruti-800-studio/)** · [Watch the 86-second trailer](https://azaano9.github.io/maruti-800-studio/trailer/)
 
-**[Download Studio 05.1 with the editable models (ZIP)](https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip)** · [Release notes](https://github.com/azaanO9/maruti-800-studio/releases/latest) · [User guide](GUIDE.md)
+**[Download Studio 05.2 with the editable models (ZIP)](https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip)** · [Release notes](https://github.com/azaanO9/maruti-800-studio/releases/latest) · [User guide](GUIDE.md)
 
 Explore a right-hand-drive Maruti 800 in a 3D showroom in your browser. Open the doors, lift the bonnet, inspect the F8D engine or take the car around a test track.
 
 ![Studio 05 exterior, right-hand-drive cabin and engine bay](Studio05-Views.jpg)
+
+## Crash inspection
+
+[Open the test track](https://azaano9.github.io/maruti-800-studio/#impact) and select **Launch**. After the collision, choose **Inspect parts**. Pull a damaged assembly away from the vehicle, isolate it or compare its shape with the original. **Put back on car** preserves the damage. **Repair** clears it.
+
+![Inspecting a pulled-out bonnet after a barrier impact](previews/ImpactInspection.jpg)
+
+Studio 05.2 moves live body deformation to the GPU. Pausing for inspection and export produces a detailed CPU snapshot. Timing and limitations are in the [verification record](checks/RESULTS.md).
 
 [Inspect the updated rear view](https://azaano9.github.io/maruti-800-studio/#rear) · [See the tail lamp up close](previews/RearLampDetail.jpg)
 

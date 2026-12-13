@@ -1216,6 +1216,33 @@ body:is([data-light='Night'], [data-light='Beams'], .driving) #hint {
     padding-inline: 2px;
   }
 }
+
+#checkParts {
+  pointer-events:auto;
+  color:var(--lime);
+  margin-top:10px;
+  width:100%;
+  padding:7px;
+  background:#c5f45b10;
+  border:1px solid #c5f45b55;
+}
+#damageReview { padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--edge) }
+#damageReview .cap {color:var(--lime); display:flex; justify-content:space-between}
+#partState {color:#ffb879}
+#reviewHelp {font-size:11px; margin:7px 0 0; color:var(--muted)}
+#refitPart {color:var(--lime)}
+body.reviewing :is(#readout,#pad,#meter) {display:none}
+body.reviewing #drivepanel .panelhead {height:42px; margin-bottom:10px}
+body.reviewing #drivepanel #tips {display:none}
+@media (max-width:800px) and (orientation:portrait) {
+  body.reviewing #drivepanel {bottom:10px; max-height:36dvh}
+  body.reviewing #drivepanel .panelhead {display:none}
+  #damageReview {padding-top:10px}
+  #partReview label {margin:6px 0 2px}
+  #partReview .row {margin-top:5px}
+}
+#resumeDrive {padding:4px 7px; color:var(--lime);font-size:11px;letter-spacing:0; text-transform:none}
+#reviewCount {margin-right:auto}
 </style>
 <style>
 #film{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ffffff21;border-radius:7px;text-decoration:none;color:#ecf4ee;height:35px;padding:0 12px;font-weight:600;font-size:12px}
@@ -1276,7 +1303,21 @@ body.hide #film{display:none}
 <details id=credits><summary>Asset credit</summary>Car Battery by <a target="_blank" rel="noopener" href="https://vinish.dev/free-3d-models/car-parts">vinish.dev</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Resized, recoloured and fitted with cables and mounts.</details></div></aside>
 <footer class=studio><section id=views></section><button id=measure title="Orthographic side, front, rear and top with dimensions">Dimensions</button></footer>
 <aside id=drivepanel class=drive>
-<div class=panelhead><h2 class=heading id=proving>Proving ground</h2></div><div class=cap>Scenario</div><select id=course aria-label=Scenario><option value=Barrier>Full-width impact</option><option value=Offset>Offset impact</option><option value=Bumps>Speed breakers</option><option value=Mirror>Mirror strikes</option><option value=Course>Free drive</option></select>
+<div class=panelhead><h2 class=heading id=proving>Proving ground</h2></div>
+<section id=damageReview hidden>
+<div class=cap>Impact inspection <span id=reviewCount></span><button id=resumeDrive>Resume drive</button></div>
+<select id=damagedPart aria-label="Damaged part"></select>
+<div id=partReview hidden>
+<label>Condition <output id=partState></output></label>
+<label title="Largest simulated vertex movement in this part, excluding its pull-out distance">Max mesh shift <output id=shiftValue></output></label>
+<label for=pullDistance>Pull out <output id=pullValue></output></label>
+<input id=pullDistance type=range min=0 max=1000 step=10 value=450>
+<div class=row><button id=isolateDamage>Isolate</button><button id=compareDamage>Show original</button></div>
+<div class=row><button id=refitPart>Put back on car</button></div>
+</div>
+<p id=reviewHelp></p>
+</section>
+<div class=cap>Scenario</div><select id=course aria-label=Scenario><option value=Barrier>Full-width impact</option><option value=Offset>Offset impact</option><option value=Bumps>Speed breakers</option><option value=Mirror>Mirror strikes</option><option value=Course>Free drive</option></select>
 <label>Launch speed<output id=launchval>50 km/h</output></label><input id=launch aria-label="Launch speed" type=range min=0 max=100 value=50 step=5>
 <div id=hump hidden><label for=scale>Hump height<output id=scaleval>100%</output></label><input id=scale type=range min=50 max=150 step=5 value=100></div>
 <label>Grip<output id=gripval>100%</output></label><input id=grip aria-label=Grip type=range min=20 max=120 value=100 step=5>
@@ -1292,7 +1333,7 @@ body.hide #film{display:none}
 <div class=wheel id=wheel2>RL<span><i></i></span><output>0</output></div>
 <div class=wheel id=wheel3>RR<span><i></i></span><output>0</output></div>
 <div class=cap>Peak travel / vertical g</div><output id=peaks></output></div>
-<div id=failure hidden><div class=cap>Damage</div><div id=damage></div></div></div>
+<div id=failure hidden><div class=cap>Damage</div><div id=damage></div><button id=checkParts>Inspect parts</button></div></div>
 <div class=drive id=meter><div><strong id=speed>0</strong><small>km/h</small></div><div><strong id=gear>1</strong><small>gear</small></div><div><strong id=rpm>890</strong><small>rpm</small></div><div><strong id=time>0.0</strong><small>sec</small></div></div>
 <div class=drive id=pad><button data-key=KeyA>←</button><button data-key=KeyD>→</button><button data-key=KeyW>↑</button><button data-key=KeyS>↓</button><button data-key=Space>Brake</button></div>
 <section id=cut hidden><button id=cycle class=on>Cycle</button><input type=range id=rev min=850 max=5500 value=1500 step=50 aria-label="Engine RPM"><output id=revval>1500 rpm</output></section><div id=hint></div>
@@ -1309,7 +1350,7 @@ window.addEventListener('error',function(e) {
  if (!window.ready && e.message) unavailable('The 3D studio could not start. Try a browser with WebGL 2 and hardware acceleration enabled.')
 })
 const script = document.createElement('script')
-script.src='studio05.js?v=dab9ee26b0bd'
+script.src='studio05.js?v=10ad516fd550'
 script.onerror=()=>unavailable('Download interrupted. Refresh to try again.')
 script.onload=()=>{ if(!window.ready && !document.querySelector('#load i').hidden)document.querySelector('#status').textContent='Building the vehicle' }
 document.body.appendChild(script)
