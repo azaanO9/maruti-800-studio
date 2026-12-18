@@ -1,0 +1,6060 @@
+{
+  "size": 8192,
+  "padding": 8,
+  "origin": "top left",
+  "material": "Pearl ivory",
+  "pixelsPerMM": 1.935,
+  "utilisation": 0.773,
+  "charts": [
+    {
+      "name": "Roof_and_pillars_Roof_01",
+      "part": "outer",
+      "x": 8,
+      "y": 8,
+      "w": 2840,
+      "h": 1787,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_R_Metalwork_Front_skin_01",
+      "part": "outer",
+      "x": 2864,
+      "y": 8,
+      "w": 1789,
+      "h": 1294,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_L_Metalwork_Front_skin_01",
+      "part": "outer",
+      "x": 4669,
+      "y": 8,
+      "w": 1789,
+      "h": 1294,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Bonnet_Bonnet_skin_01",
+      "part": "outer",
+      "x": 8,
+      "y": 1811,
+      "w": 2212,
+      "h": 1283,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "outer",
+      "x": 2236,
+      "y": 1811,
+      "w": 2167,
+      "h": 1208,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Rear_skin_01",
+      "part": "outer",
+      "x": 4419,
+      "y": 1811,
+      "w": 1836,
+      "h": 1098,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_L_Metalwork_Rear_skin_01",
+      "part": "outer",
+      "x": 6271,
+      "y": 1811,
+      "w": 1836,
+      "h": 1098,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Hatch_Liftgate_01",
+      "part": "outer",
+      "x": 8,
+      "y": 3110,
+      "w": 2101,
+      "h": 819,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_inner_pressing_01",
+      "part": "outer",
+      "x": 2125,
+      "y": 3110,
+      "w": 2101,
+      "h": 805,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_L_Quarter_01",
+      "part": "outer",
+      "x": 4242,
+      "y": 3110,
+      "w": 920,
+      "h": 791,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_R_Quarter_01",
+      "part": "outer",
+      "x": 5178,
+      "y": 3110,
+      "w": 870,
+      "h": 746,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_R_Wing_01",
+      "part": "outer",
+      "x": 6064,
+      "y": 3110,
+      "w": 1704,
+      "h": 716,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_L_Wing_01",
+      "part": "outer",
+      "x": 6474,
+      "y": 8,
+      "w": 1704,
+      "h": 716,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Roof_01",
+      "part": "inner",
+      "x": 8,
+      "y": 3945,
+      "w": 909,
+      "h": 572,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Grille_assembly_Nose_support_01",
+      "part": "outer",
+      "x": 933,
+      "y": 3945,
+      "w": 566,
+      "h": 441,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Grille_assembly_Nose_support_02",
+      "part": "outer",
+      "x": 1515,
+      "y": 3945,
+      "w": 566,
+      "h": 441,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_R_Metalwork_Front_skin_01",
+      "part": "inner",
+      "x": 2097,
+      "y": 3945,
+      "w": 573,
+      "h": 414,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_L_Metalwork_Front_skin_01",
+      "part": "inner",
+      "x": 2686,
+      "y": 3945,
+      "w": 573,
+      "h": 414,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Bonnet_skin_01",
+      "part": "inner",
+      "x": 3275,
+      "y": 3945,
+      "w": 708,
+      "h": 411,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "inner",
+      "x": 3999,
+      "y": 3945,
+      "w": 694,
+      "h": 387,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Wheelhouse_FR_Apron_01",
+      "part": "outer",
+      "x": 4709,
+      "y": 3945,
+      "w": 1106,
+      "h": 359,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wheelhouse_FL_Apron_01",
+      "part": "outer",
+      "x": 5831,
+      "y": 3945,
+      "w": 1106,
+      "h": 359,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Rear_skin_01",
+      "part": "inner",
+      "x": 6953,
+      "y": 3945,
+      "w": 588,
+      "h": 352,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_L_Metalwork_Rear_skin_01",
+      "part": "inner",
+      "x": 7557,
+      "y": 3945,
+      "w": 588,
+      "h": 352,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_01",
+      "part": "outer",
+      "x": 8,
+      "y": 4533,
+      "w": 946,
+      "h": 314,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_02",
+      "part": "outer",
+      "x": 970,
+      "y": 4533,
+      "w": 946,
+      "h": 314,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Fuel_flap_Fuel_door_01",
+      "part": "outer",
+      "x": 1932,
+      "y": 4533,
+      "w": 285,
+      "h": 270,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Hatch_Liftgate_01",
+      "part": "inner",
+      "x": 2233,
+      "y": 4533,
+      "w": 673,
+      "h": 262,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_inner_pressing_01",
+      "part": "inner",
+      "x": 2922,
+      "y": 4533,
+      "w": 673,
+      "h": 258,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_L_Quarter_01",
+      "part": "inner",
+      "x": 3611,
+      "y": 4533,
+      "w": 295,
+      "h": 253,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wheelhouse_FR_Upper_rail_01",
+      "part": "outer",
+      "x": 3922,
+      "y": 4533,
+      "w": 1137,
+      "h": 249,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wheelhouse_FL_Upper_rail_01",
+      "part": "outer",
+      "x": 5075,
+      "y": 4533,
+      "w": 1137,
+      "h": 249,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_R_Quarter_01",
+      "part": "inner",
+      "x": 6228,
+      "y": 4533,
+      "w": 279,
+      "h": 239,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_R_Wing_01",
+      "part": "inner",
+      "x": 6523,
+      "y": 4533,
+      "w": 546,
+      "h": 229,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_L_Wing_01",
+      "part": "inner",
+      "x": 7085,
+      "y": 4533,
+      "w": 546,
+      "h": 229,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Closures_and_flanges_Vent_plenum_01",
+      "part": "outer",
+      "x": 8,
+      "y": 4863,
+      "w": 2361,
+      "h": 225,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Hatch_surround_Hatch_aperture_pressing_01",
+      "part": "outer",
+      "x": 2385,
+      "y": 4863,
+      "w": 1908,
+      "h": 183,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Hatch_surround_Hatch_aperture_pressing_02",
+      "part": "outer",
+      "x": 4309,
+      "y": 4863,
+      "w": 1908,
+      "h": 183,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_return_02",
+      "part": "outer",
+      "x": 6233,
+      "y": 4863,
+      "w": 629,
+      "h": 172,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_return_02",
+      "part": "outer",
+      "x": 6878,
+      "y": 4863,
+      "w": 629,
+      "h": 172,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_R_Shut_face_01",
+      "part": "outer",
+      "x": 7523,
+      "y": 4863,
+      "w": 624,
+      "h": 168,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_L_Shut_face_01",
+      "part": "outer",
+      "x": 8,
+      "y": 5104,
+      "w": 624,
+      "h": 168,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_lower_fold_01",
+      "part": "outer",
+      "x": 648,
+      "y": 5104,
+      "w": 2130,
+      "h": 165,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_lower_fold_01",
+      "part": "outer",
+      "x": 2794,
+      "y": 5104,
+      "w": 2130,
+      "h": 165,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_R_Metalwork_Door_return_01",
+      "part": "outer",
+      "x": 4940,
+      "y": 5104,
+      "w": 1273,
+      "h": 162,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Front_L_Metalwork_Door_return_01",
+      "part": "outer",
+      "x": 6229,
+      "y": 5104,
+      "w": 1273,
+      "h": 162,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_return_01",
+      "part": "outer",
+      "x": 8,
+      "y": 5288,
+      "w": 1285,
+      "h": 161,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_return_01",
+      "part": "outer",
+      "x": 1309,
+      "y": 5288,
+      "w": 1285,
+      "h": 161,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Front_R_Metalwork_Door_return_02",
+      "part": "outer",
+      "x": 2610,
+      "y": 5288,
+      "w": 1285,
+      "h": 161,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Front_L_Metalwork_Door_return_02",
+      "part": "outer",
+      "x": 3911,
+      "y": 5288,
+      "w": 1285,
+      "h": 161,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Wing_R_Shut_face_01",
+      "part": "outer",
+      "x": 5212,
+      "y": 5288,
+      "w": 1271,
+      "h": 160,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_L_Shut_face_01",
+      "part": "outer",
+      "x": 6499,
+      "y": 5288,
+      "w": 1271,
+      "h": 160,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_01",
+      "part": "outer",
+      "x": 8,
+      "y": 5465,
+      "w": 1312,
+      "h": 144,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_03",
+      "part": "outer",
+      "x": 1336,
+      "y": 5465,
+      "w": 1312,
+      "h": 144,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Wing_R_Fender_crown_01",
+      "part": "outer",
+      "x": 2664,
+      "y": 5465,
+      "w": 1224,
+      "h": 142,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_L_Fender_crown_01",
+      "part": "outer",
+      "x": 3904,
+      "y": 5465,
+      "w": 1224,
+      "h": 142,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Grille_assembly_Nose_support_01",
+      "part": "inner",
+      "x": 5144,
+      "y": 5465,
+      "w": 181,
+      "h": 141,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Grille_assembly_Nose_support_02",
+      "part": "inner",
+      "x": 5341,
+      "y": 5465,
+      "w": 181,
+      "h": 141,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_R_Quarter_window_ledge_01",
+      "part": "outer",
+      "x": 5538,
+      "y": 5465,
+      "w": 787,
+      "h": 141,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_L_Quarter_window_ledge_01",
+      "part": "outer",
+      "x": 6341,
+      "y": 5465,
+      "w": 787,
+      "h": 141,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_reinforcement_01",
+      "part": "outer",
+      "x": 8,
+      "y": 5625,
+      "w": 5726,
+      "h": 137,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_glass_R_Window_surround_01",
+      "part": "outer",
+      "x": 8,
+      "y": 5778,
+      "w": 2721,
+      "h": 128,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_glass_L_Window_surround_01",
+      "part": "outer",
+      "x": 2745,
+      "y": 5778,
+      "w": 2721,
+      "h": 128,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_R_Metalwork_Door_lower_fold_01",
+      "part": "outer",
+      "x": 5482,
+      "y": 5778,
+      "w": 1721,
+      "h": 128,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_L_Metalwork_Door_lower_fold_01",
+      "part": "outer",
+      "x": 5750,
+      "y": 5625,
+      "w": 1721,
+      "h": 128,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Rear_window_Window_surround_01",
+      "part": "outer",
+      "x": 8,
+      "y": 5922,
+      "w": 5756,
+      "h": 127,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_R_Lower_wing_mounting_shelf_01",
+      "part": "outer",
+      "x": 5780,
+      "y": 5922,
+      "w": 455,
+      "h": 127,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_L_Lower_wing_mounting_shelf_01",
+      "part": "outer",
+      "x": 6251,
+      "y": 5922,
+      "w": 455,
+      "h": 127,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_R_Lower_wing_mounting_shelf_01",
+      "part": "outer",
+      "x": 6722,
+      "y": 5922,
+      "w": 421,
+      "h": 127,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_L_Lower_wing_mounting_shelf_01",
+      "part": "outer",
+      "x": 7159,
+      "y": 5922,
+      "w": 421,
+      "h": 127,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Closures_and_flanges_Rocker_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6065,
+      "w": 2930,
+      "h": 124,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Closures_and_flanges_Rocker_02",
+      "part": "outer",
+      "x": 2954,
+      "y": 6065,
+      "w": 2930,
+      "h": 124,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Cowl_and_wipers_Cowl_corner_01",
+      "part": "outer",
+      "x": 5900,
+      "y": 6065,
+      "w": 365,
+      "h": 116,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Cowl_and_wipers_Cowl_corner_02",
+      "part": "outer",
+      "x": 6281,
+      "y": 6065,
+      "w": 365,
+      "h": 116,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wheelhouse_FR_Apron_01",
+      "part": "inner",
+      "x": 6662,
+      "y": 6065,
+      "w": 354,
+      "h": 115,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wheelhouse_FL_Apron_01",
+      "part": "inner",
+      "x": 7032,
+      "y": 6065,
+      "w": 354,
+      "h": 115,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_R_Window_assembly_Window_surround_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6205,
+      "w": 4335,
+      "h": 115,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_L_Window_assembly_Window_surround_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6336,
+      "w": 4335,
+      "h": 115,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_R_Wing_mounting_flange_01",
+      "part": "outer",
+      "x": 4359,
+      "y": 6336,
+      "w": 1225,
+      "h": 112,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_L_Wing_mounting_flange_01",
+      "part": "outer",
+      "x": 5600,
+      "y": 6336,
+      "w": 1225,
+      "h": 112,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_R_Window_assembly_Window_surround_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6467,
+      "w": 4508,
+      "h": 110,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_L_Window_assembly_Window_surround_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6593,
+      "w": 4508,
+      "h": 110,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Windscreen_Window_surround_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6719,
+      "w": 6586,
+      "h": 108,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Grille_assembly_Upper_nose_lip_01",
+      "part": "outer",
+      "x": 6610,
+      "y": 6719,
+      "w": 1491,
+      "h": 108,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_R_Arch_flare_01",
+      "part": "outer",
+      "x": 4532,
+      "y": 6593,
+      "w": 1574,
+      "h": 104,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_L_Arch_flare_01",
+      "part": "outer",
+      "x": 6122,
+      "y": 6593,
+      "w": 1574,
+      "h": 104,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_R_Metalwork_Sill_cap_01",
+      "part": "outer",
+      "x": 4532,
+      "y": 6467,
+      "w": 1766,
+      "h": 103,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Front_L_Metalwork_Sill_cap_01",
+      "part": "outer",
+      "x": 6314,
+      "y": 6467,
+      "w": 1766,
+      "h": 103,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Hatch_surround_Hatch_header_return_01",
+      "part": "outer",
+      "x": 4359,
+      "y": 6205,
+      "w": 1688,
+      "h": 102,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_01",
+      "part": "inner",
+      "x": 7712,
+      "y": 6593,
+      "w": 303,
+      "h": 101,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_02",
+      "part": "inner",
+      "x": 6841,
+      "y": 6336,
+      "w": 303,
+      "h": 101,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Closures_and_flanges_Pinch_weld_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6843,
+      "w": 2930,
+      "h": 101,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Closures_and_flanges_Pinch_weld_02",
+      "part": "outer",
+      "x": 2954,
+      "y": 6843,
+      "w": 2930,
+      "h": 101,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Post_01",
+      "part": "face 1",
+      "x": 5900,
+      "y": 6843,
+      "w": 617,
+      "h": 101,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_01",
+      "part": "face 2",
+      "x": 6533,
+      "y": 6843,
+      "w": 617,
+      "h": 101,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_03",
+      "part": "face 1",
+      "x": 7166,
+      "y": 6843,
+      "w": 617,
+      "h": 101,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_03",
+      "part": "face 2",
+      "x": 7160,
+      "y": 6336,
+      "w": 617,
+      "h": 101,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_02",
+      "part": "face 1",
+      "x": 6063,
+      "y": 6205,
+      "w": 632,
+      "h": 100,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_02",
+      "part": "face 2",
+      "x": 6711,
+      "y": 6205,
+      "w": 632,
+      "h": 100,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_04",
+      "part": "face 1",
+      "x": 7359,
+      "y": 6205,
+      "w": 632,
+      "h": 100,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_04",
+      "part": "face 2",
+      "x": 7402,
+      "y": 6065,
+      "w": 632,
+      "h": 100,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Wing_R_Arch_flare_01",
+      "part": "outer",
+      "x": 8,
+      "y": 6960,
+      "w": 1461,
+      "h": 96,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_L_Arch_flare_01",
+      "part": "outer",
+      "x": 1485,
+      "y": 6960,
+      "w": 1461,
+      "h": 96,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Sill_cap_01",
+      "part": "outer",
+      "x": 2962,
+      "y": 6960,
+      "w": 1640,
+      "h": 94,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_L_Metalwork_Sill_cap_01",
+      "part": "outer",
+      "x": 4618,
+      "y": 6960,
+      "w": 1640,
+      "h": 94,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_quarter_R_Corner_cap_01",
+      "part": "outer",
+      "x": 6274,
+      "y": 6960,
+      "w": 314,
+      "h": 93,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Rear_quarter_L_Corner_cap_01",
+      "part": "outer",
+      "x": 6604,
+      "y": 6960,
+      "w": 314,
+      "h": 93,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Fuel_flap_Fuel_door_01",
+      "part": "inner",
+      "x": 6934,
+      "y": 6960,
+      "w": 91,
+      "h": 87,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Closures_and_flanges_Vent_plenum_01",
+      "part": "underside",
+      "x": 7041,
+      "y": 6960,
+      "w": 850,
+      "h": 81,
+      "turned": true,
+      "weight": 0.36
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_return_01",
+      "part": "outer",
+      "x": 7219,
+      "y": 5778,
+      "w": 894,
+      "h": 81,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_return_02",
+      "part": "outer",
+      "x": 7144,
+      "y": 5465,
+      "w": 894,
+      "h": 81,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Wheelhouse_FR_Upper_rail_01",
+      "part": "inner",
+      "x": 7799,
+      "y": 6843,
+      "w": 364,
+      "h": 80,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wheelhouse_FL_Upper_rail_01",
+      "part": "inner",
+      "x": 7793,
+      "y": 6336,
+      "w": 364,
+      "h": 80,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_02",
+      "part": "outer",
+      "x": 8,
+      "y": 7072,
+      "w": 1110,
+      "h": 79,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_04",
+      "part": "outer",
+      "x": 1134,
+      "y": 7072,
+      "w": 1110,
+      "h": 79,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Headlamp_brow_01",
+      "part": "outer",
+      "x": 2260,
+      "y": 7072,
+      "w": 484,
+      "h": 78,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Headlamp_brow_01",
+      "part": "outer",
+      "x": 2760,
+      "y": 7072,
+      "w": 484,
+      "h": 78,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Cant_rail_01",
+      "part": "outer",
+      "x": 3260,
+      "y": 7072,
+      "w": 2648,
+      "h": 76,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Cant_rail_02",
+      "part": "outer",
+      "x": 8,
+      "y": 7167,
+      "w": 2648,
+      "h": 76,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_01",
+      "part": "face 1",
+      "x": 2672,
+      "y": 7167,
+      "w": 175,
+      "h": 66,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_01",
+      "part": "face 2",
+      "x": 2863,
+      "y": 7167,
+      "w": 175,
+      "h": 66,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_02",
+      "part": "face 1",
+      "x": 3054,
+      "y": 7167,
+      "w": 175,
+      "h": 66,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_02",
+      "part": "face 2",
+      "x": 3245,
+      "y": 7167,
+      "w": 175,
+      "h": 66,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_02",
+      "part": "face 5",
+      "x": 3436,
+      "y": 7167,
+      "w": 80,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_02",
+      "part": "face 6",
+      "x": 3532,
+      "y": 7167,
+      "w": 80,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_02",
+      "part": "face 5",
+      "x": 3628,
+      "y": 7167,
+      "w": 80,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_02",
+      "part": "face 6",
+      "x": 3724,
+      "y": 7167,
+      "w": 80,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_01",
+      "part": "face 5",
+      "x": 3820,
+      "y": 7167,
+      "w": 72,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_01",
+      "part": "face 6",
+      "x": 3908,
+      "y": 7167,
+      "w": 72,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_01",
+      "part": "face 5",
+      "x": 3996,
+      "y": 7167,
+      "w": 72,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_01",
+      "part": "face 6",
+      "x": 4084,
+      "y": 7167,
+      "w": 72,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_02",
+      "part": "face 5",
+      "x": 4172,
+      "y": 7167,
+      "w": 69,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_02",
+      "part": "face 6",
+      "x": 4257,
+      "y": 7167,
+      "w": 69,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_02",
+      "part": "face 5",
+      "x": 4342,
+      "y": 7167,
+      "w": 69,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_02",
+      "part": "face 6",
+      "x": 4427,
+      "y": 7167,
+      "w": 69,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_01",
+      "part": "face 5",
+      "x": 4512,
+      "y": 7167,
+      "w": 67,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_01",
+      "part": "face 6",
+      "x": 4595,
+      "y": 7167,
+      "w": 67,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_01",
+      "part": "face 5",
+      "x": 4678,
+      "y": 7167,
+      "w": 67,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_01",
+      "part": "face 6",
+      "x": 4761,
+      "y": 7167,
+      "w": 67,
+      "h": 63,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Grille_assembly_Nose_support_flange_01",
+      "part": "outer",
+      "x": 4844,
+      "y": 7167,
+      "w": 2163,
+      "h": 63,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Hatch_Lower_hem_01",
+      "part": "outer",
+      "x": 5924,
+      "y": 7072,
+      "w": 1846,
+      "h": 61,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Hatch_surround_Hatch_aperture_pressing_01",
+      "part": "inner",
+      "x": 7023,
+      "y": 7167,
+      "w": 611,
+      "h": 59,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Hatch_surround_Hatch_aperture_pressing_02",
+      "part": "inner",
+      "x": 7487,
+      "y": 5625,
+      "w": 611,
+      "h": 59,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Post_02",
+      "part": "face 5",
+      "x": 7518,
+      "y": 5104,
+      "w": 632,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_02",
+      "part": "face 6",
+      "x": 8,
+      "y": 7259,
+      "w": 632,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_04",
+      "part": "face 5",
+      "x": 656,
+      "y": 7259,
+      "w": 632,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_04",
+      "part": "face 6",
+      "x": 1304,
+      "y": 7259,
+      "w": 632,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_01",
+      "part": "face 5",
+      "x": 1952,
+      "y": 7259,
+      "w": 617,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_01",
+      "part": "face 6",
+      "x": 2585,
+      "y": 7259,
+      "w": 617,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_03",
+      "part": "face 5",
+      "x": 3218,
+      "y": 7259,
+      "w": 617,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_03",
+      "part": "face 6",
+      "x": 3851,
+      "y": 7259,
+      "w": 617,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_01",
+      "part": "face 3",
+      "x": 4484,
+      "y": 7259,
+      "w": 101,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_01",
+      "part": "face 4",
+      "x": 4601,
+      "y": 7259,
+      "w": 101,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_03",
+      "part": "face 3",
+      "x": 4718,
+      "y": 7259,
+      "w": 101,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_03",
+      "part": "face 4",
+      "x": 4835,
+      "y": 7259,
+      "w": 101,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_02",
+      "part": "face 3",
+      "x": 4952,
+      "y": 7259,
+      "w": 100,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_02",
+      "part": "face 4",
+      "x": 5068,
+      "y": 7259,
+      "w": 100,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_04",
+      "part": "face 3",
+      "x": 5184,
+      "y": 7259,
+      "w": 100,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_04",
+      "part": "face 4",
+      "x": 5300,
+      "y": 7259,
+      "w": 100,
+      "h": 57,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Lamp_lower_return_01",
+      "part": "outer",
+      "x": 5416,
+      "y": 7259,
+      "w": 615,
+      "h": 56,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Lamp_lower_return_01",
+      "part": "outer",
+      "x": 6047,
+      "y": 7259,
+      "w": 615,
+      "h": 56,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_return_02",
+      "part": "inner",
+      "x": 6678,
+      "y": 7259,
+      "w": 202,
+      "h": 55,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_return_02",
+      "part": "inner",
+      "x": 6896,
+      "y": 7259,
+      "w": 202,
+      "h": 55,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Rain_channel_01",
+      "part": "sweep",
+      "x": 8,
+      "y": 7332,
+      "w": 2612,
+      "h": 55,
+      "turned": false,
+      "weight": 0.64
+    },
+    {
+      "name": "Roof_and_pillars_Rain_channel_02",
+      "part": "sweep",
+      "x": 2636,
+      "y": 7332,
+      "w": 2612,
+      "h": 55,
+      "turned": false,
+      "weight": 0.64
+    },
+    {
+      "name": "Quarter_R_Shut_face_01",
+      "part": "inner",
+      "x": 5264,
+      "y": 7332,
+      "w": 200,
+      "h": 54,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_L_Shut_face_01",
+      "part": "inner",
+      "x": 5480,
+      "y": 7332,
+      "w": 200,
+      "h": 54,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_lower_fold_01",
+      "part": "inner",
+      "x": 5696,
+      "y": 7332,
+      "w": 682,
+      "h": 53,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_lower_fold_01",
+      "part": "inner",
+      "x": 6394,
+      "y": 7332,
+      "w": 682,
+      "h": 53,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Metalwork_Door_return_01",
+      "part": "inner",
+      "x": 7092,
+      "y": 7332,
+      "w": 408,
+      "h": 52,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_L_Metalwork_Door_return_01",
+      "part": "inner",
+      "x": 7516,
+      "y": 7332,
+      "w": 408,
+      "h": 52,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_return_01",
+      "part": "inner",
+      "x": 7114,
+      "y": 7259,
+      "w": 412,
+      "h": 52,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_return_01",
+      "part": "inner",
+      "x": 7542,
+      "y": 7259,
+      "w": 412,
+      "h": 52,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Metalwork_Door_return_02",
+      "part": "inner",
+      "x": 7650,
+      "y": 7167,
+      "w": 412,
+      "h": 52,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_L_Metalwork_Door_return_02",
+      "part": "inner",
+      "x": 7596,
+      "y": 5922,
+      "w": 412,
+      "h": 52,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_R_Shut_face_01",
+      "part": "inner",
+      "x": 7647,
+      "y": 4533,
+      "w": 407,
+      "h": 52,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_L_Shut_face_01",
+      "part": "inner",
+      "x": 8,
+      "y": 7403,
+      "w": 407,
+      "h": 52,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_01",
+      "part": "face 1",
+      "x": 431,
+      "y": 7403,
+      "w": 79,
+      "h": 49,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_01",
+      "part": "face 2",
+      "x": 526,
+      "y": 7403,
+      "w": 79,
+      "h": 49,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_02",
+      "part": "face 1",
+      "x": 621,
+      "y": 7403,
+      "w": 79,
+      "h": 49,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_02",
+      "part": "face 2",
+      "x": 716,
+      "y": 7403,
+      "w": 79,
+      "h": 49,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Grille_assembly_Lower_pressed_reveal_01",
+      "part": "outer",
+      "x": 811,
+      "y": 7403,
+      "w": 1378,
+      "h": 48,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Outer_return_01",
+      "part": "outer",
+      "x": 2205,
+      "y": 7403,
+      "w": 355,
+      "h": 47,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Outer_return_01",
+      "part": "outer",
+      "x": 2576,
+      "y": 7403,
+      "w": 355,
+      "h": 47,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_01",
+      "part": "inner",
+      "x": 2947,
+      "y": 7403,
+      "w": 420,
+      "h": 47,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_03",
+      "part": "inner",
+      "x": 3383,
+      "y": 7403,
+      "w": 420,
+      "h": 47,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_R_Fender_crown_01",
+      "part": "inner",
+      "x": 3819,
+      "y": 7403,
+      "w": 392,
+      "h": 46,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_L_Fender_crown_01",
+      "part": "inner",
+      "x": 4227,
+      "y": 7403,
+      "w": 392,
+      "h": 46,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_fold_01",
+      "part": "outer",
+      "x": 8,
+      "y": 7471,
+      "w": 6245,
+      "h": 46,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Quarter_R_Quarter_window_ledge_01",
+      "part": "inner",
+      "x": 6269,
+      "y": 7471,
+      "w": 252,
+      "h": 45,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_L_Quarter_window_ledge_01",
+      "part": "inner",
+      "x": 6537,
+      "y": 7471,
+      "w": 252,
+      "h": 45,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_reinforcement_01",
+      "part": "inner",
+      "x": 4635,
+      "y": 7403,
+      "w": 1833,
+      "h": 44,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_01",
+      "part": "face 5",
+      "x": 6805,
+      "y": 7471,
+      "w": 175,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_01",
+      "part": "face 6",
+      "x": 6996,
+      "y": 7471,
+      "w": 175,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_02",
+      "part": "face 5",
+      "x": 7187,
+      "y": 7471,
+      "w": 175,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_02",
+      "part": "face 6",
+      "x": 7378,
+      "y": 7471,
+      "w": 175,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_01",
+      "part": "face 3",
+      "x": 7569,
+      "y": 7471,
+      "w": 84,
+      "h": 43,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_01",
+      "part": "face 4",
+      "x": 7669,
+      "y": 7471,
+      "w": 84,
+      "h": 43,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_02",
+      "part": "face 3",
+      "x": 7769,
+      "y": 7471,
+      "w": 84,
+      "h": 43,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_02",
+      "part": "face 4",
+      "x": 7869,
+      "y": 7471,
+      "w": 84,
+      "h": 43,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_01",
+      "part": "face 3",
+      "x": 7969,
+      "y": 7471,
+      "w": 66,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_01",
+      "part": "face 4",
+      "x": 8051,
+      "y": 7471,
+      "w": 66,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_02",
+      "part": "face 3",
+      "x": 6484,
+      "y": 7403,
+      "w": 66,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_lock_support_02",
+      "part": "face 4",
+      "x": 6566,
+      "y": 7403,
+      "w": 66,
+      "h": 43,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Quarter_glass_R_Window_surround_01",
+      "part": "inner",
+      "x": 6648,
+      "y": 7403,
+      "w": 871,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_glass_L_Window_surround_01",
+      "part": "inner",
+      "x": 8,
+      "y": 7533,
+      "w": 871,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Metalwork_Door_lower_fold_01",
+      "part": "inner",
+      "x": 895,
+      "y": 7533,
+      "w": 551,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_L_Metalwork_Door_lower_fold_01",
+      "part": "inner",
+      "x": 1462,
+      "y": 7533,
+      "w": 551,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Tailgate_Rear_window_Window_surround_01",
+      "part": "inner",
+      "x": 2029,
+      "y": 7533,
+      "w": 1842,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_R_Lower_wing_mounting_shelf_01",
+      "part": "inner",
+      "x": 3887,
+      "y": 7533,
+      "w": 146,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_L_Lower_wing_mounting_shelf_01",
+      "part": "inner",
+      "x": 4049,
+      "y": 7533,
+      "w": 146,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_R_Lower_wing_mounting_shelf_01",
+      "part": "inner",
+      "x": 4211,
+      "y": 7533,
+      "w": 135,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_L_Lower_wing_mounting_shelf_01",
+      "part": "inner",
+      "x": 4362,
+      "y": 7533,
+      "w": 135,
+      "h": 41,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Closures_and_flanges_Rocker_01",
+      "part": "inner",
+      "x": 4513,
+      "y": 7533,
+      "w": 938,
+      "h": 40,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Closures_and_flanges_Rocker_02",
+      "part": "inner",
+      "x": 5467,
+      "y": 7533,
+      "w": 938,
+      "h": 40,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Cowl_and_wipers_Cowl_corner_01",
+      "part": "inner",
+      "x": 6421,
+      "y": 7533,
+      "w": 117,
+      "h": 37,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Cowl_and_wipers_Cowl_corner_02",
+      "part": "inner",
+      "x": 6554,
+      "y": 7533,
+      "w": 117,
+      "h": 37,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_R_Window_assembly_Window_surround_01",
+      "part": "inner",
+      "x": 6687,
+      "y": 7533,
+      "w": 1388,
+      "h": 37,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_L_Window_assembly_Window_surround_01",
+      "part": "inner",
+      "x": 8,
+      "y": 7590,
+      "w": 1388,
+      "h": 37,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_02",
+      "part": "outer",
+      "x": 1412,
+      "y": 7590,
+      "w": 2217,
+      "h": 36,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Wing_R_Wing_mounting_flange_01",
+      "part": "inner",
+      "x": 3645,
+      "y": 7590,
+      "w": 392,
+      "h": 36,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_L_Wing_mounting_flange_01",
+      "part": "inner",
+      "x": 4053,
+      "y": 7590,
+      "w": 392,
+      "h": 36,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Window_assembly_Window_surround_01",
+      "part": "inner",
+      "x": 4461,
+      "y": 7590,
+      "w": 1443,
+      "h": 36,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_L_Window_assembly_Window_surround_01",
+      "part": "inner",
+      "x": 5920,
+      "y": 7590,
+      "w": 1443,
+      "h": 36,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Windscreen_Window_surround_01",
+      "part": "inner",
+      "x": 8,
+      "y": 7643,
+      "w": 2108,
+      "h": 35,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Grille_assembly_Upper_nose_lip_01",
+      "part": "inner",
+      "x": 2132,
+      "y": 7643,
+      "w": 477,
+      "h": 35,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 1",
+      "x": 2625,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 2",
+      "x": 2711,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 1",
+      "x": 2797,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 2",
+      "x": 2883,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 1",
+      "x": 2969,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 2",
+      "x": 3055,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 1",
+      "x": 3141,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 2",
+      "x": 3227,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 1",
+      "x": 3313,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 2",
+      "x": 3399,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 1",
+      "x": 3485,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 2",
+      "x": 3571,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 1",
+      "x": 3657,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 2",
+      "x": 3743,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 1",
+      "x": 3829,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 2",
+      "x": 3915,
+      "y": 7643,
+      "w": 70,
+      "h": 34,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Quarter_R_Arch_flare_01",
+      "part": "inner",
+      "x": 4001,
+      "y": 7643,
+      "w": 504,
+      "h": 34,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Quarter_L_Arch_flare_01",
+      "part": "inner",
+      "x": 4521,
+      "y": 7643,
+      "w": 504,
+      "h": 34,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_01",
+      "part": "face 5",
+      "x": 5041,
+      "y": 7643,
+      "w": 79,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_01",
+      "part": "face 6",
+      "x": 5136,
+      "y": 7643,
+      "w": 79,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_02",
+      "part": "face 5",
+      "x": 5231,
+      "y": 7643,
+      "w": 79,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_02",
+      "part": "face 6",
+      "x": 5326,
+      "y": 7643,
+      "w": 79,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_01",
+      "part": "face 3",
+      "x": 5421,
+      "y": 7643,
+      "w": 49,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_01",
+      "part": "face 4",
+      "x": 5486,
+      "y": 7643,
+      "w": 49,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_02",
+      "part": "face 3",
+      "x": 5551,
+      "y": 7643,
+      "w": 49,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Post_rear_striker_backing_02",
+      "part": "face 4",
+      "x": 5616,
+      "y": 7643,
+      "w": 49,
+      "h": 33,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Metalwork_Sill_cap_01",
+      "part": "inner",
+      "x": 5681,
+      "y": 7643,
+      "w": 565,
+      "h": 33,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_L_Metalwork_Sill_cap_01",
+      "part": "inner",
+      "x": 6262,
+      "y": 7643,
+      "w": 565,
+      "h": 33,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Lamp_ledge_01",
+      "part": "outer",
+      "x": 6843,
+      "y": 7643,
+      "w": 593,
+      "h": 33,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Lamp_ledge_01",
+      "part": "outer",
+      "x": 7452,
+      "y": 7643,
+      "w": 593,
+      "h": 33,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Hatch_surround_Hatch_header_return_01",
+      "part": "inner",
+      "x": 7379,
+      "y": 7590,
+      "w": 541,
+      "h": 33,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Closures_and_flanges_Pinch_weld_01",
+      "part": "inner",
+      "x": 8,
+      "y": 7694,
+      "w": 938,
+      "h": 33,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Closures_and_flanges_Pinch_weld_02",
+      "part": "inner",
+      "x": 962,
+      "y": 7694,
+      "w": 938,
+      "h": 33,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_01",
+      "part": "cap 1",
+      "x": 1916,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_01",
+      "part": "cap 2",
+      "x": 1963,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_02",
+      "part": "cap 1",
+      "x": 2010,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_02",
+      "part": "cap 2",
+      "x": 2057,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_03",
+      "part": "cap 1",
+      "x": 2104,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_03",
+      "part": "cap 2",
+      "x": 2151,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_04",
+      "part": "cap 1",
+      "x": 2198,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_04",
+      "part": "cap 2",
+      "x": 2245,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_01",
+      "part": "cap 1",
+      "x": 2292,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_01",
+      "part": "cap 2",
+      "x": 2339,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_02",
+      "part": "cap 1",
+      "x": 2386,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_02",
+      "part": "cap 2",
+      "x": 2433,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_03",
+      "part": "cap 1",
+      "x": 2480,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_03",
+      "part": "cap 2",
+      "x": 2527,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_04",
+      "part": "cap 1",
+      "x": 2574,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_04",
+      "part": "cap 2",
+      "x": 2621,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_01",
+      "part": "cap 1",
+      "x": 2668,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_01",
+      "part": "cap 2",
+      "x": 2715,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_02",
+      "part": "cap 1",
+      "x": 2762,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_02",
+      "part": "cap 2",
+      "x": 2809,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_03",
+      "part": "cap 1",
+      "x": 2856,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_03",
+      "part": "cap 2",
+      "x": 2903,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_04",
+      "part": "cap 1",
+      "x": 2950,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_04",
+      "part": "cap 2",
+      "x": 2997,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_01",
+      "part": "cap 1",
+      "x": 3044,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_01",
+      "part": "cap 2",
+      "x": 3091,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_02",
+      "part": "cap 1",
+      "x": 3138,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_02",
+      "part": "cap 2",
+      "x": 3185,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_03",
+      "part": "cap 1",
+      "x": 3232,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_03",
+      "part": "cap 2",
+      "x": 3279,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_04",
+      "part": "cap 1",
+      "x": 3326,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_04",
+      "part": "cap 2",
+      "x": 3373,
+      "y": 7694,
+      "w": 31,
+      "h": 31,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Wing_R_Arch_flare_01",
+      "part": "inner",
+      "x": 3420,
+      "y": 7694,
+      "w": 468,
+      "h": 31,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Wing_L_Arch_flare_01",
+      "part": "inner",
+      "x": 3904,
+      "y": 7694,
+      "w": 468,
+      "h": 31,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Brow_return_01",
+      "part": "outer",
+      "x": 4388,
+      "y": 7694,
+      "w": 341,
+      "h": 31,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Brow_return_01",
+      "part": "outer",
+      "x": 4745,
+      "y": 7694,
+      "w": 341,
+      "h": 31,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Rear_R_Metalwork_Sill_cap_01",
+      "part": "inner",
+      "x": 5102,
+      "y": 7694,
+      "w": 525,
+      "h": 30,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_L_Metalwork_Sill_cap_01",
+      "part": "inner",
+      "x": 5643,
+      "y": 7694,
+      "w": 525,
+      "h": 30,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_quarter_R_Corner_cap_01",
+      "part": "inner",
+      "x": 6184,
+      "y": 7694,
+      "w": 101,
+      "h": 30,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_quarter_L_Corner_cap_01",
+      "part": "inner",
+      "x": 6301,
+      "y": 7694,
+      "w": 101,
+      "h": 30,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_01",
+      "part": "outer",
+      "x": 8,
+      "y": 7743,
+      "w": 2109,
+      "h": 30,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_03",
+      "part": "outer",
+      "x": 2133,
+      "y": 7743,
+      "w": 1163,
+      "h": 29,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_04",
+      "part": "outer",
+      "x": 3312,
+      "y": 7743,
+      "w": 1163,
+      "h": 29,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Bonnet_Rolled_edge_02",
+      "part": "outer",
+      "x": 4491,
+      "y": 7743,
+      "w": 2276,
+      "h": 28,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_return_01",
+      "part": "inner",
+      "x": 6783,
+      "y": 7743,
+      "w": 286,
+      "h": 26,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_return_02",
+      "part": "inner",
+      "x": 7085,
+      "y": 7743,
+      "w": 286,
+      "h": 26,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_02",
+      "part": "inner",
+      "x": 7387,
+      "y": 7743,
+      "w": 355,
+      "h": 25,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_04",
+      "part": "inner",
+      "x": 7758,
+      "y": 7743,
+      "w": 355,
+      "h": 25,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Headlamp_brow_01",
+      "part": "inner",
+      "x": 6418,
+      "y": 7694,
+      "w": 155,
+      "h": 25,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Headlamp_brow_01",
+      "part": "inner",
+      "x": 6589,
+      "y": 7694,
+      "w": 155,
+      "h": 25,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Cant_rail_01",
+      "part": "inner",
+      "x": 6760,
+      "y": 7694,
+      "w": 848,
+      "h": 25,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Roof_and_pillars_Cant_rail_02",
+      "part": "inner",
+      "x": 8,
+      "y": 7789,
+      "w": 848,
+      "h": 25,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Rolled_edge_01",
+      "part": "outer",
+      "x": 872,
+      "y": 7789,
+      "w": 2162,
+      "h": 24,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Bonnet_Rolled_edge_03",
+      "part": "outer",
+      "x": 3050,
+      "y": 7789,
+      "w": 1225,
+      "h": 22,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Bonnet_Rolled_edge_04",
+      "part": "outer",
+      "x": 4291,
+      "y": 7789,
+      "w": 1225,
+      "h": 22,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Fuel_flap_Fuel_return_flange_01",
+      "part": "outer",
+      "x": 5532,
+      "y": 7789,
+      "w": 992,
+      "h": 22,
+      "turned": false,
+      "weight": 1
+    },
+    {
+      "name": "Grille_assembly_Nose_support_flange_01",
+      "part": "inner",
+      "x": 6540,
+      "y": 7789,
+      "w": 693,
+      "h": 20,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Tailgate_Hatch_Lower_hem_01",
+      "part": "inner",
+      "x": 7249,
+      "y": 7789,
+      "w": 591,
+      "h": 20,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_02",
+      "part": "face 3",
+      "x": 7856,
+      "y": 7789,
+      "w": 80,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_02",
+      "part": "face 4",
+      "x": 7952,
+      "y": 7789,
+      "w": 80,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_02",
+      "part": "face 3",
+      "x": 8048,
+      "y": 7789,
+      "w": 80,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_02",
+      "part": "face 4",
+      "x": 7624,
+      "y": 7694,
+      "w": 80,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_01",
+      "part": "face 3",
+      "x": 7720,
+      "y": 7694,
+      "w": 72,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_01",
+      "part": "face 4",
+      "x": 7808,
+      "y": 7694,
+      "w": 72,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_01",
+      "part": "face 3",
+      "x": 7896,
+      "y": 7694,
+      "w": 72,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_01",
+      "part": "face 4",
+      "x": 7984,
+      "y": 7694,
+      "w": 72,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_02",
+      "part": "face 3",
+      "x": 8072,
+      "y": 7694,
+      "w": 69,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_02",
+      "part": "face 4",
+      "x": 8061,
+      "y": 7643,
+      "w": 69,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_02",
+      "part": "face 3",
+      "x": 7936,
+      "y": 7590,
+      "w": 69,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_02",
+      "part": "face 4",
+      "x": 8021,
+      "y": 7590,
+      "w": 69,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_01",
+      "part": "face 3",
+      "x": 8106,
+      "y": 7590,
+      "w": 67,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_01",
+      "part": "face 4",
+      "x": 8091,
+      "y": 7533,
+      "w": 67,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_01",
+      "part": "face 3",
+      "x": 7535,
+      "y": 7403,
+      "w": 67,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_01",
+      "part": "face 4",
+      "x": 7618,
+      "y": 7403,
+      "w": 67,
+      "h": 19,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_01",
+      "part": "face 1",
+      "x": 7701,
+      "y": 7403,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_01",
+      "part": "face 2",
+      "x": 7780,
+      "y": 7403,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_02",
+      "part": "face 1",
+      "x": 7859,
+      "y": 7403,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_leaf_02",
+      "part": "face 2",
+      "x": 7938,
+      "y": 7403,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_01",
+      "part": "face 1",
+      "x": 8017,
+      "y": 7403,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_01",
+      "part": "face 2",
+      "x": 8096,
+      "y": 7403,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_02",
+      "part": "face 1",
+      "x": 7940,
+      "y": 7332,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_leaf_02",
+      "part": "face 2",
+      "x": 8019,
+      "y": 7332,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_01",
+      "part": "face 1",
+      "x": 8098,
+      "y": 7332,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_01",
+      "part": "face 2",
+      "x": 7970,
+      "y": 7259,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_02",
+      "part": "face 1",
+      "x": 8049,
+      "y": 7259,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_leaf_02",
+      "part": "face 2",
+      "x": 8078,
+      "y": 7167,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_01",
+      "part": "face 1",
+      "x": 7786,
+      "y": 7072,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_01",
+      "part": "face 2",
+      "x": 7865,
+      "y": 7072,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_02",
+      "part": "face 1",
+      "x": 7944,
+      "y": 7072,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_leaf_02",
+      "part": "face 2",
+      "x": 8023,
+      "y": 7072,
+      "w": 63,
+      "h": 19,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Lamp_lower_return_01",
+      "part": "inner",
+      "x": 7907,
+      "y": 6960,
+      "w": 197,
+      "h": 18,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Lamp_lower_return_01",
+      "part": "inner",
+      "x": 7786,
+      "y": 5288,
+      "w": 197,
+      "h": 18,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Grille_assembly_Lower_pressed_reveal_01",
+      "part": "inner",
+      "x": 8,
+      "y": 7830,
+      "w": 441,
+      "h": 16,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Outer_return_01",
+      "part": "inner",
+      "x": 465,
+      "y": 7830,
+      "w": 114,
+      "h": 15,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Outer_return_01",
+      "part": "inner",
+      "x": 595,
+      "y": 7830,
+      "w": 114,
+      "h": 15,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_fold_01",
+      "part": "inner",
+      "x": 725,
+      "y": 7830,
+      "w": 1999,
+      "h": 15,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_01",
+      "part": "barrel",
+      "x": 2740,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_02",
+      "part": "barrel",
+      "x": 2854,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_03",
+      "part": "barrel",
+      "x": 2968,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_knuckle_04",
+      "part": "barrel",
+      "x": 3082,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_01",
+      "part": "barrel",
+      "x": 3196,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_02",
+      "part": "barrel",
+      "x": 3310,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_03",
+      "part": "barrel",
+      "x": 3424,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_knuckle_04",
+      "part": "barrel",
+      "x": 3538,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_01",
+      "part": "barrel",
+      "x": 3652,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_02",
+      "part": "barrel",
+      "x": 3766,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_03",
+      "part": "barrel",
+      "x": 3880,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_knuckle_04",
+      "part": "barrel",
+      "x": 3994,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_01",
+      "part": "barrel",
+      "x": 4108,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_02",
+      "part": "barrel",
+      "x": 4222,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_03",
+      "part": "barrel",
+      "x": 4336,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_knuckle_04",
+      "part": "barrel",
+      "x": 4450,
+      "y": 7830,
+      "w": 98,
+      "h": 14,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_02",
+      "part": "inner",
+      "x": 4564,
+      "y": 7830,
+      "w": 710,
+      "h": 12,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Lamp_ledge_01",
+      "part": "inner",
+      "x": 5290,
+      "y": 7830,
+      "w": 190,
+      "h": 11,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Lamp_ledge_01",
+      "part": "inner",
+      "x": 5496,
+      "y": 7830,
+      "w": 190,
+      "h": 11,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Brow_return_01",
+      "part": "inner",
+      "x": 5702,
+      "y": 7830,
+      "w": 110,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Brow_return_01",
+      "part": "inner",
+      "x": 5828,
+      "y": 7830,
+      "w": 110,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_01",
+      "part": "inner",
+      "x": 5954,
+      "y": 7830,
+      "w": 675,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_01",
+      "part": "face 5",
+      "x": 6645,
+      "y": 7830,
+      "w": 84,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_01",
+      "part": "face 6",
+      "x": 6745,
+      "y": 7830,
+      "w": 84,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_02",
+      "part": "face 5",
+      "x": 6845,
+      "y": 7830,
+      "w": 84,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_02",
+      "part": "face 6",
+      "x": 6945,
+      "y": 7830,
+      "w": 84,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_01",
+      "part": "face 1",
+      "x": 7045,
+      "y": 7830,
+      "w": 43,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_01",
+      "part": "face 2",
+      "x": 7104,
+      "y": 7830,
+      "w": 43,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_02",
+      "part": "face 1",
+      "x": 7163,
+      "y": 7830,
+      "w": 43,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Bonnet_hinge_reinforcement_02",
+      "part": "face 2",
+      "x": 7222,
+      "y": 7830,
+      "w": 43,
+      "h": 10,
+      "turned": false,
+      "weight": 0.5
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_03",
+      "part": "inner",
+      "x": 7281,
+      "y": 7830,
+      "w": 373,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_04",
+      "part": "inner",
+      "x": 7670,
+      "y": 7830,
+      "w": 373,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Rolled_edge_02",
+      "part": "inner",
+      "x": 8,
+      "y": 7862,
+      "w": 729,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 5",
+      "x": 753,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 6",
+      "x": 839,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 5",
+      "x": 925,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 6",
+      "x": 1011,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 5",
+      "x": 1097,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 6",
+      "x": 1183,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 5",
+      "x": 1269,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 6",
+      "x": 1355,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 5",
+      "x": 1441,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 6",
+      "x": 1527,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 5",
+      "x": 1613,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 6",
+      "x": 1699,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 5",
+      "x": 1785,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 6",
+      "x": 1871,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 5",
+      "x": 1957,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 6",
+      "x": 2043,
+      "y": 7862,
+      "w": 70,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 3",
+      "x": 2129,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 4",
+      "x": 2179,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 3",
+      "x": 2229,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 4",
+      "x": 2279,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 3",
+      "x": 2329,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_01",
+      "part": "face 4",
+      "x": 2379,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 3",
+      "x": 2429,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_R_Hardware_Hinge_backing_plate_02",
+      "part": "face 4",
+      "x": 2479,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 3",
+      "x": 2529,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 4",
+      "x": 2579,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 3",
+      "x": 2629,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Front_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 4",
+      "x": 2679,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 3",
+      "x": 2729,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_01",
+      "part": "face 4",
+      "x": 2779,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 3",
+      "x": 2829,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Rear_L_Hardware_Hinge_backing_plate_02",
+      "part": "face 4",
+      "x": 2879,
+      "y": 7862,
+      "w": 34,
+      "h": 10,
+      "turned": true,
+      "weight": 0.5
+    },
+    {
+      "name": "Roof_and_pillars_Rain_channel_01",
+      "part": "start cap",
+      "x": 2929,
+      "y": 7862,
+      "w": 10,
+      "h": 10,
+      "turned": false,
+      "weight": 0.28
+    },
+    {
+      "name": "Roof_and_pillars_Rain_channel_01",
+      "part": "end cap",
+      "x": 2955,
+      "y": 7862,
+      "w": 10,
+      "h": 10,
+      "turned": false,
+      "weight": 0.28
+    },
+    {
+      "name": "Roof_and_pillars_Rain_channel_02",
+      "part": "start cap",
+      "x": 2981,
+      "y": 7862,
+      "w": 10,
+      "h": 10,
+      "turned": false,
+      "weight": 0.28
+    },
+    {
+      "name": "Roof_and_pillars_Rain_channel_02",
+      "part": "end cap",
+      "x": 3007,
+      "y": 7862,
+      "w": 10,
+      "h": 10,
+      "turned": false,
+      "weight": 0.28
+    },
+    {
+      "name": "Bonnet_Rolled_edge_01",
+      "part": "inner",
+      "x": 3033,
+      "y": 7862,
+      "w": 692,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Rolled_edge_03",
+      "part": "inner",
+      "x": 3741,
+      "y": 7862,
+      "w": 392,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Bonnet_Rolled_edge_04",
+      "part": "inner",
+      "x": 4149,
+      "y": 7862,
+      "w": 392,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Fuel_flap_Fuel_return_flange_01",
+      "part": "inner",
+      "x": 4557,
+      "y": 7862,
+      "w": 318,
+      "h": 10,
+      "turned": false,
+      "weight": 0.32
+    },
+    {
+      "name": "Hatch_surround_Hatch_shoulder_hem_01",
+      "part": "outer",
+      "x": 4891,
+      "y": 7862,
+      "w": 48,
+      "h": 10,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Hatch_surround_Hatch_shoulder_hem_02",
+      "part": "outer",
+      "x": 4955,
+      "y": 7862,
+      "w": 48,
+      "h": 10,
+      "turned": true,
+      "weight": 1
+    },
+    {
+      "name": "Hatch_surround_Hatch_shoulder_hem_01",
+      "part": "inner",
+      "x": 5019,
+      "y": 7862,
+      "w": 16,
+      "h": 10,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Hatch_surround_Hatch_shoulder_hem_02",
+      "part": "inner",
+      "x": 5051,
+      "y": 7862,
+      "w": 16,
+      "h": 10,
+      "turned": true,
+      "weight": 0.32
+    },
+    {
+      "name": "Wheelhouse_FL_Upper_rail_01",
+      "part": "hem 1",
+      "x": 5083,
+      "y": 7862,
+      "w": 610,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wheelhouse_FR_Upper_rail_01",
+      "part": "hem 1",
+      "x": 5709,
+      "y": 7862,
+      "w": 610,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Closures_and_flanges_Vent_plenum_01",
+      "part": "slot walls",
+      "x": 8,
+      "y": 7888,
+      "w": 2102,
+      "h": 10,
+      "turned": false,
+      "weight": 0.17
+    },
+    {
+      "name": "Closures_and_flanges_Rocker_01",
+      "part": "hem 1",
+      "x": 2126,
+      "y": 7888,
+      "w": 1344,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Closures_and_flanges_Rocker_02",
+      "part": "hem 1",
+      "x": 3486,
+      "y": 7888,
+      "w": 1344,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_02",
+      "part": "hem 2",
+      "x": 4846,
+      "y": 7888,
+      "w": 54,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_01",
+      "part": "hem 2",
+      "x": 4916,
+      "y": 7888,
+      "w": 54,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_02",
+      "part": "hem 1",
+      "x": 4986,
+      "y": 7888,
+      "w": 85,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_B_pillar_pressing_01",
+      "part": "hem 1",
+      "x": 5087,
+      "y": 7888,
+      "w": 85,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_L_Lower_wing_mounting_shelf_01",
+      "part": "hem 1",
+      "x": 5188,
+      "y": 7888,
+      "w": 256,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_R_Lower_wing_mounting_shelf_01",
+      "part": "hem 1",
+      "x": 5460,
+      "y": 7888,
+      "w": 256,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_L_Lower_wing_mounting_shelf_01",
+      "part": "hem 1",
+      "x": 5732,
+      "y": 7888,
+      "w": 241,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_R_Lower_wing_mounting_shelf_01",
+      "part": "hem 1",
+      "x": 5989,
+      "y": 7888,
+      "w": 241,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wheelhouse_FL_Apron_01",
+      "part": "hem 1",
+      "x": 6246,
+      "y": 7888,
+      "w": 652,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_L_Metalwork_Sill_cap_01",
+      "part": "hem 1",
+      "x": 6914,
+      "y": 7888,
+      "w": 761,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_R_Metalwork_Sill_cap_01",
+      "part": "hem 1",
+      "x": 6335,
+      "y": 7862,
+      "w": 821,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_R_Metalwork_Sill_cap_01",
+      "part": "hem 1",
+      "x": 7172,
+      "y": 7862,
+      "w": 761,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wheelhouse_FR_Apron_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 7914,
+      "w": 652,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_L_Metalwork_Sill_cap_01",
+      "part": "hem 1",
+      "x": 676,
+      "y": 7914,
+      "w": 821,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_L_Quarter_window_ledge_01",
+      "part": "hem 1",
+      "x": 1513,
+      "y": 7914,
+      "w": 408,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_04",
+      "part": "hem 1",
+      "x": 1937,
+      "y": 7914,
+      "w": 522,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_R_Quarter_window_ledge_01",
+      "part": "hem 1",
+      "x": 2475,
+      "y": 7914,
+      "w": 408,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_03",
+      "part": "hem 1",
+      "x": 2899,
+      "y": 7914,
+      "w": 636,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_01",
+      "part": "hem 1",
+      "x": 3551,
+      "y": 7914,
+      "w": 636,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Rear_window_Window_surround_01",
+      "part": "hem 2",
+      "x": 4203,
+      "y": 7914,
+      "w": 1157,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_L_Metalwork_Door_return_02",
+      "part": "hem 1",
+      "x": 5376,
+      "y": 7914,
+      "w": 615,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_return_02",
+      "part": "hem 1",
+      "x": 6007,
+      "y": 7914,
+      "w": 347,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_glass_L_Window_surround_01",
+      "part": "hem 2",
+      "x": 6370,
+      "y": 7914,
+      "w": 514,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Rear_window_Window_surround_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 7940,
+      "w": 1380,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_R_Window_assembly_Window_surround_01",
+      "part": "hem 2",
+      "x": 1404,
+      "y": 7940,
+      "w": 883,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_R_Window_assembly_Window_surround_01",
+      "part": "hem 1",
+      "x": 2303,
+      "y": 7940,
+      "w": 1066,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_L_Window_assembly_Window_surround_01",
+      "part": "hem 2",
+      "x": 3385,
+      "y": 7940,
+      "w": 919,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_R_Metalwork_Door_return_01",
+      "part": "hem 1",
+      "x": 4320,
+      "y": 7940,
+      "w": 612,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_glass_R_Window_surround_01",
+      "part": "hem 1",
+      "x": 4948,
+      "y": 7940,
+      "w": 684,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_R_Window_assembly_Window_surround_01",
+      "part": "hem 1",
+      "x": 5648,
+      "y": 7940,
+      "w": 1026,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_R_Window_assembly_Window_surround_01",
+      "part": "hem 2",
+      "x": 6690,
+      "y": 7940,
+      "w": 919,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_return_01",
+      "part": "hem 1",
+      "x": 6900,
+      "y": 7914,
+      "w": 615,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_return_01",
+      "part": "hem 1",
+      "x": 7531,
+      "y": 7914,
+      "w": 615,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_L_Window_assembly_Window_surround_01",
+      "part": "hem 2",
+      "x": 8,
+      "y": 7966,
+      "w": 883,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_L_Metalwork_Door_return_01",
+      "part": "hem 1",
+      "x": 907,
+      "y": 7966,
+      "w": 612,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_R_Metalwork_Door_return_02",
+      "part": "hem 1",
+      "x": 1535,
+      "y": 7966,
+      "w": 615,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_glass_R_Window_surround_01",
+      "part": "hem 2",
+      "x": 2166,
+      "y": 7966,
+      "w": 514,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Windscreen_Window_surround_01",
+      "part": "hem 2",
+      "x": 2696,
+      "y": 7966,
+      "w": 1382,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_return_02",
+      "part": "hem 1",
+      "x": 4094,
+      "y": 7966,
+      "w": 347,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_Pillar_02",
+      "part": "hem 1",
+      "x": 4457,
+      "y": 7966,
+      "w": 522,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_return_02",
+      "part": "hem 1",
+      "x": 4995,
+      "y": 7966,
+      "w": 417,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Hatch_surround_Hatch_aperture_pressing_02",
+      "part": "hem 1",
+      "x": 5428,
+      "y": 7966,
+      "w": 903,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_reinforcement_01",
+      "part": "hem 2",
+      "x": 6347,
+      "y": 7966,
+      "w": 1157,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Closures_and_flanges_Pinch_weld_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 7992,
+      "w": 1333,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_fold_01",
+      "part": "hem 2",
+      "x": 1357,
+      "y": 7992,
+      "w": 1368,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_return_01",
+      "part": "hem 1",
+      "x": 2741,
+      "y": 7992,
+      "w": 417,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Lamp_lower_return_01",
+      "part": "hem 1",
+      "x": 3174,
+      "y": 7992,
+      "w": 294,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_inner_pressing_01",
+      "part": "hem 1",
+      "x": 3484,
+      "y": 7992,
+      "w": 1314,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_L_Metalwork_Door_lower_fold_01",
+      "part": "hem 1",
+      "x": 4814,
+      "y": 7992,
+      "w": 1012,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_R_Metalwork_Door_lower_fold_01",
+      "part": "hem 1",
+      "x": 5842,
+      "y": 7992,
+      "w": 812,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Grille_assembly_Lower_pressed_reveal_01",
+      "part": "hem 1",
+      "x": 6670,
+      "y": 7992,
+      "w": 628,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Hatch_surround_Hatch_header_return_01",
+      "part": "hem 1",
+      "x": 7314,
+      "y": 7992,
+      "w": 790,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Closures_and_flanges_Pinch_weld_02",
+      "part": "hem 1",
+      "x": 8,
+      "y": 8018,
+      "w": 1333,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_L_Metalwork_Door_lower_fold_01",
+      "part": "hem 1",
+      "x": 1357,
+      "y": 8018,
+      "w": 812,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Lamp_lower_return_01",
+      "part": "hem 1",
+      "x": 2185,
+      "y": 8018,
+      "w": 294,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_fold_01",
+      "part": "hem 1",
+      "x": 2495,
+      "y": 8018,
+      "w": 1380,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Grille_assembly_Upper_nose_lip_01",
+      "part": "hem 1",
+      "x": 3891,
+      "y": 8018,
+      "w": 709,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_R_Metalwork_Door_lower_fold_01",
+      "part": "hem 1",
+      "x": 4616,
+      "y": 8018,
+      "w": 1012,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Hatch_surround_Hatch_aperture_pressing_01",
+      "part": "hem 1",
+      "x": 5644,
+      "y": 8018,
+      "w": 903,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Liftgate_01",
+      "part": "hem 1",
+      "x": 6563,
+      "y": 8018,
+      "w": 1321,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_Cant_rail_02",
+      "part": "hem 1",
+      "x": 8,
+      "y": 8044,
+      "w": 1208,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Grille_assembly_Nose_support_flange_01",
+      "part": "hem 1",
+      "x": 1232,
+      "y": 8044,
+      "w": 979,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_quarter_R_Corner_cap_01",
+      "part": "hem 1",
+      "x": 2227,
+      "y": 8044,
+      "w": 191,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Hatch_window_reinforcement_01",
+      "part": "hem 1",
+      "x": 2434,
+      "y": 8044,
+      "w": 1368,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_Cant_rail_01",
+      "part": "hem 1",
+      "x": 3818,
+      "y": 8044,
+      "w": 1208,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_quarter_L_Corner_cap_01",
+      "part": "hem 1",
+      "x": 5042,
+      "y": 8044,
+      "w": 191,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Tailgate_Hatch_Lower_hem_01",
+      "part": "hem 1",
+      "x": 5249,
+      "y": 8044,
+      "w": 839,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Grille_assembly_Nose_support_02",
+      "part": "hem 1",
+      "x": 6104,
+      "y": 8044,
+      "w": 426,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Grille_assembly_Nose_support_01",
+      "part": "hem 1",
+      "x": 6546,
+      "y": 8044,
+      "w": 426,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Fuel_flap_Fuel_door_01",
+      "part": "hem 1",
+      "x": 6988,
+      "y": 8044,
+      "w": 230,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Outer_return_01",
+      "part": "hem 1",
+      "x": 7234,
+      "y": 8044,
+      "w": 185,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Lamp_ledge_01",
+      "part": "hem 1",
+      "x": 7435,
+      "y": 8044,
+      "w": 283,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_R_Shut_face_01",
+      "part": "hem 1",
+      "x": 7520,
+      "y": 7966,
+      "w": 630,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Brow_return_01",
+      "part": "hem 1",
+      "x": 7734,
+      "y": 8044,
+      "w": 179,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_L_Shut_face_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 8070,
+      "w": 630,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_L_Shut_face_01",
+      "part": "hem 1",
+      "x": 654,
+      "y": 8070,
+      "w": 352,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_R_Shut_face_01",
+      "part": "hem 1",
+      "x": 1022,
+      "y": 8070,
+      "w": 352,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Headlamp_brow_01",
+      "part": "hem 1",
+      "x": 1390,
+      "y": 8070,
+      "w": 247,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Lamp_ledge_01",
+      "part": "hem 1",
+      "x": 1653,
+      "y": 8070,
+      "w": 283,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Headlamp_brow_01",
+      "part": "hem 1",
+      "x": 1952,
+      "y": 8070,
+      "w": 247,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_R_Wing_mounting_flange_01",
+      "part": "hem 1",
+      "x": 2215,
+      "y": 8070,
+      "w": 588,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Cowl_and_wipers_Cowl_corner_02",
+      "part": "hem 1",
+      "x": 2819,
+      "y": 8070,
+      "w": 220,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Cowl_and_wipers_Cowl_corner_01",
+      "part": "hem 1",
+      "x": 3055,
+      "y": 8070,
+      "w": 220,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_L_Wing_mounting_flange_01",
+      "part": "hem 1",
+      "x": 3291,
+      "y": 8070,
+      "w": 588,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_L_Arch_flare_01",
+      "part": "hem 1",
+      "x": 3895,
+      "y": 8070,
+      "w": 704,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_R_Arch_flare_01",
+      "part": "hem 1",
+      "x": 4615,
+      "y": 8070,
+      "w": 704,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_L_Arch_flare_01",
+      "part": "hem 1",
+      "x": 5335,
+      "y": 8070,
+      "w": 763,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_R_Arch_flare_01",
+      "part": "hem 1",
+      "x": 6114,
+      "y": 8070,
+      "w": 763,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Windscreen_Window_surround_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 8096,
+      "w": 1515,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_glass_L_Window_surround_01",
+      "part": "hem 1",
+      "x": 1539,
+      "y": 8096,
+      "w": 684,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_L_Housing_and_fittings_Brow_return_01",
+      "part": "hem 1",
+      "x": 2239,
+      "y": 8096,
+      "w": 179,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_L_Fender_crown_01",
+      "part": "hem 1",
+      "x": 2434,
+      "y": 8096,
+      "w": 596,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Bonnet_skin_01",
+      "part": "hem 1",
+      "x": 3046,
+      "y": 8096,
+      "w": 1515,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_R_Quarter_01",
+      "part": "hem 1",
+      "x": 4577,
+      "y": 8096,
+      "w": 702,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_R_Metalwork_Front_skin_01",
+      "part": "hem 1",
+      "x": 5295,
+      "y": 8096,
+      "w": 1336,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_L_Metalwork_Rear_skin_01",
+      "part": "hem 1",
+      "x": 6647,
+      "y": 8096,
+      "w": 1260,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_R_Metalwork_Rear_skin_01",
+      "part": "hem 1",
+      "x": 6893,
+      "y": 8070,
+      "w": 1260,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_R_Fender_crown_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 8122,
+      "w": 596,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_L_Wing_01",
+      "part": "hem 1",
+      "x": 620,
+      "y": 8122,
+      "w": 1191,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_L_Quarter_01",
+      "part": "hem 1",
+      "x": 1827,
+      "y": 8122,
+      "w": 702,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_L_Metalwork_Front_skin_01",
+      "part": "hem 1",
+      "x": 2545,
+      "y": 8122,
+      "w": 1336,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Wing_R_Wing_01",
+      "part": "hem 1",
+      "x": 3897,
+      "y": 8122,
+      "w": 1191,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Quarter_L_Quarter_01",
+      "part": "hem 2",
+      "x": 5104,
+      "y": 8122,
+      "w": 32,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Rear_L_Window_assembly_Window_surround_01",
+      "part": "hem 1",
+      "x": 5152,
+      "y": 8122,
+      "w": 1026,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Front_L_Window_assembly_Window_surround_01",
+      "part": "hem 1",
+      "x": 6194,
+      "y": 8122,
+      "w": 1066,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Rolled_edge_03",
+      "part": "hem 1",
+      "x": 7276,
+      "y": 8122,
+      "w": 549,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Roof_and_pillars_Roof_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 8148,
+      "w": 1988,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Rolled_edge_02",
+      "part": "hem 1",
+      "x": 2012,
+      "y": 8148,
+      "w": 1014,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Headlamp_R_Housing_and_fittings_Outer_return_01",
+      "part": "hem 1",
+      "x": 3042,
+      "y": 8148,
+      "w": 185,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Rolled_edge_04",
+      "part": "hem 1",
+      "x": 3243,
+      "y": 8148,
+      "w": 549,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 7",
+      "x": 3808,
+      "y": 8148,
+      "w": 344,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 48",
+      "x": 4168,
+      "y": 8148,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 37",
+      "x": 4244,
+      "y": 8148,
+      "w": 55,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 31",
+      "x": 4315,
+      "y": 8148,
+      "w": 61,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 16",
+      "x": 4392,
+      "y": 8148,
+      "w": 55,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 21",
+      "x": 4463,
+      "y": 8148,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 40",
+      "x": 4539,
+      "y": 8148,
+      "w": 53,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 18",
+      "x": 4608,
+      "y": 8148,
+      "w": 386,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 17",
+      "x": 5010,
+      "y": 8148,
+      "w": 53,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 22",
+      "x": 5079,
+      "y": 8148,
+      "w": 61,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 2",
+      "x": 5156,
+      "y": 8148,
+      "w": 54,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 8",
+      "x": 5226,
+      "y": 8148,
+      "w": 181,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 44",
+      "x": 5423,
+      "y": 8148,
+      "w": 58,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 35",
+      "x": 5497,
+      "y": 8148,
+      "w": 344,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 14",
+      "x": 5857,
+      "y": 8148,
+      "w": 400,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 28",
+      "x": 6273,
+      "y": 8148,
+      "w": 400,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 15",
+      "x": 6689,
+      "y": 8148,
+      "w": 56,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 13",
+      "x": 6761,
+      "y": 8148,
+      "w": 58,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 27",
+      "x": 6835,
+      "y": 8148,
+      "w": 386,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 24",
+      "x": 7237,
+      "y": 8148,
+      "w": 30,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 33",
+      "x": 7283,
+      "y": 8148,
+      "w": 55,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 45",
+      "x": 7354,
+      "y": 8148,
+      "w": 37,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 26",
+      "x": 7407,
+      "y": 8148,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 46",
+      "x": 7483,
+      "y": 8148,
+      "w": 54,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 38",
+      "x": 7553,
+      "y": 8148,
+      "w": 56,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 34",
+      "x": 7625,
+      "y": 8148,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 43",
+      "x": 7701,
+      "y": 8148,
+      "w": 58,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 12",
+      "x": 7775,
+      "y": 8148,
+      "w": 54,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 30",
+      "x": 7845,
+      "y": 8148,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 41",
+      "x": 7921,
+      "y": 8148,
+      "w": 58,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 3",
+      "x": 7995,
+      "y": 8148,
+      "w": 55,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 4",
+      "x": 8066,
+      "y": 8148,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 9",
+      "x": 8142,
+      "y": 8148,
+      "w": 37,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_04",
+      "part": "hem 1",
+      "x": 7625,
+      "y": 7940,
+      "w": 525,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 25",
+      "x": 7841,
+      "y": 8122,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 32",
+      "x": 7917,
+      "y": 8122,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 23",
+      "x": 7993,
+      "y": 8122,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 42",
+      "x": 7923,
+      "y": 8096,
+      "w": 181,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 39",
+      "x": 8069,
+      "y": 8122,
+      "w": 54,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 36",
+      "x": 8120,
+      "y": 8096,
+      "w": 53,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_01",
+      "part": "hem 1",
+      "x": 8,
+      "y": 8174,
+      "w": 941,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 10",
+      "x": 965,
+      "y": 8174,
+      "w": 58,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 11",
+      "x": 1039,
+      "y": 8174,
+      "w": 53,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 1",
+      "x": 1108,
+      "y": 8174,
+      "w": 1447,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 6",
+      "x": 2571,
+      "y": 8174,
+      "w": 58,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 29",
+      "x": 2645,
+      "y": 8174,
+      "w": 30,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 20",
+      "x": 2691,
+      "y": 8174,
+      "w": 55,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 47",
+      "x": 2762,
+      "y": 8174,
+      "w": 55,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 49",
+      "x": 2833,
+      "y": 8174,
+      "w": 62,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 19",
+      "x": 2911,
+      "y": 8174,
+      "w": 60,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_01",
+      "part": "hem 5",
+      "x": 2987,
+      "y": 8174,
+      "w": 62,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Hatch_surround_Hatch_shoulder_hem_02",
+      "part": "hem 1",
+      "x": 3065,
+      "y": 8174,
+      "w": 24,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_03",
+      "part": "hem 1",
+      "x": 3105,
+      "y": 8174,
+      "w": 525,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Inner_pressing_return_02",
+      "part": "hem 1",
+      "x": 3646,
+      "y": 8174,
+      "w": 989,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Bonnet_Rolled_edge_01",
+      "part": "hem 1",
+      "x": 4651,
+      "y": 8174,
+      "w": 962,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Fuel_flap_Fuel_return_flange_01",
+      "part": "hem 1",
+      "x": 5629,
+      "y": 8174,
+      "w": 227,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Fuel_flap_Fuel_return_flange_01",
+      "part": "hem 2",
+      "x": 5872,
+      "y": 8174,
+      "w": 205,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    },
+    {
+      "name": "Hatch_surround_Hatch_shoulder_hem_01",
+      "part": "hem 1",
+      "x": 6093,
+      "y": 8174,
+      "w": 24,
+      "h": 10,
+      "turned": false,
+      "weight": 0.22
+    }
+  ]
+}

@@ -45,7 +45,7 @@ export function figure(group, n, u) {
       (group.endsWith('L') ? 1 : -1) *
         (group.startsWith('Wing') ? 240 : group.startsWith('Repeater') ? 373 : 0),
     ]
-  if (group === 'Bonnet') return [74, 0, /Hinge|striker|strip/.test(n) ? 166 : 317, 0]
+  if (group === 'Bonnet' || group === 'Bonnet stay') return [74, 0, /Hinge|striker|strip|Stay /.test(n) ? 166 : 317, 0]
   if (
     /^(Bonnet |Hinge bracket|Latch upright|Latch casing|Release cable|Clip fixing|Radiator carrier|Radiator lower)/.test(
       n,

@@ -1,3 +1,5 @@
+import { lipDistance } from './filler.mjs'
+
 // Body-in-white side assemblies. Surfaces and fixings are made in the
 // same assembled millimetres as the jambs, before final transverse fitting.
 export function buildWings(ctx) {
@@ -125,13 +127,13 @@ export function buildWings(ctx) {
     const nextX = x + (r * dx) / (a * rho)
     // The lower end of each pressing runs into its bumper horizontally.
     let X = tail ? L(x, nextX, q) : nextX
-    if(axle===R && tail && y>=527){
+    if(tail && y>=527){
       // Keep the bumper junction horizontal while spreading the lip along
       // the superellipse. The same cut angle is used by the flare below.
       const tilt=1-smooth((y-527)/45)
       const reach=(a+r)*pow(max(0,1-((y-266)/(b+r))**e),1/e)
       const weight=tilt*(1-smooth(dist/45))
-      X=L(X,axle+reach+dist,weight)
+      X=L(X,axle+(axle===F ? -1 : 1)*(reach+dist),weight)
       nextY=L(nextY,y,weight)
     }
     if (axle === R) {
@@ -171,16 +173,15 @@ export function buildWings(ctx) {
           // pockets hold the side indicator cup and left filler flap.
           if (f) {
             const d = Math.hypot((X + 939) / 36, (Y - 686) / 23)
-            Z -= s * (6.5 * (1 - smooth((d - 0.83) / 0.25)) + 9 * bump((belt(X) - Y) / 12))
+            Z -= s * (6.5 * (1 - smooth((d - 0.83) / 0.25)) + 9 * smooth((-687.4-X)/62)*bump((belt(X) - Y) / 12))
           } else if (s > 0) {
-            const d = max(abs((X - 1331.5) / 75.5), abs((Y - 754) / 71))
-            Z -= 8 * (1 - smooth((d - 0.89) / 0.13))
+            const d = lipDistance(X, Y)
+            Z -= 5.6 * smooth((3 - d) / 4.7) + 53 * smooth((1.8 - d) / 22)
           }
           return [X, Y, Z]
         })
         o.geometry.userData.mm = 0.85
       }
-      if (s > 0 && ['Fuel flap', 'Fuel door', 'Fuel lock', 'Fuel keyway'].includes(o.name)) quarter.add(o)
     }
     for (const o of joints['Rear ' + suffix].children) {
       if (['Rear skin', 'Door lower fold', 'Door card', 'Door return'].includes(o.name)) {
@@ -192,7 +193,7 @@ export function buildWings(ctx) {
       const x = L(p[0], L(-1570, -915, u), v)
       const top = belt(x),
         span = width(x, top) - abs(p[2]) - 14.7
-      const z = abs(p[2]) + 2.7 + span * v + 4 * sin(PI * v)
+      const z = abs(p[2]) + 2.7 + span * v + 4 * sin(PI * v) - .3 * smooth((u-.7)/.3)*v
       const y = L(p[1], top, v ** 3) + 4.6 * sin(PI * v)
       return [x, y, s * z]
     }
@@ -301,7 +302,7 @@ export function buildWings(ctx) {
       [quarter, 2, 599, 927, front],
     ]) {
       const jamb = (u, v) => {
-        const y = L(from, to, u),
+        const y = L(from + (edge ? 28*smooth(v/.81) : 0), to, u),
           x = cutX(edge, y) + (edge ? 2.4 : -2.4)
         return at(x + (edge ? 1 : -1) * (2.7 * sin(PI * v) + 6 * v ** 6), y, -3.1 - 82 * v)
       }
@@ -376,7 +377,7 @@ export function buildWings(ctx) {
         )
         const cut = (527-266)/(B+r)
         const lower = Math.atan2(cut,pow(1-cut**e,1/e))/PI
-        const [x, y] = archPoint(axle, isFront?t:L(lower,b,u), r)
+        const [x, y] = archPoint(axle, isFront?L(a,1-lower,u):L(lower,b,u), r)
         const height = cubic(
           [
             [0, 0.35],
@@ -395,7 +396,8 @@ export function buildWings(ctx) {
       panel(outer, 'Arch flare', paint, 112, 19, archEdge, side, 0.88)
       const flange = (u, v) => {
         const p = archEdge(u, 1)
-        const q = archPoint(axle, L(a, b, u), 10)
+        const edge = isFront ? 1 - Math.atan2(261/(B+10),pow(1-(261/(B+10))**e,1/e))/PI : b
+        const q = archPoint(axle, L(a, edge, u), 10)
         return mix(p, [q[0], q[1], s * (width(q[0], q[1]) - 16)], v)
       }
       panel(outer, 'Arch fold', primer, 82, 4, flange, [0, -1, 0], 1.1)
@@ -422,7 +424,8 @@ export function buildWings(ctx) {
         const rib = 2.6 * (bump((v - 0.43) / 0.035) + bump((v - 0.814) / 0.038)) * shoulder
         const lift = (isFront ? 40 : 63) * smooth(v / 0.16) * shoulder
         const y = y0 + lift + rib
-        const z = L(width(x0, y0) - 16, isFront ? 348 : 358, v)
+        const taper = isFront ? 32 * smooth((.23 - (1 - u))/.21) : 0
+        const z = L(width(x0, y0) - 16, isFront ? 348 : 358, v) + (64+taper) * smooth((v - .53) / .47)
         return [x0, y, s * z]
       }
       panel(well, 'Wheel tub', liner, 112, 33, tub, [0, -1, 0], 2)
@@ -475,8 +478,19 @@ export function buildWings(ctx) {
         24,
         (u, v) => {
           const [x, y, z] = tub(u, 1)
-          const press = sin(PI * v) * (11 + 5 * bump((u - 0.3) / 0.042) + 5 * bump((u - 0.71) / 0.04))
-          return [x, L(227, y, v), z + s * press]
+          const q = L(220, y, v)
+          // A shallow step behind the hub keeps the lower strut, CV and
+          // brake hardware accessible under the inboard return.
+          const lock = isFront ? 27*bump((x+935)/140)*(1-smooth((q-390)/135)) : 0
+          const draw = (isFront ? 38 : 21) * (1 - smooth((q - 257) / 147)) + lock
+          // A swage around the saddle and the rear suspension turret carries
+          // the underseal over the load bridge without exposing its bare edge.
+          const pad = isFront
+            ? 80*smooth((-x-1310)/62)*bump((q-358)/80)
+            : 81*smooth((x-820)/156)*(1-smooth((x-1138)/139))*smooth((q-410)/91)
+          const relief = pad * (1-smooth((v-.807)/.183))
+          const press = sin(PI * v) * (7 + 4 * bump((u - 0.3) / 0.042) + 4 * bump((u - 0.71) / 0.04))
+          return [x, q, z + s * (press - draw + relief)]
         },
         side,
         1.35,
@@ -484,7 +498,7 @@ export function buildWings(ctx) {
       path(
         well,
         'Tub crimp',
-        primer,
+        liner,
         seq(72, (t) => tub(t, 0.978)),
         3.5,
       )
@@ -505,7 +519,7 @@ export function buildWings(ctx) {
       // road-facing edge. The backing plate carries three rubber bushes.
       const flap = (u, v) => {
         const [i, j] = roundUV(u, v, 0.077, 0.092),
-          x = axle + A + 10
+          x = axle + A + (isFront ? 0 : 10)
         return [
           x +
             11 * (1 - j) ** 2 -
@@ -516,7 +530,25 @@ export function buildWings(ctx) {
           s * (519 + 149 * i + 9 * j),
         ]
       }
-      panel(well, 'Mud flap', mud, 29, 14, flap, rear, 4)
+      panel(well, 'Mud flap', mud, 29, 16, flap, rear, 4)
+      // Continue the tub past the arch tangency into the lower return. This
+      // ties the mudguard to the sill rather than leaving a free-standing fin.
+      const skirt = (u,v) => {
+        const [x,y,z] = tub(isFront ? 0 : 1,u)
+        const depth = 47 + 8*(1 - u)
+        return [
+          x + (isFront ? 1 : -1) * (2*v + 1.8*sin(PI*v) + 2*bump((u-.23)/.042)*v),
+          y - depth*v,
+          z - s*(28*v*(1-u) + 4*sin(PI*v)),
+        ]
+      }
+      panel(well, 'Lower liner return', liner, 33, 9, skirt, isFront ? front : rear, 1.8)
+      panel(well, 'Rocker end return', liner, 20, 20, (u,v) => {
+        const y = 210 + 56*v, x = isFront ? -762 : 752
+        const dx = cubic([[0,-3], [.13,0], [.3,2], [.46,2.6], [1,2.1]], u)
+        const inset = cubic([[0,.25], [.13,.65], [.3,3], [.46,8], [.88,90], [1,145]], u)
+        return [x + (isFront ? -1 : 1)*dx, y, s*(width(x,y)+2*bump((v-.23)/.118)-inset)]
+      }, isFront ? front : rear, 1.3)
       panel(
         well,
         'Flap backing',
@@ -583,27 +615,11 @@ export function buildWings(ctx) {
     panel(repeater, 'Indicator', amber, 44, 22, (u, v) => dome(u, v, true), side, 1.05)
     panel(repeater, 'Repeater cover', sideOptic, 32, 16, (u, v) => dome(u, v, false), side, 0.7)
     if (s > 0) {
-      const door = (u, v) => at(1256 + 151 * u, 683 + 142 * v, -1.1)
-      path(quarter, 'Filler aperture seal', seal, ring(door, 0.16), 2.4, true)
-      panel(
-        quarter,
-        'Filler cup',
-        primer,
-        18,
-        18,
-        (u, v) => {
-          const [a, b] = roundUV(u, v, 0.16, 0.16)
-          const d = 7 + 43 * pow(sin(PI * a) * sin(PI * b), 0.35)
-          return at(1256 + 151 * a, 683 + 142 * b, -d)
-        },
-        inward,
-        1.2,
-      )
       path(
         rearWell,
         'Filler tube',
         graphite,
-        [at(1330, 754, -47), at(1333, 748, -89), at(1334, 686, -184), [1315, 636, 378], [1264, 530, 309]],
+        [at(1325, 751, -57), at(1333, 748, -89), at(1334, 686, -184), [1315, 636, 378], [1264, 530, 309]],
         19,
         false,
         true,

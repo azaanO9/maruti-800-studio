@@ -1,0 +1,92 @@
+{
+  "projections": [
+    {
+      "yawDeg": 0,
+      "elevationDeg": 0,
+      "zmaxMM": 637,
+      "samples": 518925,
+      "missed": 0,
+      "firstMissesYZ": []
+    },
+    {
+      "yawDeg": 21,
+      "elevationDeg": 6,
+      "zmaxMM": 602,
+      "samples": 490435,
+      "missed": 0,
+      "firstMissesYZ": []
+    },
+    {
+      "yawDeg": -21,
+      "elevationDeg": 6,
+      "zmaxMM": 602,
+      "samples": 490435,
+      "missed": 0,
+      "firstMissesYZ": []
+    },
+    {
+      "yawDeg": 0,
+      "elevationDeg": -8,
+      "zmaxMM": 625,
+      "samples": 509157,
+      "missed": 0,
+      "firstMissesYZ": []
+    }
+  ],
+  "symmetry": [
+    {
+      "group": "Headlamp",
+      "name": "Lens",
+      "count": 3204,
+      "worstMM": 0
+    },
+    {
+      "group": "Headlamp",
+      "name": "Scalloped reflector",
+      "count": 11457,
+      "worstMM": 0
+    },
+    {
+      "group": "Headlamp",
+      "name": "Outer return",
+      "count": 1695,
+      "worstMM": 0
+    },
+    {
+      "group": "Headlamp",
+      "name": "Headlamp brow",
+      "count": 1515,
+      "worstMM": 0
+    },
+    {
+      "group": "Headlamp",
+      "name": "Lamp ledge",
+      "count": 1335,
+      "worstMM": 0
+    },
+    {
+      "group": "Headlamp",
+      "name": "Brow return",
+      "count": 1455,
+      "worstMM": 0
+    },
+    {
+      "group": "Headlamp",
+      "name": "Lamp lower return",
+      "count": 623,
+      "worstMM": 0
+    },
+    {
+      "group": "Wing",
+      "name": "Wing",
+      "count": 25086,
+      "worstMM": 0
+    },
+    {
+      "group": "Wing",
+      "name": "Fender crown",
+      "count": 2775,
+      "worstMM": 0
+    }
+  ]
+}

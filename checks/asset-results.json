@@ -2,7 +2,7 @@
   "glb": {
     "errors": 0,
     "warnings": 0,
-    "triangles": 4980476,
+    "triangles": 8751628,
     "animations": [
       "Front L",
       "Front R",
@@ -10,6 +10,7 @@
       "Rear R",
       "Bonnet",
       "Tailgate",
+      "Fuel flap",
       "Turn left"
     ],
     "collections": [
@@ -30,15 +31,16 @@
       "HVAC_SYSTEM",
       "FUEL_AND_EXHAUST"
     ],
-    "meshes": 5071
+    "meshes": 6383
   },
   "obj": {
-    "objects": 5071,
-    "materials": 79,
-    "positions": 2502736,
-    "normals": 2164928,
-    "quads": 2382742,
-    "triangles": 214992,
-    "quadPercent": 91.72
+    "objects": 6383,
+    "materials": 109,
+    "positions": 4392906,
+    "normals": 3919694,
+    "textureCoordinates": 4571275,
+    "quads": 4250872,
+    "triangles": 249884,
+    "quadPercent": 94.45
   }
 }

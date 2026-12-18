@@ -1,5 +1,5 @@
 {
-  "objects": 5071,
+  "objects": 6383,
   "xyzMillimetres": [
     3335,
     1405,
@@ -33,13 +33,24 @@
     {
       "clip": "Bonnet",
       "travelDegrees": [
-        64.17
+        64.17,
+        49.57
       ]
     },
     {
       "clip": "Tailgate",
       "travelDegrees": [
-        86.52
+        86.52,
+        19.22,
+        19.22,
+        19.22,
+        19.22
+      ]
+    },
+    {
+      "clip": "Fuel flap",
+      "travelDegrees": [
+        70.47
       ]
     },
     {

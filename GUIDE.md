@@ -1,8 +1,8 @@
-# Maruti Suzuki 800 Type 3  ·  Studio 05.3 · MPI AC
+# Maruti Suzuki 800 Type 3  ·  Studio 06 · MPI AC
 
 Open **Studio.html** in desktop Chrome or Edge with WebGL 2 and hardware acceleration. It runs locally with the model, engine synthesiser, lights and road environment embedded. Initial mesh construction can take several seconds. Reload an older tab to pick up the new build.
 
-Select **Rear** or add `#rear` to the viewer URL to start at the tailgate. The painted shoulders overlap the closed hatch slightly to conceal its two outer seams. The hatch remains a separate moving part. Toggle the lights to inspect the red lamp chambers. Select either tail lamp in Components and adjust the spread to examine the separate lenses and housings.
+Select **Rear** or add `#rear` to the viewer URL to start at the tailgate. The painted shoulders overlap the closed hatch slightly to conceal its two outer seams. The hatch remains a separate moving part. Use **Brake**, **Indicators** and **Reverse** to light the three chambers independently in Rear or Quarter. **Lights** sets the running lights. Compare the [three operating states](previews/RearLampModes.jpg) with the [lamp reference notes](engineering/LAMPS.md). Select either tail lamp in Components and adjust the spread to examine the separate lenses and housings.
 
 ## Inspect the reconstruction
 
@@ -29,7 +29,7 @@ Use **Auto orbit** to rotate around the car or component hands-free. Dragging pa
 
 ## Inspect the car
 
-Drag to orbit, right-drag to pan, scroll to zoom and double-click a part to focus. Press H to hide or show the controls. Left and right are from the seated driver's perspective. Choose **Cabin** for the dashboard or **Driver** for the seat view. The Access panel controls all four doors, the bonnet, tailgate, front windows and steering. The trim toggle adds side rub strips. Choose a paint swatch or use the colour picker. The Lights button illuminates the lamp materials.
+Drag to orbit, right-drag to pan, scroll to zoom and double-click a part to focus. Press H to hide or show the controls. Left and right are from the seated driver's perspective. Choose **Cabin** for the dashboard or **Driver** for the seat view. The Access panel controls all four doors, the bonnet, tailgate, front windows and steering. Use **Fuel flap** to lift the small panel on the left rear quarter. The trim toggle adds side rub strips. Choose a paint swatch or use the colour picker. The Lights button illuminates the lamp materials.
 
 **Engine** opens the bonnet. **F8D** shows an illustrative section with an RPM slider at 1/60 speed. Grid follows the model's patch boundaries and shows triangulated hardware where applicable. Clay removes material colour. Depth is a relative view-space depth pass centred on the focus point. Normal shows camera-space surface normals. Beams displays the deformable lattice.
 
@@ -71,8 +71,10 @@ Click Audio to enable sound. Open **Engine sound** for volume, the [2002 800 rec
 
 ## Editable files
 
-- **Type3.glb** holds 5,071 meshes with PBR materials, baked vertex shading and 4,980,476 triangles. Sixteen collections organise the body, cabin and mechanical systems. Brake parts that move with the hubs remain under Running gear. Import this file for the joint hierarchy and animations.
-- **Type3.obj** and **Type3.mtl** provide the static car with split normals, 5,071 named objects and 79 material definitions. Keep the two files together. The OBJ contains 2,382,742 quads and 214,992 triangles. Quads account for 91.72% of faces. Import grouped by object for panel editing. Positions are welded within individual parts.
+- **Type3.blend** opens in Blender 4.5 LTS. Select **00 | Rig → M800 | Controls** and expand **Object Properties → Custom Properties**. Use the seven opening sliders, wheel roll, steering, speedometer and lamp controls. Close the panels and centre the steering before applying **Separation**. The file contains 6,383 editable mesh objects with split normals, UVs and a packed HDR. Open **START HERE** in the text editor for a quick reference.
+- **Type3.glb** holds 6,383 meshes with PBR materials, vertex shading and 8,751,628 triangles. Sixteen collections organise the body, cabin and mechanical systems. Import this file for portable animation clips.
+- **Type3.obj** and **Type3.mtl** provide the static car with split normals, 6,383 named objects and 109 material definitions. Keep the two files together. Both OBJ exports and the Blender scene retain 4,250,872 quads and 249,884 triangles. Quads account for 94.45% of faces. Import grouped by object for panel editing. Positions are welded within individual parts.
+- **Paint-UV.svg** locates 605 charts across 155 painted objects. Export a raster copy at 8192 × 8192 if you need a painting guide. Apply the artwork through the **Paint UV** map on the body paint in Blender. Other materials use local UVs. **Paint-UV.json** contains chart data, and **Type3-Assembly.json** records the source pivots, materials, linkages and part assignments.
 - **Type3-mm.obj** uses engineering coordinates in millimetres. X points rearwards, Y to the driver's right, Z upwards. Use the same MTL. Its origin lies on the ground at the centre of the length and width. The surface probe and engineering CSV files use these axes.
 - The rendering source uses millimetres. Type3.glb and Type3.obj use metres with +Y up, the nose towards −X and the driver's left towards +Z. The viewer supplies runtime movement, the illustrative cutaway, mirror views, damage, lights, track and sound.
 
@@ -85,7 +87,11 @@ Click Audio to enable sound. Open **Engine sound** for volume, the [2002 800 rec
 | `model.mjs` | Master dimensions, fitted surfaces, door and lid pivots, roof, pillars, glass, wipers, mirrors, wheels and powertrain |
 | `wings.mjs` | Wing and quarter panel returns, rolled lips, wheel tubs, mounting rails, fasteners, fuel flap and side repeaters |
 | `aprons.mjs` | Bumper faces and side wraps, intake throat, grille supports, plate stays and impact beams |
-| `lamps.mjs` | Lamp covers, reflector bowls, optics, bulbs, sockets and rear housings |
+| `lamps.mjs`, `combination.mjs`, `rear-finish.mjs`, `rear-lining.mjs` | Headlamp and rear optics, bulbs, sockets, carriers, flanges and rear trim |
+| `screen.mjs`, `side-finish.mjs`, `front-finish.mjs`, `relief.mjs` | Glazing and pillar transitions, window seals, body edges, recesses and detail surfaces |
+| `bonnet.mjs`, `hatch-stays.mjs`, `filler.mjs` | Bonnet pressing and prop, articulated hatch supports, filler recess and hinged flap |
+| `wheel-finish.mjs`, `motor-finish.mjs`, `interior-finish.mjs` | Wheel stamping, powertrain fittings and cabin trim |
+| `paint-uv.mjs`, `export.mjs`, `blender/build.py` | Paint layout, shared animation hierarchy, model exports and native Blender scene |
 | `chassis.mjs` | Rails and kick-ups, crush boxes, control arms, tie rods, driveshafts, trailing arms, rear beam, springs and telescoping dampers |
 | `brakes.mjs` | Front discs, calipers and pads, rear drums, shoes and return springs |
 | `accessory.mjs` | Fitted battery, terminals, mountings and leads |
@@ -97,24 +103,25 @@ Click Audio to enable sound. Open **Engine sound** for volume, the [2002 800 rec
 
 ### Pivots and motion
 
-The following are nominal renderer pivots (X, up, left) in millimetres. Each ± pair uses the positive value for the left side. For individual GLB previews, play one 3.4-second clip at a time. The four doors, bonnet and tailgate have separate clips. **Turn left** coordinates the two front hubs with the steering wheel.
+The following are nominal renderer pivots (X, up, left) in millimetres. Each ± pair uses the positive value for the left side. For individual GLB previews, play one 3.4-second clip at a time. The four doors, bonnet, tailgate and fuel flap have separate clips. **Turn left** coordinates the two front hubs with the steering wheel.
 
 | Joint | Centre (x, y, z) | Motion |
 | --- | --- | --- |
 | Front L / R | −765, 815, ±661 | Front door hinges about Y |
 | Rear L / R | 166, 815, ±661 | Rear door hinges about Y |
-| Bonnet | −915, 901, 0 | Lift about Z |
+| Bonnet | −841, 894, 0 | Lift about Z |
 | Tailgate | 1184, 1366, 0 | Lift about Z |
+| Fuel flap | 1240, 754, 679 | Open about Y |
 | Steer L / R | −1090, 260, ±607.5 | Front wheels steer about Y |
 | Axle L / R | 1085, 260, ±600 | Rear wheel centres |
 | Steering | −170, 824, −337 | Steering wheel about local X |
-| Speedometer | −334, 883, −329 | Needle about local X |
+| Speedometer | −332, 875, −329 | Needle about local X |
 
 ### Geometry checks and limits
 
 The earlier [body study](body-study/NOTES.md) covers the photo references, drawing alignment, 1,890 coordinates on 18 surfaces and 1,080 end-view rays. The 76 side-profile stations in `checks/outline.csv` have a mean absolute top-outline difference of 6.6 mm against image 10, reaching 48 mm near the rear. The same reference sheets guided the fit. They lack a calibrated metric depth scale and matching side passes. A physical scan or factory CAD would be needed to establish independent accuracy.
 
-The static [solid audit](checks/solids.json) found 6,708 connected shells across 5,071 meshes. After positional welding within each mesh, the audit found no boundary edges, non-manifold edges, winding conflicts, collapsed triangles or zero-volume shells. All 261 spot checks on 87 parts reached the corresponding inside surface. [Asset validation](checks/asset-results.json) reported no glTF errors or warnings. The [component test](checks/component-results.json) exercises selection and suspension linkage movement. These tests cover digital geometry and selected poses. They cannot rule out self-intersections, contact between separate components or collisions during movement and deformation. Hidden details and gauges are estimates. A single production UV atlas is absent.
+The static [solid audit](checks/solids.json) found 9,356 connected shells across 6,383 meshes. After positional welding within each mesh, the audit found no boundary edges, non-manifold edges, winding conflicts, collapsed triangles or zero-volume shells. All 249 spot checks on 83 parts reached the corresponding inside surface. [Asset validation](checks/asset-results.json) reported no glTF errors or warnings. The [component test](checks/component-results.json) exercises selection and suspension linkage movement. These tests cover digital geometry and selected poses. They cannot rule out self-intersections, contact between separate components or collisions during movement and deformation. Hidden details and gauges are estimates. The shared UV layout covers painted parts. Other materials may reuse coordinates.
 
 The live renderer streams a 14 × 7 × 7 deformation field to the GPU. Glass and lens fracture paths follow CPU vertices. Pausing for inspection or export builds a full-resolution snapshot and can briefly delay the switch.
 
@@ -126,6 +133,7 @@ The 665 kg demonstration uses a torque curve estimated around [the reported five
 
 ## Sources
 
+- See [rear lamp references](engineering/LAMPS.md) for the later Type 3 optics and the distinction from earlier variants. The short bonnet stay uses the opening sequence on page 46 of the supplied manual. Additional under-bonnet references include the [five-speed restoration](https://www.vroomvroomrestoration.in/services/cars/2000-maruti-800.html) and [four-speed owner photographs](https://www.team-bhp.com/forum/test-drives-initial-ownership-reports/232263-perfect-city-car-rs-50-000-only-my-maruti-800-4-speed.html). Their pressings and equipment can differ from this MPI car.
 - [2012 800 AC walkaround](https://www.youtube.com/watch?v=R_yiyrbPjd0&t=12s) and the supplied [Sketchfab AC preview by BHP3D, crediting REVOLZ MODDING](https://sketchfab.com/3d-models/maruti-800-ac-adcc7ff83891422d9f3dcaf55debc073). Only visual observations were used.
 - The battery adapts **Car Battery** by [vinish.dev](https://vinish.dev/free-3d-models/car-parts), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Six components from the [source GLB](https://vinish-models.pages.dev/car-parts/car-battery.glb) were scaled for a [197 × 129 × 227 mm B20 envelope](https://battery4u.in/product-category/car-battery-price/maruti-suzuki-car-battery/maruti-800-car-battery/). The strap was removed, terminals repositioned, finishes and markings changed, and tray, bridge, clamps and leads added. Retain [the credit and modification notice](accessory-source/CREDITS.txt) when redistributing.
 - The [Brembo Maruti 800 catalogue](https://www.bremboparts.com/europe/en/catalogue/maruti-800-0-8/000008562-1) supplies proxy dimensions for the solid 215 × 10 mm front disc with 86 mm centre and 180 mm rear drum braking diameter. The listing covers 1991–2006. Later AC casting details and clearances are estimated.
@@ -142,7 +150,7 @@ Use Node 22.12 or later and npm. Run the following inside the extracted director
 npm ci
 node accessory-source/convert.mjs
 node occlusion.mjs
-node export.mjs
+node --max-old-space-size=5000 export.mjs
 node build.cjs
 node body-study/check.mjs
 node engineering/validate.mjs
@@ -153,7 +161,26 @@ node verify.mjs
 node checks/asset.cjs
 node checks/topology.cjs
 node checks/roundtrip.mjs
+node checks/paint-uv.cjs
 node checks/clearance.mjs
+node checks/lamp-fit.mjs
+node checks/rear-lining.mjs
+node checks/stays.mjs
+node checks/bonnet.mjs
+node checks/filler-fit.mjs
+node checks/tank-clearance.mjs
+node checks/seam-audit.mjs
+node checks/nose.mjs
+node checks/rear-fit.mjs
+node checks/side-check.mjs
+node checks/cabin-fit.mjs
+node checks/engine.mjs
+node checks/running-check.mjs
+node checks/suspension-check.mjs
+node checks/toecheck.mjs
+node checks/lock-clearance.mjs
+node checks/kinematics.cjs
+node checks/cabin-controls.cjs
 node checks/present.cjs
 node checks/components.cjs
 node checks/rear.cjs
@@ -162,6 +189,13 @@ node checks/qa.cjs
 node checks/impacts.cjs Barrier Offset Bumps Mirror
 node checks/impact-review.cjs
 node audio-work/qa.cjs
+```
+
+To recreate the Blender scene from the exported OBJ, MTL and assembly data, make sure Blender 4.5 is on your path. Run the following commands from the same directory. The first command replaces Type3.blend, so save any manual edits under a different name first.
+
+```powershell
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python blender/build.py -- .
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python blender/check.py -- .
 ```
 
 The browser checks need Chrome. The optional checks/study.cjs and body-study/measure.mjs scripts need the user's original clipboard images. The measured CSV files are included. The development entry point index.html uses studio.js generated by build.cjs. The embedded Studio.html works independently. Three.js and Helvetiker notices accompany the source.

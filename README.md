@@ -1,54 +1,43 @@
 # Maruti Suzuki 800 · Type 3
 
-**[Launch the interactive 3D studio](https://azaano9.github.io/maruti-800-studio/)** · [Watch the 86-second trailer](https://azaano9.github.io/maruti-800-studio/trailer/)
+[**Open the 3D studio**](https://azaano9.github.io/maruti-800-studio/) · [**Download the complete ZIP**](https://github.com/azaanO9/maruti-800-studio/releases/download/v0.6.0/Maruti800-Studio06.zip) · [**Blender model**](https://github.com/azaanO9/maruti-800-studio/releases/download/v0.6.0/Type3.blend) · [**Animated GLB**](https://github.com/azaanO9/maruti-800-studio/releases/download/v0.6.0/Type3.glb)
 
-**[Download Studio 05.3 with the editable models (ZIP)](https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip)** · [Release notes](https://github.com/azaanO9/maruti-800-studio/releases/latest) · [User guide](GUIDE.md)
+A right-hand-drive Maruti 800 with an opening bonnet, four doors, tailgate and fuel flap. Inspect 56 assemblies, explore the F8D engine or take the car over the suspension test lane.
 
-Explore a right-hand-drive Maruti 800 in a 3D showroom in your browser. Open the doors, lift the bonnet, inspect the F8D engine or take the car around a test track.
+![Maruti 800 Type 3 in the studio](previews/Type3.jpg)
 
-![Studio 05 exterior, right-hand-drive cabin and engine bay](Studio05-Views.jpg)
+## Studio 06
 
-## Crash inspection
+[Open the rear view](https://azaano9.github.io/maruti-800-studio/#rear) and select **Brake**, **Indicators** or **Reverse**. The new [Type 3 rear lights](engineering/LAMPS.md) have a separate red stop chamber, clear circular indicator, shaped reverse lens and lower reflector. In **Components** select a tail lamp and drag **Separation** to inspect its internal pieces.
 
-[Open the test track](https://azaano9.github.io/maruti-800-studio/#impact) and select **Launch**. After the collision, choose **Inspect parts**. Pull a damaged assembly away from the vehicle, isolate it or compare its shape with the original. **Put back on car** preserves the damage. **Repair** clears it.
+![Earlier assembly and the new lamp photographed from the same virtual camera](previews/RearLampComparison.jpg)
+![Brake, indicator and reverse modes in the viewer](previews/RearLampModes.jpg)
 
-![Inspecting a pulled-out bonnet after a barrier impact](previews/ImpactInspection.jpg)
+The body has refitted windscreen edges, door seals and wheel arch returns. Raise the bonnet to see the stamped inner panel and moving prop. Lift the tailgate to follow the two telescoping stays. The fuel flap has its own hinge, filler cup and cap.
 
-Studio 05.2 moves live body deformation to the GPU. Pausing for inspection and export produces a detailed CPU snapshot. Timing and limitations are in the [verification record](checks/RESULTS.md).
-
-[Inspect the updated rear view](https://azaano9.github.io/maruti-800-studio/#rear) · [See the tail lamp up close](previews/RearLampDetail.jpg)
-
-Studio 05.3 hides the two dark seams between the tailgate and rear pillars. The rear window seal stays in place and the hatch still opens. The trailer shows the original Studio 05 build.
-
-## Use the viewer offline
-
-1. Download the complete ZIP above and extract it.
-2. Open **Studio.html** in desktop Chrome or Edge with hardware acceleration enabled. No account, installation or server is required.
-3. Select **Present** for a guided tour. In **Components**, choose an assembly, move the separation slider and select a part to isolate it. Choose **Test track** to try the speed breakers and impact scenarios.
-
-GitHub’s **Code → Download ZIP** includes the offline viewer and source. The **complete release** also includes the large editable exports.
-
-| File | Contents |
+| [Engine and bonnet](previews/Engine.jpg) | [Right-hand-drive interior](previews/Interior.jpg) |
 | --- | --- |
-| `Studio.html` | Standalone interactive viewer with 56 inspection views |
-| `Type3.glb` | Animated model with 16 collections and seven clips, Y up, metres |
-| `Type3-mm.obj` | Editable mesh, Z up, millimetres |
-| `Type3.obj` | Editable mesh, Y up, metres |
-| `Type3.mtl` | Materials for both OBJ files. Keep it beside the OBJ when importing. |
+| ![Engine bay](previews/Engine.jpg) | ![Interior](previews/Interior.jpg) |
+| [Running gear](previews/FrontWheel.jpg) | [Separated assemblies](previews/Exploded.jpg) |
+| ![Wheel and hub](previews/FrontWheel.jpg) | ![Exploded view](previews/Exploded.jpg) |
 
-![Body dimensions, suspension, rear axle and instrument panel](Studio05-Assemblies.jpg)
+## Work with the model
 
-## Rebuild or inspect the model
+Extract the [release ZIP](https://github.com/azaanO9/maruti-800-studio/releases/tag/v0.6.0) and open **Studio.html** in desktop Chrome or Edge with WebGL 2 enabled. The viewer works offline. GitHub’s automatic source archive includes the viewer and scripts. The full release ZIP adds the large editable exports.
 
-With Node.js 22.12 or later, run `npm ci` followed by `node build.cjs` to rebuild the viewer. Run `node export.mjs` to generate the model files. See the [build and test steps](GUIDE.md#rebuild-and-verify), [reference audit](engineering/AUDIT.md) and [validation results](checks/RESULTS.md).
+| File | Use |
+| --- | --- |
+| `Type3.blend` | Blender 4.5 LTS, 6,383 editable meshes, 4,250,872 quads, native materials and packed studio HDR. Select **M800 \| Controls → Object Properties → Custom Properties** to move parts. |
+| `Type3.glb` | 16 collections, eight animation clips, PBR materials and vertex shading. Y up, metres. |
+| `Type3.obj`, `Type3-mm.obj` | Static, 94.45% quad faces. Metres with Y up or millimetres with Z up. Keep `Type3.mtl` next to either file. |
+| `Paint-UV.svg`, `Paint-UV.json` | Shared body paint layout at 8192 px. Use the SVG as a guide for liveries. |
 
-The reconstruction uses the 3,335 × 1,440 × 1,405 mm body envelope and a 2,175 mm wheelbase. Some mechanical and internal geometry is estimated. Audio is synthesised by default. The driving and impact demonstrations are illustrative and unsuitable for safety analysis.
+[Launch a test impact](https://azaano9.github.io/maruti-800-studio/#impact), then select **Inspect parts**. Pull out the damaged part, isolate it and compare it with the original. **Put back on car** preserves the damage. **Repair** clears it.
 
-## Use and credits
+## Source and verification
 
-Anyone may download and use this project. Third-party assets remain subject to their own terms. See the [battery attribution and modifications](accessory-source/CREDITS.txt), [Three.js licence](Three-LICENSE.txt), [font licence](Font-LICENSE.txt) and [guide](GUIDE.md) for credits and references. This is an independent reconstruction with no manufacturer affiliation.
+Use Node.js 22.12 or later. Run `npm ci`, then `node build.cjs` to rebuild the offline viewer. Run `node --max-old-space-size=5000 export.mjs` for the editable exports. Follow the [guide](GUIDE.md#rebuild-and-verify) for the Blender build, lighting bake and tests. Run `node pages.cjs` to refresh the GitHub Pages files in `docs/`.
 
+The assembled model measures 3,335 × 1,440 × 1,405 mm excluding mirrors, with a 2,175 mm wheelbase. This independent reconstruction uses photographs, diagrams and the owner's manual. Internal details are partly estimated. Audio is synthesised by default and the impact model is illustrative. See the [reference audit](engineering/AUDIT.md) and [test results](checks/RESULTS.md).
 
-## GitHub Pages
-
-The live preview is served from `docs/` on `main`. After rebuilding the viewer, run `node pages.cjs` to regenerate the web entry point and script from `Studio.html`. The trailer page and its media live in `docs/trailer/`.
+Anyone may download and use the project. Third-party assets retain their own terms. See the [battery credit and modifications](accessory-source/CREDITS.txt), [Three.js licence](Three-LICENSE.txt), [font licence](Font-LICENSE.txt) and [other sources](GUIDE.md#sources). This project has no manufacturer affiliation.

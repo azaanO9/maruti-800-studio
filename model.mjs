@@ -1,4 +1,10 @@
+import { upholster, overhead } from './interior-finish.mjs'
+import { buildWheels } from './wheel-finish.mjs'
+import { rearWindow, buildPillar, buildShoulder, buildHatch, finishSeams, finishRear, seatRearFrame, buildRearHardware } from './rear-finish.mjs'
 import { fascia } from './fascia.mjs'
+import { fitFiller, hangFiller } from './filler.mjs'
+import { seatRelief, tankRelief } from './relief.mjs'
+import { windscreen, formCowlCorners, blendCowlCorners, rainGutter } from './screen.mjs'
 import { services } from './services.mjs'
 import { powertrain } from './powertrain.mjs'
 import { buildBIW } from './monocoque.mjs'
@@ -6,8 +12,13 @@ import { buildFittings } from './fittings.mjs'
 import { buildBrakes } from './brakes.mjs'
 import { buildChassis } from './chassis.mjs'
 import { buildLamps } from './lamps.mjs'
+import { sideHardware, fitWheelhouseReturns, sideNormals, coverPostToe } from './side-finish.mjs'
 import { buildWings } from './wings.mjs'
 import { buildAprons } from './aprons.mjs'
+import { formNose, formScuttle, fitBonnetHinges } from './front-finish.mjs'
+import { pressBonnet, buildBonnetStay, washerBranches } from './bonnet.mjs'
+import { buildHatchStays } from './hatch-stays.mjs'
+import { rearLining } from './rear-lining.mjs'
 import { buildAccessory } from './accessory.mjs'
 import { giveThickness } from './solids.mjs'
 import { trimCabin } from './cabin.mjs'
@@ -36,6 +47,8 @@ function mat(name, color, roughness = 0.4, metalness = 0.08, opacity = 1) {
 }
 export const paint = mat('Pearl ivory', 0xe5e6df, 0.19, 0.18),
   lamp = mat('Reflector', 0xdce2e6, 0.18, 0.76)
+paint.clearcoat = 0.68
+paint.clearcoatRoughness = 0.139
 const black = mat('ABS', 0x24272a, 0.39),
   seal = mat('Seal', 0x101114, 0.68),
   voids = mat('Cavity', 0x050608, 0.9),
@@ -87,7 +100,10 @@ function cyl(g, n, m, a, b, r, k = 32, r2 = r) {
 function path(g, n, m, pts, r, loop = false, smooth = false) {
   let curve
   curve = new T.CatmullRomCurve3(pts.map(V), loop)
-  return add(g, n, new T.TubeGeometry(curve, smooth ? pts.length * 5 : pts.length, r, 8, loop), m)
+  // Resolve the circumference of weatherstrips, handles and plumbing
+  // by their physical size. Use an even ring for paired quad end caps.
+  const radial = r >= 19 ? 20 : r >= 8 ? 16 : r >= 3.8 ? 12 : r >= 2.4 ? 10 : 8
+  return add(g, n, new T.TubeGeometry(curve, smooth ? pts.length * 5 : pts.length, r, radial, loop), m)
 }
 function grid(g, n, m, w, h, f, dir) {
   let a = [],
@@ -295,7 +311,7 @@ const topLine = [
 function belt(x) {
   return cubic(topLine, x)
 }
-let hood = joint('Bonnet', [-915, 901, 0]),
+let hood = joint('Bonnet', [-841, 894, 0]),
   boot = joint('Tailgate', [1184, 1366, 0])
 function bonnet(u, v) {
   let t = v * 2 - 1,
@@ -310,41 +326,29 @@ function bonnet(u, v) {
   return [x, y, z]
 }
 grid(hood, 'Bonnet skin', paint, 124, 126, bonnet, up)
+// A folded lip keeps the outer surface continuous. Recess the rubber under
+// the sheet, leaving one crisp gap between the lid and each wing flange.
 for (let i = 0; i < 4; i++) {
-  let a = seq(96, (t) => (i < 2 ? bonnet(i, t) : bonnet(t, i - 2)))
-  path(hood, 'Rolled edge', paint, a, 2.1)
-  path(
-    hood,
-    'Shut line',
-    seal,
-    a.map(([x, y, z]) => [x, y - 2, z]),
-    3.6,
-  )
-}
-grid(
-  hood,
-  'Inner pressing',
-  paint,
-  48,
-  54,
-  (u, v) => {
-    let p = bonnet(0.046 + 0.94 * u, 0.016 + 0.968 * v)
-    p[1] -= 12 + 7 * sin(PI * v)
+  const long = i > 1, s = i % 2 ? 1 : -1
+  const rim = (u) => long ? bonnet(u, i - 2) : bonnet(i, u)
+  grid(hood, 'Rolled edge', paint, long ? 124 : 126, 8, (u, v) => {
+    const p = rim(u)
+    p[1] -= (i === 0 ? 2.15 : 4.3) * (1 - (1 - v) ** 4)
+    p[long ? 2 : 0] -= s * ((long ? 7.4 : 11) * v ** 2 - 0.68 * sin(2 * PI * v))
     return p
-  },
-  [0, -1, 0],
-)
-for (let s of [-1, 1])
-  for (let k of [0, 1]) {
-    let f = (u, v) => {
-      let [x, y, z] = bonnet(0.12 + 0.39 * k + 0.32 * u, 0.5 + s * (0.052 + 0.362 * v))
-      return [x, y - 19, z]
-    }
-    path(hood, 'Pressed reinforcement', paint, ring(f, 0.17), 12, true)
-  }
+  }, long ? [0, 0, s] : [s, 0, 0]).geometry.userData.mm = .84
+  if (long) path(hood, 'Shut line', seal, seq(124, u => {
+    const [x, y, z] = rim(u)
+    return [x, y - 4.8, z + 1.25 * s]
+  }), 1.95)
+}
+pressBonnet({hood,paint,bonnet,add})
 for (let z of [-263, 263]) {
   let [x, y] = bonnet(0.76, (1 + z / 605) / 2)
-  box(hood, 'Washer nozzle', black, [x, y + 3, z], [22, 9, 13], 4)
+  box(hood, 'Washer seat', seal, [x, y + .15, z], [23, 3.5, 14], 1.6).rotation.z = .164
+  box(hood, 'Washer nozzle', black, [x, y + 3.5, z], [21, 8.25, 12.7], 4).rotation.z = .164
+  cyl(hood, 'Washer jet', satin, [x + 8.3, y + 5.8, z], [x + 10.65, y + 6.62, z], 1.95, 16)
+  cyl(hood, 'Washer bore', voids, [x + 10.48, y + 6.55, z], [x + 10.97, y + 6.72, z], .82, 12)
 }
 function roof(u, v) {
   let t = 2 * v - 1
@@ -369,29 +373,78 @@ function roof(u, v) {
     t * (469 + 13 * sin(PI * u)),
   ]
 }
-grid(car, 'Roof', paint, 124, 86, roof, up)
+grid(car, 'Roof', paint, 160, 120, roof, up)
 // Rounded perimeter in surface coordinates
-function ring(f, r = 0.08) {
+function ring(f, r = 0.08, arc = 5, run = 20) {
   let pts = []
   for (let k = 0; k < 4; k++) {
     let a = (k * tau) / 4,
       x = k == 0 || k == 3 ? 1 - r : r,
       y = k < 2 ? 1 - r : r
-    for (let j = 0; j < 6; j++) {
-      let b = a + (j * PI) / 10
+    for (let j = 0; j <= arc; j++) {
+      let b = a + (j * PI) / (2 * arc)
       pts.push(f(x + r * cos(b), y + r * sin(b)))
     }
     let p = [x + r * cos(a + PI / 2), y + r * sin(a + PI / 2)]
-    for (let j = 1; j < 20; j++)
-      pts.push(f(p[0] + ((1 - 2 * r) * -cos(a) * j) / 20, p[1] - ((1 - 2 * r) * sin(a) * j) / 20))
+    for (let j = 1; j < run; j++)
+      pts.push(f(p[0] + ((1 - 2 * r) * -cos(a) * j) / run, p[1] - ((1 - 2 * r) * sin(a) * j) / run))
   }
   return pts
+}
+// Shared shut face of the fixed A post and the sliding-glass door frame.
+// The frame used to share the pillar's X coordinates, crossing its skin
+// as the belt rises. Measure the reveal at equal heights instead.
+function postEdge(v) {
+  const low = 1 - smooth(v/.18), high = smooth((v-.85)/.15)
+  return [-682 + 464*v + 17*v**8 - 5.4*low,
+    L(belt(-682),1339,v) + (belt(-687.4)-belt(-682))*low - high]
+}
+const headerY = x => 1338 + (x + 201)/1320
+// Round the change in slope where the raked post meets the roof.
+// The same bend belongs to the fixed steel, rubber and moving flange.
+function turnHeader(p) {
+  const q = 1 - abs(p[0] + 201) / 57
+  if (q > 0 && p[1] > 1200) {
+    const y = p[1] - 10.2*q*q
+    p[2] += Math.sign(p[2]) * (width(p[0],y) - width(p[0],p[1]))
+    p[1] = y
+  }
+  return p
+}
+function openingY(x) {
+  if (x >= -201) return headerY(x)
+  let t = 1
+  for (let i = 0; i < 4; i++) t += (x-postEdge(t)[0])/(464+136*t**7)
+  return postEdge(t)[1]
+}
+function doorRim(f, front, u, v) {
+  const [x] = f(u,v)
+  const h = v - (1339 - headerY(x) + 3.65)*v**7/(1339 - belt(x))
+  const p = f(u,h)
+  if (front && u < .064) {
+    const [a,y] = f(0,h)
+    let t = h
+    for (let k = 0; k < 2; k++) t += (y - postEdge(t)[1])/(1339 - belt(-682))
+    p[0] += (postEdge(t)[0] + 5.4 - a) * (1 - smooth(u/.064))
+  }
+  // Fair the leading frame's corner through the same tangent as the
+  // header. Its outer parameter arc is too tight for the rolled shoulder.
+  if (front && abs(p[0] + 201) < 48 && p[1] > 1250) {
+    const y = openingY(p[0]) - 3.65
+    const target = L(p[1],y,1-smooth((abs(p[0]+201)-21)/27))
+    p[2] += Math.sign(p[2])*(width(p[0],target)-width(p[0],p[1]))
+    p[1] = target
+  }
+  return front ? turnHeader(p) : p
 }
 function pane(g, f, dir, pad = 0.065) {
   // Evaluate the perimeter in parameter space. Interpolating across the
   // curved belt in XYZ left small triangular openings between stations.
-  const uvRing = ring((u,v)=>[u,v], g===boot ? 0.002 : 0.006)
-  const inner = ring((u, v) => f(L(pad, 1 - pad, u), L(pad, 1 - pad, v)), 0.085)
+  const flank = dir[2] !== 0 && dir[0] === 0 && dir[1] === 0
+  const door = flank && g !== car
+  const frameRing = flank ? ((f,r) => ring(f, r, 10, 22)) : ring
+  const uvRing = frameRing((u,v)=>[u,v], g===boot ? 0.002 : 0.006)
+  const inner = frameRing((u, v) => f(L(pad, 1 - pad, u), L(pad, 1 - pad, v)), 0.085)
   function sample(a, u) {
     let i = (u * a.length) | 0
     return a[i % a.length].map((x, k) => L(x, a[(i + 1) % a.length][k], u * a.length - i))
@@ -400,31 +453,46 @@ function pane(g, f, dir, pad = 0.065) {
     g,
     'Window surround',
     paint,
-    g===boot ? 500 : 200,
+    g===boot ? 500 : flank ? 384 : 200,
     12,
     (u,v)=>{
       const coords = sample(uvRing,u)
-      const rim = f(...coords)
+      const rim = door ? doorRim(f, g.name.startsWith('Front '), ...coords) : f(...coords)
       const inside=sample(inner,u)
-      return rim.map((x,i)=>L(x,inside[i],v)+dir[i]*(g===boot ? 1.45 : 2.4)*sin(v*PI))
+      const p=rim.map((x,i)=>L(x,inside[i],v)+dir[i]*(g===boot ? 1.45 : 2.4)*sin(v*PI))
+      if (door && g.name.startsWith('Front ') && rim[1] > 1210) {
+        const ease = bump((rim[0]+201)/81)
+        const crown = width(p[0],p[1]) + L(abs(rim[2])-width(rim[0],rim[1]),
+          abs(inside[2])-width(inside[0],inside[1]),v) + 1.5*sin(v*PI)
+        p[2] = L(p[2],dir[2]*crown,ease)
+      }
+      // Roll the door glass frame behind the lower pressing. The small lap
+      // closes the line between their differently spaced boundary samples.
+      if (flank && g!==car) {
+        const overlap = (1-smooth(coords[1]/.022))*(1-v)**5
+        p[1] -= 1.4*overlap
+        p[2] -= dir[2]*.28*overlap
+      }
+      return p
     },
     dir,
   )
-  path(g, 'Weatherstrip', seal, inner, 8, true)
+  path(g, 'Weatherstrip', seal, inner, flank ? 7.1 : 8, true, flank)
   path(
     g,
     'Rubber bead',
     graphite,
     inner.map((p) => p.map((x, i) => x + dir[i] * 7)),
-    2.7,
+    flank ? 2.25 : 2.7,
     true,
+    flank,
   )
   grid(
     g,
     'Safety glass',
     glass,
-    44,
-    26,
+    flank ? 64 : 44,
+    flank ? 38 : 26,
     (u, v) => {
       let a = u - 0.5,
         b = v - 0.5,
@@ -446,63 +514,11 @@ const wind = (u, v) => {
     p = mix([-874 + 105 * t * t, 918 - 14 * t * t, t * 641], roof(0, u), v)
   p[0] -= (23 - 9 * t * t) * sin(PI * v)
   p[2] += 17 * t * sin(PI * v)
+  // Blend the rolled edge into the crown over the upper reveal only.
+  p[1] += 222 * (1-v) * bump((1-v)/.033)
   return p
 }
-pane(car, wind, front, 0.042)
-grid(
-  car,
-  'Vent plenum',
-  paint,
-  26,
-  112,
-  (u, v) => {
-    let p = mix(bonnet(1, v), wind(v, 0), u)
-    p[1] += 2.5 * sin(PI * u)
-    return p
-  },
-  up,
-)
-path(
-  car,
-  'Cowl seal',
-  graphite,
-  seq(102, (t) => bonnet(1, t)),
-  2.5,
-)
-for (let s of [-1, 1]) {
-  for (let j = 0; j < 20; j++) {
-    let z = s * (92 + 16 * j),
-      p = mix(bonnet(1, (1 + z / 612) / 2), wind((1 + z / 641) / 2, 0), 0.48)
-    box(car, 'Air inlet', seal, [p[0], p[1] + 3, z], [32 + 17 * (z / 398) ** 2, 3, 7], 2)
-  }
-  let z = s * 276
-  const w = (a, b) => {
-    let p = wind(0.5 + a / 1290, b)
-    p[0] -= 11
-    p[1] += 7
-    return p
-  }
-  let pivot = w(z - 199, 0.018)
-  cyl(car, 'Pivot', black, pivot, [pivot[0] - 13, pivot[1] + 7, pivot[2]], 15)
-  path(car, 'Wiper arm', black, [pivot, w(z - 119, 0.059), w(z + 20, 0.093)], 7, false, true)
-  path(
-    car,
-    'Blade',
-    seal,
-    seq(25, (t) => w(z - 237 + 474 * t, 0.085 + 0.018 * sin(t * PI))),
-    5.8,
-  )
-  for (let q of [-1, 1])
-    path(
-      car,
-      'Wiper stay',
-      graphite,
-      [w(z, 0.099), w(z + q * 100, 0.116), w(z + q * 206, 0.09)],
-      4,
-      false,
-      true,
-    )
-}
+windscreen({ car, grid, wind, path, paint, glass, seal, graphite, front })
 const back = (u, v) => {
   let t = u * 2 - 1,
     p = mix([1553 - 49 * t * t, 919 + 9 * t * t, t * 626], roof(1, u), v)
@@ -510,7 +526,23 @@ const back = (u, v) => {
   p[2] += 18 * t * sin(PI * v)
   return p
 }
-pane(boot, back, rear, 0.071)
+rearWindow({ grid, path, seq, back, boot, paint, rear, graphite, seal, glass, L })
+const transverseResidual = [
+  [524, 0],
+  [557, 5.8],
+  [639, 15],
+  [718, 21],
+  [791, 24.2],
+  [875, 23.4],
+  [947, 20],
+  [1125, 13.8],
+  [1214, 13.6],
+  [1300, 16.4],
+  [1340, 17.8],
+  [1380, 23],
+  [1405, 23],
+]
+const shellInset = y => cubic(transverseResidual, y)
 function tail(u, v) {
   const t = 2 * u - 1,
     y = L(538, 919 + 9 * t * t, v)
@@ -518,17 +550,19 @@ function tail(u, v) {
   // of the skin, preserving the silhouette as the hatch rotates.
   const z = cubic(
     [
-      [538, 452],
-      [550, 450],
-      [590, 455],
-      [650, 471],
-      [719, 498],
-      [755, 519],
-      [772, 535],
-      [781, 554],
-      [786, 574],
-      [789, 612],
-      [793, 625],
+      [538, 479],
+      [551, 477.5],
+      [577, 479.8],
+      [604, 488.3],
+      [642, 502],
+      [685, 522],
+      [719, 541.8],
+      [746, 560.3],
+      [761, 571.5],
+      [771, 581.8],
+      [778, 594.6],
+      [783, 613],
+      [789, 626.5],
       [801, 633],
       [818, 635],
       [871, 632],
@@ -559,17 +593,25 @@ function tail(u, v) {
   // Fit the rear pane and liftgate to one quadratic cross section at
   // the belt. Use the physical half breadth for crown across the lock ledge.
   const reach = x-(z*t/626)**2 * L(25,41,v)
-  const rim = 1553-49*t*t+(919+9*t*t-y)*(.64+.18*t*t)
-  return [L(reach,rim,smooth((y-875)/43)), y, t*z]
+  // Continue the window's section through the waist. The liftgate and
+  // glazing then meet at the same position and with the same tangent.
+  const base = 919 + 9 * t * t
+  const rim = back(u, (y - base) / (roof(1, u)[1] - base))
+  const blend = smooth((y - 869) / 48)
+  return [L(reach, rim[0], blend), y, L(t * z, rim[2], blend)]
 }
-const lampHeight = 390*.628
 function tailLamp(s,u,v,offset=0){
   const p=tail((s+1)/2,v*.628), angle=u*PI/2
   const edge=abs(p[2])+4.6
   const wrap=width(1536,p[1])-3.8
-  return [1536+(p[0]-1536+offset)*cos(angle), p[1], s*L(edge,wrap+offset,sin(angle))]
+  const q=sin(angle)
+  // Flatter through the optics, then turn sharply onto the quarter.
+  // Fade the change out where the casting meets the fixed shoulder.
+  const roll=1+.31*q*q*(1-smooth((v-.78)/.22))
+  return [1536+((p[0]-1536)*roll+offset)*cos(angle), p[1], s*L(edge,wrap+offset,q)]
 }
-grid(boot, 'Liftgate', paint, 140, 196, tail, rear)
+buildHatch({ grid, boot, paint, tail, rear })
+const rearEdges = {}
 for(let k of [0,1]){
   // Keep the lower edge seal beside the lamp, then turn it inside the
   // hatch above the lens. The painted edge meets the fixed corner cap.
@@ -583,56 +625,12 @@ grid(boot,'Lower hem',paint,140,9,(u,v)=>{
   const [x,y,z]=tail(u,0)
   return [x-31*v, y-2.5*sin(v*PI),z]
 },[0,-1,0])
-grid(
-  boot,
-  'Hatch lining',
-  dark,
-  32,
-  16,
-  (u, v) => {
-    let p = tail(0.03 + 0.94 * u, 0.054 + 0.88 * v)
-    p[0] -= 48
-    return p
-  },
-  front,
-)
-for (let i of [0, 1])
-  grid(
-    boot,
-    'Hatch return',
-    paint,
-    7,
-    196,
-    (u, v) => {
-      let p = tail(i, v)
-      p[0] -= u * 53 + 1.4 * (1-u) * smooth((v-.61)/.016)
-      return p
-    },
-    [0, 0, 2 * i - 1],
-  )
-// Rolled edge tucked behind the catch. Bridge the inner flange to the
-// trim panel so the rear horizon cannot show through below the hatch.
-grid(boot,'Hatch lining flange',paint,118,8,(u,v)=>{
-  const [x,y,z]=tail(u,0)
-  return [x-31-20*v,y+24*v,z*(1-.024*v)]
-},[0,-1,0])
 grid(car,'Tailgate sill seal',seal,112,7,(u,v)=>{
   const [x,,z]=tail(u,0)
   return [x-4+13*v,518+19*v,z*1.032]
 },rear)
 // The lettering ledge is stamped into the liftgate surface above.
-grid(
-  boot,
-  'Lock escutcheon',
-  graphite,
-  30,
-  21,
-  (u, v) => [1604 + 2 * sin(PI * v)-2*(2*u-1)**2, 709 + 60 * v, (2 * u - 1) * (32 + 11 * v)],
-  rear,
-)
-box(boot, 'Latch', black, [1598, 741, 0], [12, 53, 61], 10)
-cyl(boot, 'Cylinder', chrome, [1604, 743, 0], [1609, 743, 0], 13)
-box(boot, 'Keyway', voids, [1610, 743, 0], [2, 14, 3], 0)
+buildRearHardware({ box, cyl, grid, boot, black, graphite, chrome, satin, seal, voids, rear, ring, path })
 for (let s of [-1, 1]) {
   let d = [0, 0, s],
     side = (x, y, o = 0) => [x, y, s * (width(x, y) + o)],
@@ -663,33 +661,42 @@ for (let s of [-1, 1]) {
       if (u < q === (g === b)) return u < q ? L(l, tip, u / q) : L(tip, r, (u - q) / (1 - q))
       const t = u < q ? (q - u) / q : (u - q) / (1 - q)
       const d = u < q ? l - tip : r - tip
-      return tip + d * t * ((1 - Math.exp(-t * 4)) / (1 - Math.exp(-4))) ** (g === b ? 1.94 : 1.15)
+      const spacing = ((1 - Math.exp(-t * 4)) / (1 - Math.exp(-4))) ** (g === b ? 1.94 : 1.15)
+      return tip + d * t * spacing
     }
     let surf = (u, v) => {
-      let x = L(x0, x1, u),
-        y
+      let x = L(x0, x1, u), foot = x, y
       // Three fixed-point passes keep the arch intersection on both the
       // measured shutline and the curved lower edge of the door.
       for (let k = 0; k < 3; k++) {
-        y = L(low(x), belt(x), v)
+        y = L(low(foot), belt(x), v)
         let [l, r] = limits(y)
-        x = stretch(l, r, u)
+        // A column leaving the arch tangent must head across the panel.
+        // Route it towards the belt, then fan out across the flat sheet.
+        foot = stretch(l, r, u)
+        if (g === b)
+          x = L(foot, L(l,r,u-.128*sin(PI*u)), 1-(1-v)**1.83)
+        else if (x0 < -1000) {
+          const top = u < .891 ? .97*u/.891 : .97 + .03*(u-.891)/.109
+          x = L(foot, L(l,r,top), 1-(1-v)**4.1)
+        } else x = foot
       }
-      y = L(low(x), belt(x), v)
-      const handleX = g === a ? 92 : 927,
+      y = L(low(foot), belt(x), v)
+      const handleX = g === a ? 76 : 927,
         handleY = g === a ? 774 : 784
       const pocket =
         g == a || g == b
-          ? 21.6 * Math.exp(-pow((x - handleX) / 92, 6) - pow((y - handleY) / 42, 4)) +
-            8 * bump((x - handleX) / 77) * bump((y - handleY + 28) / 34)
+          ? 14 * Math.exp(-pow((x - handleX) / 85, 6) - pow((y - handleY) / 41, 4)) +
+            9.5 * bump((x - handleX) / 70) * bump((y - handleY + 25) / 29)
           : 0
       const d = y - sideCrease(x),
         edge = min(u, 1 - u) * (x1 - x0)
-      const pressed = 1.8 * bump(d / 5) - 2.1 * bump((d - 7) / 10) - 3.3 * smooth(d / 44)
+      const pressed = 1.5 * bump(d / 7.5) - 1.85 * bump((d - 8) / 11.5) - 3.3 * smooth(d / 44)
       const barrel = 0.9 * sin(PI * u) * sin(PI * v)
-      return side(x, y, pressed + barrel - pocket - 2.4 * bump(edge / 7) - 2.3 * bump((y - low(x)) / 6))
+      return side(x, y, pressed + barrel - pocket - 2.4 * bump(edge / 7) - 2.3 * bump((y - low(foot)) / 6))
     }
-    grid(g, n, paint, Math.ceil((x1 - x0) / 4), 112, surf, d)
+    const pocket = n === 'Quarter' && s > 0
+    grid(g, n, paint, Math.ceil((x1 - x0) / (pocket ? 2 : 4)), pocket ? 176 : 112, surf, d)
     for (let i of [0, 1]) {
       let pts = seq(58, (t) => surf(i, t))
       if (g === b && i === 1) {
@@ -703,8 +710,8 @@ for (let s of [-1, 1]) {
           g,
           'Gap',
           seal,
-          g===b && i===1 ? pts : pts.map(([x, y, z]) => [x, y, z - s * 2]),
-          g===b && i===1 ? 2.6 : 3.35,
+          g===b && i===1 ? pts : pts.map(([x, y, z]) => [x + (i ? 2 : -2), y, z - s * 2]),
+          g===b && i===1 ? 2.6 : 2.84,
         )
         grid(
           g,
@@ -721,8 +728,14 @@ for (let s of [-1, 1]) {
       }
     }
     if (g != car) {
-      let x = g === a ? 92 : 927,
-        handleY = g === a ? 774 : 784
+      let x = g === a ? 76 : 927
+      // The inboard lower hem also defines the edge of the card. Both go
+      // through the same final arch expansion, including the trailing jamb.
+      const hem = (u, v) => {
+        const [X, Y, Z] = surf(u, 0)
+        const lip = g===b ? smooth((X-667)/62)*v : 0
+        return [X-33*lip*clamp((1085-X)/310), Y+56*lip*clamp((Y-266)/270), L(Z,s*610,v)]
+      }
       grid(
         g,
         'Door card',
@@ -731,6 +744,12 @@ for (let s of [-1, 1]) {
         40,
         (u, v) => {
           let [x, y, z] = surf(u, v)
+          if (g===b) {
+            const from = hem(u,0), to = hem(u,1)
+            const weight = (1-v)**2
+            x += (to[0]-from[0])*weight
+            y += (to[1]-from[1])*weight
+          }
           return [x, y, s * (610 + 10 * sin(PI * v))]
         },
         d,
@@ -743,7 +762,7 @@ for (let s of [-1, 1]) {
         8,
         (u, v) => {
           let [x, y, z] = surf(u, 1)
-          return [x, y, L(z, s * 610, v)]
+          return [x, y - 1.6, L(z - s*1.2, s * 610, v)]
         },
         up,
       )
@@ -753,12 +772,7 @@ for (let s of [-1, 1]) {
         paint,
         g===b ? 254 : 96,
         12,
-        (u, v) => {
-          let [x, y, z] = surf(u, 0)
-          // Roll the inner hem into the door, away from the tyre.
-          const lip = g===b ? smooth((x-667)/62)*v : 0
-          return [x-26*lip*clamp((1085-x)/310),y+31*lip*clamp((y-266)/270),L(z,s*610,v)]
-        },
+        hem,
         up,
       )
       const centre = (x0 + x1) / 2
@@ -770,13 +784,6 @@ for (let s of [-1, 1]) {
       cyl(g, 'Winder', graphite, [x0 + 122, 684, s * 580], [x0 + 183, 628, s * 572], 12)
       cyl(g, 'Crank', black, [x0 + 183, 628, s * 576], [x0 + 183, 628, s * 541], 16)
       cyl(g, 'Lock pin', black, [x, 877, s * 632], [x, 944, s * 632], 6)
-      box(g, 'Handle pocket', seal, side(x, handleY, -13), [147, 51, 17], 8)
-      box(g, 'Pull', black, side(x, handleY + 8, -6), [139, 30, 21], 8)
-      box(g, 'Handle ridge', graphite, side(x, handleY + 2, 3.7), [132, 4, 3.3], 1.3)
-      if (g == a) {
-        cyl(g, 'Key barrel', chrome, side(x + 49, 708, -10), side(x + 49, 708, 2), 14)
-        box(g, 'Slot', seal, side(x + 49, 708, 3), [4, 16, 2], 1)
-      }
       for (let y of [470, 754]) {
         const pin = g.position.x,
           leaf = limits(y)[0] + 12
@@ -791,33 +798,6 @@ for (let s of [-1, 1]) {
         ).userData.rigidBay = true
       }
     }
-    let l = max(-766, limits(430)[0] + 8),
-      r = min(732, limits(430)[1] - 8)
-    if (l < r) {
-      path(
-        g,
-        'Press line',
-        paint,
-        seq(92, (t) => side(L(l, r, t), 483, 2.4)),
-        2.3,
-      )
-      grid(g, 'Rub strip', graphite, 90, 5, (u, v) => side(L(l, r, u), 407 + 53 * v, 1.7), d)
-    }
-    if (l < r)
-      grid(
-        g,
-        'Rub strip',
-        graphite,
-        64,
-        14,
-        (u, v) =>
-          side(
-            L(l, r, u),
-            407 + 53 * v,
-            1 + 12 * pow(sin(PI * v), 0.46) * smooth((min(u, 1 - u) * (r - l)) / 10),
-          ),
-        d,
-      )
   }
   for (let x of [F, R]) {
     let arch = (t, o) => {
@@ -907,11 +887,8 @@ for (let s of [-1, 1]) {
     seq(34, (u) => side(L(-746, 756, u), 266, -3)),
     2.7,
   )
-  grid(car,'Rocker end return',graphite,11,14,(u,v)=>{
-    const y=205+61*v
-    return [752-3*sin(PI*v),y,s*L(width(752,y),506,u)]
-  },rear)
-  for (let x of [-715, 214]) box(car, 'Post', paint, [x, 577, s * 601], [58, 653, 80], 19)
+  box(car, 'Post', paint, [-715, 569, s * 601], [58, 637, 80], 19)
+  box(car, 'Post', paint, [ 214, 577, s * 601], [58, 653, 80], 19)
   let line = (p, q, r, t) => (u, v) => {
     let x = L(L(p, q, u), L(r, t, u), v)
     if (p < 0) x += 17 * v ** 8 * (1 - u)
@@ -928,25 +905,42 @@ for (let s of [-1, 1]) {
       'B pillar joint',
       seal,
       seq(64,t=>{
-        const [x,y,z]=edge(1,t)
+        const [x,y,z]=doorRim(edge,false,1,t)
         return [x+2.9,y,z-s*2]
       }),
       2.64,
     )
-  path(
-    b,
-    'Divider',
-    black,
-    seq(26, (v) => line(235, 1081, 294, 955)(0.754, 0.056 + 0.888 * v)),
-    8,
-  )
-  path(
-    car,
-    'Rain channel',
-    paint,
-    seq(92, (t) => roof(t, (s + 1) / 2)),
-    8,
-  )
+  // A single stationary seal rolls under the post, across the top of
+  // both apertures and into the existing quarter packing. The curved bend
+  // and the turned-in lip remain visible when the doors are opened.
+  const entry = postEdge(.975)
+  const exit = [-183,headerY(-183)]
+  grid(car, 'Opening seal upper return', seal, 12, 236, (u,v) => {
+    const station = 236*v
+    const k = clamp((station-90)/10)
+    const bendX = L(entry[0],exit[0],k)
+    const [x,y] = station < 90 ? postEdge(.975*station/90)
+      : station > 100 ? mix(exit, [963,headerY(963)], (station-100)/136)
+      : [bendX, openingY(bendX)]
+    const turn = bump((x+201)/103)
+    const across = L(-6 + 6.45*turn, 10.8, u)
+    return turnHeader(side(x + across*(1-k), y - across*k,
+      -10.1 + 1.5*bump((u-.54)/.235) - 7*u**6))
+  },d).geometry.userData.mm = 1.55
+  // Separate pressed channel and rubber lips where the fixed rear vent
+  // pane meets the main glass. The section follows the door's taper.
+  const rearGlass = line(235, 1081, 294, 955)
+  const divider = (u,v) => {
+    const h = .054 + .892*v
+    const p = rearGlass(.754 + 18*(u-.5)/L(846,661,h),h)
+    const edge = min(u,1-u)
+    p[2] += s*cubic([[0,-3],[.04,1.5],[.12,3.5],[.21,4.25],[.37,4.55],[.5,4.6]], edge)
+    return p
+  }
+  grid(b, 'Divider', black, 14, 37, divider, d).geometry.userData.mm = 1.25
+  for (let edge of [.09,.91])
+    path(b,'Divider lip', seal, seq(40,t => divider(edge,t)), 1.44)
+  rainGutter({car, path, paint, wind, roof, mix, smooth},s)
   path(
     car,
     'Drip seam',
@@ -962,86 +956,59 @@ for (let s of [-1, 1]) {
     [wind, -682, -218],
     [back, 1490, 1140],
   ]) {
-    grid(
+    if (f === back) {
+      rearEdges[s] = line(1087, 1490, 961, 1140)
+      buildPillar({ car, grid, L, mix, smooth, back, paint, sideEdge: rearEdges[s] }, s)
+    } else grid(
       car,
       'Pillar',
       paint,
-      20,
-      56,
+      24,
+      84,
       (u, v) => {
-        let p = f((s + 1) / 2, v),
-          q = f===back? line(1087,1490,961,1140)(1,v) :
-            side(L(x1, x2, v)+17*v**8,L(belt(x1),1339,v),-6)
-        if(f===back){
-          // Flush lap under the rear window frame. Keep the gasket behind
-          // the painted surface, so it is visible only with the lid raised.
-          p[2]-=s*1.25
-          p[0]+=.18
-          return mix(p,q,u).map((x,i)=>x+(i===2?s*5:i===0?2:0)*sin(PI*u))
-        }
-        return mix(p, q, u).map((x, i) => x + (i == 2 ? s * 11 : 0) * sin(PI * u))
+        // Meet the actual wing shut face at the base and the cant rail
+        // at the roof. Thin out the crown as it turns onto the scuttle.
+        const p = f((s + 1) / 2, v)
+        const lower = 1 - smooth(v / .18), upper = smooth((v-.85)/.15)
+        const q = side(L(x1, x2, v)+17*v**8,L(belt(x1),1339,v),-6)
+        const foot=side(-687.4,belt(-687.4),-5.7)
+        const lowRef=side(x1,belt(x1),-6)
+        const highRef=side(-201,1339,-6)
+        for(let i=0;i<3;i++) q[i]+=(foot[i]-lowRef[i])*lower+([-201,1338,486*s][i]-highRef[i])*upper
+        const rise=10.55 - 7.35*lower - 8.05*upper
+        const a = mix(p,turnHeader(q),u)
+        a[2] += s*rise*sin(PI*u)
+        return a
       },
       d,
     )
-    path(car,'Pillar edge',f===back?seal:paint,seq(68,t=>{
+    if(f===back)path(car,'Pillar edge',seal,seq(92,t=>{
       const p=f((s+1)/2,t)
-      if(f===back){p[0]-=10.55;p[2]+=s*1.65}
+      p[0]-=10.55
+      p[2]+=s*1.65
       return p
-    }),f===back?2.36:7)
+    }),2.36)
   }
   grid(
     car,
     'Cant rail',
     paint,
-    90,
-    16,
+    114,
+    24,
     (u, v) => {
-      let p = roof(u, (s + 1) / 2)
-      return mix([L(-201, 1119, u), 1338, s * 486], p, v).map(
-        (x, i) => x + (i == 2 ? s * 6 : 0) * sin(PI * v),
-      )
+      const p = roof(u, (s + 1) / 2)
+      // The section rolls over from each pillar into the rain gutter.
+      // Reduce the crown where the opening approaches the roof height.
+      const foot = mix([-201, 1338, s * 486], rearEdges[s](1, 1), u)
+      const a = mix(turnHeader(foot), p, v)
+      const swell = 2.5 + 3.5 * smooth(min(u,1-u)/.132)
+      a[2] += s * swell * sin(PI*v)
+      return a
     },
     d,
   )
-  grid(
-    a,
-    'Sail panel',
-    graphite,
-    13,
-    17,
-    (u, v) => side(-632 + 98 * v + (0.999 - v) * 100 * u, 920 + 84 * v, 3),
-    d,
-  )
-  cyl(a, 'Mirror base', black, [-591, 923, s * 625], [-579, 962, s * 738], 19)
-  box(a, 'Mirror shell', black, [-579, 989, s * 759], [82, 104, 162], 39).rotation.y = s * 0.19
-  box(a, 'Mirror bezel', seal, [-541, 989, s * 752], [22, 94, 143], 11).rotation.y = s * 0.19
-  box(a, 'Mirror glass', chrome, [-531, 989, s * 750], [6, 80, 125], 3).rotation.y = s * 0.19
   cyl(car, 'Repeater', black, side(-939, 686), side(-939, 686, 2), 22).scale.x = 1.53
   cyl(car, 'Indicator', amber, side(-939, 686, 2), side(-939, 686, 5), 18).scale.x = 1.53
-  if (s == 1) {
-    path(
-      car,
-      'Fuel flap',
-      seal,
-      ring((u, v) => side(1256 + 151 * u, 683 + 142 * v, 1), 0.16),
-      1.8,
-      true,
-    )
-    grid(
-      car,
-      'Fuel door',
-      paint,
-      36,
-      32,
-      (u, v) => {
-        const [a, b] = roundUV(u, v, 0.16, 0.16)
-        return side(1256 + 151 * a, 683 + 142 * b, 1.7)
-      },
-      d,
-    )
-    cyl(car, 'Fuel lock', chrome, side(1373, 776), side(1373, 776, 6), 11)
-    box(car, 'Fuel keyway', seal, side(1373, 776, 6), [2, 11, 2], 0.5)
-  }
   grid(
     car,
     'Fender crown',
@@ -1059,166 +1026,10 @@ for (let s of [-1, 1]) {
     },
     up,
   )
-  grid(
-    car,
-    'Cowl corner',
-    paint,
-    22,
-    20,
-    (u, v) =>
-      mix(
-        mix(bonnet(1, (s + 1) / 2), wind((s + 1) / 2, 0), u),
-        side(-915 + 233 * u, belt(-915 + 233 * u), -3.3 * u),
-        v,
-      ),
-    up,
-  )
 }
 
 // Running gear
-for (let s of [-1, 1])
-  for (let x of [F, R]) {
-    let z = s * (x == F ? 607.5 : 600),
-      g = joint((x == F ? 'Steer ' : 'Axle ') + (s > 0 ? 'L' : 'R'), [x, 260, z])
-    let p = (a, r, h) => [x + r * sin(a), 260 + r * cos(a), z + s * h],
-      disc = (n, m, r, h, k) => cyl(g, n, m, p(0, 0, h), p(0, 0, k), r, 80)
-    function lathe(n, m, points) {
-      grid(
-        g,
-        n,
-        m,
-        112,
-        points.length - 1,
-        (u, v) => {
-          let [r, h] = points[Math.round(v * (points.length - 1))]
-          return p(tau * u, r, h)
-        },
-        [0, -1, 0],
-      )
-    }
-    lathe('Radial tire', rub, [
-      [150, -57],
-      [165, -66],
-      [198, -74],
-      [224, -73],
-      [243, -69],
-      [252, -62],
-      [257, -54],
-      [257, 54],
-      [252, 62],
-      [243, 69],
-      [224, 73],
-      [198, 74],
-      [165, 66],
-      [150, 57],
-    ])
-
-    for (let j = -2; j <= 2; j++) {
-      let verts = [],
-        inds = []
-      for (let i = 0; i < 78; i++) {
-        let base = verts.length / 3
-        for (let h of [-1, 1])
-          for (let edge of [-1, 1])
-            for (let t of [-1, 1]) {
-              let a = ((i + 0.18 * (j % 2) + 0.37 * t + edge * Math.sign(j) * 0.17) * tau) / 78
-              verts.push(...p(a, 257 - abs(j) * 1.5 + 3 * h, j * 24 + edge * 10))
-            }
-        for (let [a, b, c, d] of [
-          [0, 1, 3, 2],
-          [4, 6, 7, 5],
-          [0, 4, 5, 1],
-          [2, 3, 7, 6],
-          [0, 2, 6, 4],
-          [1, 5, 7, 3],
-        ])
-          inds.push(...(s > 0 ? [a, b, c, a, c, d] : [a, d, c, a, c, b]).map((t) => t + base))
-      }
-      let geo = new T.BufferGeometry()
-      geo.setAttribute('position', new T.Float32BufferAttribute(verts, 3))
-      geo.setIndex(inds)
-      geo.computeVertexNormals()
-      geo.userData.quad = true
-      add(g, 'Herringbone', geo, rub)
-    }
-    for (let r of [170, 176, 223, 229])
-      lathe('Sidewall bead', rub, [
-        [r - 2, 72],
-        [r, 75],
-        [r + 2, 72],
-      ])
-    for (let [msg, offset] of [
-      ['145/70 R12', -0.36],
-      ['RADIAL', 2.92],
-    ]) {
-      for (let [j, ch] of [...msg].entries())
-        if (ch != ' ') {
-          let a = offset + j * 0.077,
-            t = label(g, ch, p(a, 200, 74), 11, 1, rub)
-          t.rotation.order = 'ZXY'
-          t.rotation.y = s > 0 ? 0 : PI
-          t.rotation.z = -a
-        }
-    }
-    if (x == F) {
-      disc('Rotor', steel, 113, -39, -20)
-      box(g, 'Caliper', dark, p(1, 96, -29), [56, 75, 40], 9)
-    } else disc('Drum', dark, 114, -36, 19)
-    disc('Carrier', dark, 64, -42, 47)
-    lathe('Rim barrel', satin, [
-      [142, -63],
-      [151, -63],
-      [154, -54],
-      [153, 55],
-      [159, 62],
-      [157, 69],
-      [151, 71],
-      [146, 61],
-      [139, 47],
-      [138, 43],
-    ])
-    lathe('Rolled rim', steel, [
-      [151, 70],
-      [154, 73],
-      [158, 70],
-    ])
-    lathe('Dish', satin, [
-      [102, 43],
-      [98, 46],
-      [93, 54],
-      [84, 59],
-      [74, 62],
-      [66, 62],
-      [61, 59],
-      [43, 60],
-      [34, 62],
-      [28, 62],
-    ])
-    for (let i = 0; i < 12; i++) {
-      let a = (tau * i) / 12
-      let pt = (t, v, off = 0) => {
-        let c = cos(t * tau),
-          d = sin(t * tau),
-          w = 1 / max(abs(c), abs(d))
-        return p(
-          a + L(c * 0.146, (c * w * PI) / 12, v),
-          120 + L(d * 12, d * w * 18, v),
-          43 - 4 * bump(v / 0.16) + off,
-        )
-      }
-      grid(g, 'Pierced vent', satin, 32, 8, (u, v) => pt(u, v), [0, 0, s])
-      grid(g, 'Drawn flange', dark, 32, 5, (u, v) => pt(u, 0, -11 * v), [0, 0, s])
-    }
-    cyl(g, 'Valve', seal, p(0.26, 136, 42), p(0.26, 142, 74), 4, 12)
-    for (let i = 0; i < 4; i++) {
-      let a = (tau * i) / 4
-      cyl(g, 'Seat', black, p(a, 57, 57), p(a, 57, 64), 16)
-      cyl(g, 'Lug', chrome, p(a, 57, 63), p(a, 57, 78), 11, 6)
-      cyl(g, 'Thread', dark, p(a, 57, 78), p(a, 57, 80), 6, 12)
-    }
-    disc('Grease cap', steel, 35, 55, 70)
-    disc('Cap crown', satin, 29, 70, 80)
-  }
+buildWheels({ F, R, joint, add, cyl, mat, label, satin, steel, seal, graphite, dark, rub })
 box(car, 'Floor pan', dark, [15, 245, 0], [1570, 85, 1260], 21)
 // Tub clearance on both sides. The central boot pressing runs between the liners.
 grid(
@@ -1239,145 +1050,29 @@ box(car, 'Bulkhead', black, [-715, 586, 0], [78, 598, 1210], 24)
 
 // Right hand drive instrument panel
 let dash = group('Instrument panel'),
-  dial = joint('Speedometer', [-339, 890, -337])
-const trim = mat('Gunmetal trim', 0x505357, 0.53, 0.2),
-  coal = mat('Dash vinyl', 0x34383d, 0.69),
+  dial = joint('Speedometer', [-332, 875, -329])
+const coal = mat('Dash vinyl', 0x34383d, 0.69),
   denim = mat('Seat inserts', 0x777a7c, 0.96),
   lining = mat('Headliner', 0xbcb8ac, 0.86),
-  scarlet = mat('Belt release', 0xcd3923, 0.46),
-  blue = mat('Cold', 0x0097c3, 0.4)
-box(dash, 'Dash pad', coal, [-603, 791, 0], [364, 211, 1240], 56)
-box(dash, 'Lower dash', dark, [-543, 702, 0], [225, 166, 1160], 40)
-box(dash, 'Passenger shelf', voids, [-411, 831, 328], [34, 118, 376], 17)
-box(dash, 'Passenger tray', plastic, [-390, 780, 328], [83, 49, 394], 22)
-box(dash, 'Glovebox', plastic, [-418, 675, 319], [51, 153, 386], 19)
-box(dash, 'Catch', seal, [-392, 707, 319], [13, 35, 94], 5)
-box(dash, 'Latch', black, [-385, 710, 319], [14, 18, 84], 3)
-box(dash, 'Bin lip', plastic, [-411, 895, 335], [42, 19, 356], 8)
+  scarlet = mat('Belt release', 0xcd3923, 0.46)
+box(dash, 'Dash pad', coal, [-603, 791, 0], [364, 211, 1104], 56)
+box(dash, 'Lower dash', dark, [-543, 702, 0], [225, 166, 1096], 40)
 for (let s of [-1, 1]) {
   box(dash, 'Defrost grille', seal, [-714, 897, 322 * s], [48, 5, 342], 2)
   for (let j = -14; j <= 14; j++) box(dash, 'Defrost fin', dark, [-714, 900, 322 * s + j * 11], [44, 2, 3], 0)
 }
-box(dash, 'Pod', coal, [-465, 883, -337], [229, 198, 425], 45)
-box(dash, 'Binnacle', black, [-367, 887, -337], [55, 171, 401], 26)
-box(dash, 'Cluster face', seal, [-348, 886, -337], [15, 144, 377], 7)
-for (let z of [-477, -197]) {
-  cyl(dash, 'Auxiliary bezel', dark, [-342, 869, z], [-336, 869, z], 33)
-  for (let j = -3; j <= 3; j++)
-    box(
-      dash,
-      'Mark',
-      ivory,
-      [-334, 868 + 25 * cos(j * 0.34), z + 25 * sin(j * 0.34)],
-      [2, 5, 2],
-      0,
-    ).rotation.x = j * 0.34
-  cyl(dash, 'Pointer', scarlet, [-332, 862, z], [-332, 887, z + 10], 1.5, 8)
-}
-cyl(dash, 'Speed bezel', plastic, [-343, 890, -337], [-338, 890, -337], 73, 80)
-cyl(dash, 'Speed face', ivory, [-338, 890, -337], [-336, 890, -337], 67, 96)
-for (let j = 0; j <= 32; j++) {
-  let t = (j * 4.58) / 32 - 2.29
-  box(
-    dash,
-    'Graduation',
-    black,
-    [-335, 890 + 61 * cos(t), -337 - 61 * sin(t)],
-    [1, j % 4 ? 4 : 9, 1.7],
-    0,
-  ).rotation.x = -t
-  if (j % 4 == 0) label(dash, String(j * 5), [-333, 890 + 49 * cos(t), -337 - 49 * sin(t)], 7, 1, black)
-}
-label(dash, 'km/h', [-333, 867, -337], 6, 1, black)
-box(dash, 'Odometer', seal, [-333, 911, -337], [4, 12, 47], 1)
-label(dash, '058742', [-329, 911, -337], 6, 1, ivory)
-cyl(dial, 'Needle', scarlet, [-324, 890, -337], [-324, 946, -337], 1.7, 12, 0.65)
-cyl(dial, 'Boss', seal, [-332, 890, -337], [-320, 890, -337], 7)
-dial.rotation.x = 2.29
-for (let i = -2; i <= 2; i++)
-  box(dash, 'Tell tale', i == 0 ? red : graphite, [-333, 848, -337 + i * 13], [4, 8, 10], 1)
-box(dash, 'Centre stack', plastic, [-422, 753, 0], [102, 315, 246], 32)
-for (let z of [-559, -59, 59, 557]) {
-  let x = abs(z) > 200 ? -394 : -363
-  box(dash, 'Vent bezel', trim, [x - 10, 830, z], [36, 85, 111], 11)
-  box(dash, 'Vent cavity', voids, [x + 8, 830, z], [8, 69, 102], 4)
-  for (let j = -3; j <= 3; j++) box(dash, 'Louvre', dark, [x + 15, 830 + j * 9, z], [13, 4, 96], 2)
-  for (let q of [-1, 1]) box(dash, 'Vent support', black, [x + 15, 830, z + q * 31], [10, 62, 3], 1)
-  box(dash, 'Adjuster', satin, [x + 23, 830, z + 12], [7, 10, 22], 2)
-}
-box(dash, 'Heater surround', dark, [-369, 731, 0], [27, 108, 215], 12)
-for (let [z, y, r] of [
-  [65, 731, 37],
-  [-72, 700, 19],
-]) {
-  cyl(dash, 'Fan dial', seal, [-357, y, z], [-337, y, z], r)
-  box(dash, 'Selector', graphite, [-332, y, z], [13, 14, r * 1.7], 6).rotation.x = 0.71
-  for (let i = -3; i <= 3; i++)
-    box(dash, 'Legend', ivory, [-336, y + (r - 4) * cos(i * 0.45), z + (r - 4) * sin(i * 0.45)], [2, 3, 3], 0)
-}
-for (let y of [739, 764]) {
-  box(dash, 'Slider slot', voids, [-354, y, -31], [8, 12, 113], 2)
-  box(dash, 'Slider', plastic, [-340, y, y == 739 ? -59 : 3], [24, 14, 19], 4)
-}
-for (let s of [-1, 1]) box(dash, 'Temperature', s < 0 ? red : blue, [-351, 751, -31 + s * 27], [4, 4, 54], 0)
-box(dash, 'AC button', seal, [-348, 702, 1], [14, 23, 38], 4)
-label(dash, 'A/C', [-339, 702, 1], 8, 1, ivory)
-box(dash, 'Blanks', dark, [-355, 640, 0], [32, 43, 214], 6)
-box(dash, 'Radio mount', coal, [-387, 514, 0], [165, 141, 248], 21)
-box(dash, 'Receiver', seal, [-300, 538, 0], [29, 71, 218], 7)
-box(dash, 'Display', voids, [-284, 545, -5], [5, 27, 126], 2)
-label(dash, 'FM  98.3', [-280, 545, -5], 11, 1, ivory)
-for (let z of [-87, 83]) cyl(dash, 'Volume', satin, [-289, 538, z], [-273, 538, z], 17)
-for (let j = -3; j <= 3; j++) box(dash, 'Preset', plastic, [-280, 519, j * 17], [9, 9, 13], 2)
 let wheel = joint('Steering', [-170, 824, -337])
 cyl(car, 'Column', black, [-484, 621, -337], [-170, 824, -337], 31)
 box(car, 'Column cowling', coal, [-278, 754, -337], [143, 95, 123], 27).rotation.z = 0.57
-path(
-  wheel,
-  'Steering rim',
-  graphite,
-  seq(120, (t) => [-170, 824 + 178 * cos(t * tau), -337 + 178 * sin(t * tau)]).slice(1),
-  16.5,
+const rimCurve = new T.CatmullRomCurve3(
+  seq(84, (t) => V([-170, 824 + 178 * cos(t * tau), -337 + 178 * sin(t * tau)])).slice(1),
   true,
 )
-box(wheel, 'Horn pad', coal, [-148, 822, -337], [86, 117, 180], 40)
-box(wheel, 'Inset', dark, [-104, 826, -337], [5, 20, 80], 2)
-label(wheel, 'MARUTI', [-100, 826, -337], 10, 1, satin)
+add(wheel, 'Steering rim', new T.TubeGeometry(rimCurve, 168, 16.5, 24, true), graphite)
 wheel.rotation.z = 0.57
-for (let s of [-1, 1]) {
-  box(wheel, 'Spoke', coal, [-171, 793, -337 + s * 119], [39, 51, 128], 16).rotation.x = s * 0.32
-  cyl(car, 'Switch stalk', seal, [-282, 765, -337 + s * 40], [-238, 820, -337 + s * 202], 9)
-  cyl(car, 'Stalk end', graphite, [-249, 806, -337 + s * 161], [-234, 822, -337 + s * 214], 16)
-  for (let j = 0; j < 3; j++)
-    box(car, 'Stalk mark', ivory, [-223, 820, -337 + s * (182 + j * 6)], [2, 9, 2], 0)
-}
-for (let j = 0; j < 3; j++) {
-  let z = -215 - j * 123
-  cyl(car, 'Pedal arm', dark, [-598, 675, z], [-485, 412, z], 9)
-  let p = box(
-    car,
-    ['Clutch', 'Brake', 'Throttle'][j],
-    rub,
-    [-478, 401, z],
-    [20, j == 2 ? 106 : 59, j == 2 ? 44 : 77],
-    8,
-  )
-  p.rotation.z = 0.3
-  for (let i = -2; i <= 2; i++)
-    box(car, 'Pedal grip', black, [-467 - i * 3, 401 + i * 10, z], [4, 4, j == 2 ? 36 : 68], 1)
-}
-box(car, 'Centre tunnel', dark, [140, 303, 0], [863, 109, 164], 46)
 box(car, 'Gaiter plate', black, [-97, 360, 0], [167, 23, 141], 9)
-for (let i = 0; i < 6; i++)
-  box(car, 'Gaiter fold', seal, [-97 + i * 1.6, 372 + i * 12, 0], [131 - i * 16, 19, 117 - i * 13], 9)
 cyl(car, 'Shifter', steel, [-88, 433, 0], [-65, 601, 0], 9)
 box(car, 'Gear knob', graphite, [-65, 605, 0], [56, 67, 56], 24)
-let mark = label(car, '1 3', [-68, 640, 0], 7, 1, ivory)
-mark.rotation.set(0, 0, 0)
-mark.rotateY(PI / 2)
-mark.rotateX(-PI / 2)
-let lowmark = label(car, '2 4 R', [-57, 640, 0], 6, 1, ivory)
-lowmark.rotation.copy(mark.rotation)
 cyl(car, 'Handbrake', graphite, [296, 352, 0], [66, 419, 0], 17)
 cyl(car, 'Button', satin, [66, 419, 0], [48, 424, 0], 9)
 for (let s of [-1, 1]) {
@@ -1389,23 +1084,12 @@ box(car, 'Rear backrest', cloth, [1068, 739, 0], [159, 543, 1121], 72).rotation.
 for (let s of [-1, 1]) {
   let z = s * 310
   box(car, 'Wheel house', dark, [1064, 482, s * 539], [664, 274, 198], 86)
-  box(car, 'Rear insert', denim, [990, 745, z], [32, 434, 394], 14).rotation.z = -0.19
   box(car, 'Seat base', coal, [113, 337, z], [377, 101, 421], 39)
   box(car, 'Cushion', cloth, [98, 444, z], [496, 145, 484], 66).rotation.z = -0.07
-  box(car, 'Seat insert', denim, [62, 505, z], [396, 36, 317], 17).rotation.z = -0.07
   box(car, 'Backrest', cloth, [304, 758, z], [146, 605, 483], 71).rotation.z = -0.18
-  box(car, 'Centre insert', denim, [232, 760, z], [28, 490, 314], 13).rotation.z = -0.18
   for (let h of [-1, 1]) {
-    box(car, 'Side bolster', cloth, [251, 746, z + h * 176], [149, 547, 112], 55).rotation.z = -0.18
-    box(car, 'Outer bolster', cloth, [86, 492, z + h * 183], [438, 98, 112], 43).rotation.z = -0.07
     cyl(car, 'Headrest rail', chrome, [347, 1010, z + h * 78], [365, 1100, z + h * 78], 9)
     box(car, 'Runner', graphite, [93, 300, z + h * 159], [493, 26, 27], 7)
-  }
-  for (let j = -7; j <= 7; j++) {
-    let m = j % 3 ? cloth : trim
-    box(car, 'Woven stripe', m, [218, 757, z + j * 18], [2, 444, 3], 0).rotation.z = -0.18
-    box(car, 'Woven stripe', m, [61, 523, z + j * 18], [345, 2, 3], 0).rotation.z = -0.07
-    box(car, 'Rear stripe', m, [974, 741, z + j * 18], [2, 389, 3], 0).rotation.z = -0.19
   }
   box(car, 'Headrest', cloth, [365, 1121, z], [129, 154, 269], 52).rotation.z = -0.12
   box(car, 'Buckle', black, [166, 481, s * 70], [53, 106, 44], 12).rotation.z = 0.25
@@ -1415,7 +1099,7 @@ for (let s of [-1, 1]) {
     'B pillar trim',
     coal,
     [
-      [207, 755, s * 576],
+      [214, 755, s * 596],
       [233, 935, s * 602],
       [280, 1322, s * 454],
     ],
@@ -1458,7 +1142,7 @@ grid(
   38,
   (u, v) => {
     let p = roof(u, v)
-    p[1] -= 21
+    p[1] -= 28 + 3 * cos((v - .5) * PI)
     return p
   },
   [0, -1, 0],
@@ -1471,11 +1155,8 @@ box(car, 'Parcel shelf', cloth, [1307, 885, 0], [328, 34, 1148], 16)
 
 // Transverse F8D installation
 let motor = group('F8D MPFI'),
-  alloy = mat('Cast aluminium', 0x85888a, 0.49, 0.76),
   brass = mat('Brass', 0xb08a4a, 0.33, 0.69),
-  battery = mat('Battery case', 0x3ba24e, 0.32),
-  poly = mat('HDPE', 0xe5d9b1, 0.53),
-  yellow = mat('Service', 0xf1b526, 0.4)
+  battery = mat('Battery case', 0x3ba24e, 0.32)
 
 box(car, 'Firewall', paint, [-821, 720, 0], [69, 324, 1220], 21)
 box(car, 'Crossmember', paint, [-1491, 660, 0], [98, 49, 1219], 12)
@@ -1515,110 +1196,10 @@ for (let s of [-1, 1]) {
       6,
     )
   }
-  box(car, 'Hinge bracket', steel, [-893, 842, s * 557], [87, 71, 31], 8)
+  box(car, 'Hinge bracket', steel, [-864, 842, s * 511], [61, 71, 24], 6)
 }
-box(motor, 'Crankcase', dark, [-1150, 510, -109], [304, 286, 367], 31)
-box(motor, 'Sump', black, [-1150, 343, -109], [255, 83, 353], 29)
-box(motor, 'Cylinder head', alloy, [-1148, 635, -109], [248, 122, 361], 16)
-box(motor, 'Valve cover', satin, [-1162, 708, -109], [194, 67, 353], 22)
-box(motor, 'Timing cover', graphite, [-1160, 572, -320], [208, 349, 69], 32)
-for (let j = -8; j <= 8; j++) box(motor, 'Rocker rib', alloy, [-1164, 743, -109 + j * 18], [146, 11, 6], 2)
-cyl(motor, 'Oil filler', seal, [-1214, 732, -214], [-1214, 765, -214], 35)
-box(motor, 'Oil cap grip', yellow, [-1214, 766, -214], [13, 8, 49], 3)
-box(motor, 'Transaxle', alloy, [-1136, 487, 208], [263, 217, 306], 62)
-for (let j = 0; j < 6; j++) box(motor, 'Gearbox rib', satin, [-1136, 487, 124 + j * 27], [275, 232, 8], 3)
-cyl(motor, 'Distributor', alloy, [-1147, 665, 56], [-1147, 665, 166], 50)
-cyl(motor, 'Distributor cap', black, [-1147, 665, 166], [-1147, 665, 207], 54)
-for (let i = -1; i <= 1; i++) {
-  let z = -109 + i * 94
-  cyl(motor, 'Plug boot', seal, [-1258, 663, z], [-1289, 701, z], 16)
-  path(
-    motor,
-    'HT lead',
-    rub,
-    [
-      [-1289, 701, z],
-      [-1302, 746, z + 29],
-      [-1216 + i * 25, 749, 125],
-      [-1147 + 28 * i, 695, 221],
-      [-1147 + 28 * i, 681, 193],
-    ],
-    6,
-    false,
-    true,
-  )
-  path(
-    motor,
-    'Exhaust branch',
-    alloy,
-    [
-      [-1241, 599, z],
-      [-1323, 585, z],
-      [-1344, 477, -105 + 42 * i],
-      [-1234, 338, -105],
-    ],
-    27,
-    false,
-    true,
-  )
-  path(
-    motor,
-    'Intake runner',
-    alloy,
-    [
-      [-1032, 618, z],
-      [-997, 691, z],
-      [-956, 722, z],
-    ],
-    32,
-    false,
-    true,
-  )
-  cyl(motor, 'Injector', dark, [-996, 710, z], [-980, 756, z], 14)
-  for (let x of [-1238, -1082]) cyl(motor, 'Cover fastener', steel, [x, 725, z], [x, 742, z], 8, 6)
-}
-box(motor, 'Plenum', alloy, [-942, 728, -118], [125, 91, 347], 33)
-for (let j = -8; j <= 8; j++) box(motor, 'Plenum rib', satin, [-942, 773, -118 + j * 16], [89, 8, 7], 3)
-cyl(motor, 'Fuel rail', steel, [-1000, 748, -284], [-1000, 748, 58], 10)
-cyl(motor, 'Throttle body', alloy, [-956, 741, 49], [-956, 741, 149], 45)
-path(
-  motor,
-  'Intake duct',
-  black,
-  [
-    [-956, 741, 137],
-    [-1060, 768, 185],
-    [-1191, 769, 119],
-    [-1212, 781, -216],
-    [-1178, 732, -394],
-  ],
-  40,
-  false,
-  true,
-)
-for (let i = 0; i < 10; i++)
-  cyl(motor, 'Bellows', rub, [-1210, 780, -100 - i * 13], [-1210, 780, -106 - i * 13], 44)
-box(motor, 'Filter housing', black, [-1116, 683, -400], [165, 101, 151], 17)
-for (let i = 0; i < 6; i++) box(motor, 'Airbox rib', graphite, [-1171 + i * 21, 733, -400], [6, 9, 124], 3)
-box(car, 'Radiator', black, [-1420, 510, 171], [65, 271, 664], 14)
-for (let i = 0; i < 55; i++) box(car, 'Cooling fin', satin, [-1387, 508, i * 11 - 137], [8, 228, 4], 0)
-cyl(car, 'Filler neck', alloy, [-1420, 637, 273], [-1420, 681, 273], 26)
-cyl(car, 'Radiator cap', steel, [-1420, 682, 273], [-1420, 693, 273], 36)
-cyl(car, 'Warning', yellow, [-1420, 693, 273], [-1420, 696, 273], 23)
-path(
-  motor,
-  'Upper radiator hose',
-  rub,
-  [
-    [-1418, 613, 269],
-    [-1345, 691, 252],
-    [-1294, 686, 137],
-    [-1192, 622, 89],
-  ],
-  23,
-  false,
-  true,
-)
+// The F8D assembly and cooler are built in the fitted bay by powertrain() and services().
+// The battery below supplies the finish for the replacement B20 in buildAccessory().
 box(car, 'Accumulator', black, [-1212, 613, 421], [243, 189, 165], 7)
 box(car, 'Battery top', battery, [-1212, 714, 421], [252, 32, 171], 7)
 let tag = label(car, '12 V', [-1254, 732, 456], 11, 1, ivory)
@@ -1645,13 +1226,6 @@ for (let s of [-1, 1]) {
     true,
   )
 }
-box(car, 'Reservoir', poly, [-1311, 683, -526], [203, 141, 98], 22)
-cyl(car, 'Coolant cap', yellow, [-1320, 752, -526], [-1320, 767, -526], 31)
-cyl(car, 'Brake servo', black, [-847, 698, -333], [-914, 698, -333], 92)
-cyl(car, 'Master cylinder', satin, [-914, 698, -333], [-1030, 698, -333], 26)
-box(car, 'Brake reservoir', poly, [-957, 797, -352], [103, 68, 72], 13)
-cyl(car, 'Brake cap', black, [-950, 830, -352], [-950, 846, -352], 32)
-cyl(car, 'Wiper motor', black, [-884, 799, -193], [-884, 799, -327], 40)
 for (let j = 0; j < 5; j++)
   path(
     car,
@@ -1738,8 +1312,10 @@ for (let s of [-1, 1]) {
       [-230, 308, s * 601],
       [154, 312, s * 601],
       [203, 370, s * 601],
-      [201, 914, s * 606],
-      [255, 1271, s * 473],
+      [190, 914, s * 615],
+      [204, 1030, s * 579],
+      [223, 1160, s * 533],
+      [244, 1265, s * 493],
       [217, 1300, s * 469],
       [-168, 1298, s * 473],
       [-288, 1219, s * 527],
@@ -1770,37 +1346,6 @@ for (let s of [-1, 1]) {
     ],
     10,
     true,
-    true,
-  )
-  path(
-    car,
-    'Hatch gasket',
-    seal,
-    [
-      [1134, 1310, s * 476],
-      [1264, 1176, s * 511],
-      [1453, 918, s * 580],
-      [1497, 813, s * 571],
-      [1493, 750, s * 511],
-      [1501, 606, s * 436],
-      [1503, 537, s * 404],
-    ],
-    13,
-    false,
-    true,
-  )
-}
-for (let [x, z, y] of [
-  [-1148, -123, 657],
-  [-1126, 258, 488],
-]) {
-  cyl(motor, 'Dipstick', brass, [x, y, z], [x - 74, y + 100, z - 65], 3)
-  path(
-    motor,
-    'Dipstick loop',
-    yellow,
-    seq(33, (t) => [x - 74, y + 115 + sin(t * tau) * 15, z - 65 + cos(t * tau) * 11]).slice(1),
-    3.6,
     true,
   )
 }
@@ -1997,99 +1542,70 @@ function roundUV(u, v, rx = 0.085, ry = 0.13) {
   return [u - Math.sign(u - 0.5) * rx * x * t, v - Math.sign(v - 0.5) * ry * y * t]
 }
 let nose = group('Grille assembly')
-grid(
-  nose,
-  'Nose support',
-  paint,
-  106,
-  28,
-  (u, v) => {
-    let t = 2 * u - 1
-    const recess = 54 * smooth((abs(t) - 0.495) / 0.148) * smooth(v * 7) * smooth((1 - v) * 8)
-    return [-1593 + 36 * t * t + recess, 530 + v * (155 + 20 * t * t), t * 667]
-  },
-  front,
-)
-grid(
-  nose,
-  'Upper nose lip',
-  paint,
-  110,
-  16,
-  (u, v) => {
-    let p = bonnet(0, u),
-      t = 2 * u - 1
-    const q = mix([-1604 + 28 * t * t, 656 + 41 * smooth((abs(t) - 0.6) / 0.13), t * 578], p, v)
-    q[0] -= 5.4 * sin(v * PI)
-    q[1] -= 3.3 * v
-    return q
-  },
-  front,
-)
+const frontOptics = []
+const edgePrism = mat('Prismatic edge channel', 0x8a9095, .235, .84)
 function grille(u, v) {
   let t = 2 * u - 1
-  return [-1621 + 13 * t * t + 3 * v, 551 + 110 * v, (357 + 39 * v) * t]
+  return [-1621 + 7 * t * t + 3 * v, 551 + 110 * v, (357 + 39 * v) * t]
 }
-grid(
-  nose,
-  'Lower pressed reveal',
-  paint,
-  114,
-  14,
-  (u, v) => [-1618 + 13 * (2 * u - 1) ** 2, 522 + 30 * v, 744 * (u - 0.5)],
-  front,
-)
-grid(nose, 'Grille opening', voids, 78, 18, grille, front)
-path(nose, 'Grille surround', graphite, ring(grille, 0.048), 7, true)
+path(nose, 'Grille surround', graphite, ring(grille, 0.025), 7, true, true)
+// Trim each diagonal exactly to the tapered window. Both roots terminate
+// inside the rim, even on the two abbreviated outermost diamonds.
 for (let d of [-1, 1])
-  for (let i = -18; i <= 18; i++) {
-    let pts = []
-    for (let j = 0; j <= 24; j++) {
-      let v = j / 24,
-        z = i * 26 + d * (v - 0.5) * 166
-      if (abs(z) < 355 + 39 * v) pts.push([-1624 + 13 * (z / 375) ** 2, 551 + 110 * v, z])
-    }
-    if (pts.length > 1) path(nose, 'Mesh', graphite, pts, 2.6)
+  for (let i = -19; i <= 19; i++) {
+    const c = i * 27 - 102 * d
+    const lo = max(0, (-357 - d * c) / 243)
+    const hi = min(1, (357 - d * c) / 165)
+    if (hi - lo < .036) continue
+    const pts = seq(Math.ceil(20 * (hi - lo)), t => {
+      const v = L(lo, hi, t), z = c + d * v * 204
+      return [-1624 + 7 * (z / (357 + 39 * v)) ** 2 + 3 * v, 551 + 110 * v, z]
+    })
+    path(nose, 'Mesh', graphite, pts, 2.05)
   }
 path(
   nose,
   'Centre blade',
   graphite,
-  seq(70, (t) => [-1629 + 14 * (t * 2 - 1) ** 2, 604, t * 748 - 374]),
+  seq(102, (t) => [-1629 + 8 * (t * 2 - 1) ** 2 + 11 * (t * 2 - 1) ** 24, 604, t * 752 - 376]),
   10,
 )
 path(
   nose,
   'Blade highlight',
   satin,
-  seq(70, (t) => [-1639 + 14 * (t * 2 - 1) ** 2, 608, t * 748 - 374]),
+  seq(102, (t) => [-1639 + 8 * (t * 2 - 1) ** 2 + 15 * (t * 2 - 1) ** 24, 608, t * 744 - 372]),
   1.9,
 )
 function badge(g, x, y, z, scale = 1) {
-  let shape = new T.Shape(),
-    outline = [
-      [0, 36],
-      [33, 13],
-      [19, 5],
-      [-6, 21],
-      [-14, 16],
-      [33, -14],
-      [0, -36],
-      [-33, -13],
-      [-19, -5],
-      [6, -21],
-      [14, -16],
-      [-33, 14],
-    ]
-  for (let [i, [a, b]] of outline.entries()) shape[i ? 'lineTo' : 'moveTo'](a * scale, b * scale)
-  shape.closePath()
-  let mesh = add(
-    g,
-    'S badge',
-    new T.ExtrudeGeometry(shape, { depth: 4, bevelSize: 1.6, bevelThickness: 1.5, bevelSegments: 3 }),
-    chrome,
-    [x, y, z],
-  )
+  const outline = [
+    [0, 36],
+    [33, 13],
+    [19, 5],
+    [-6, 21],
+    [-14, 16],
+    [33, -14],
+    [0, -36],
+    [-33, -13],
+    [-19, -5],
+    [6, -21],
+    [14, -16],
+    [-33, 14],
+  ]
+  // A stamped ridge changes the highlight across each turn of the S.
+  // Matching the six pairs of edge stations keeps the crown quad-based.
+  const rail = [1, 0, 11, 10, 9, 8]
+  const mesh = grid(g, 'S badge', chrome, 40, 12, (u, v) => {
+    const k = min(4, Math.floor(5 * u))
+    const t = .5 - .5 * cos(PI * (5 * u - k))
+    const outer = mix(outline[rail[k]], outline[rail[k + 1]], t)
+    const inner = mix(outline[k + 2], outline[k + 3], t)
+    const [a, b] = mix(outer, inner, v)
+    const crest = 1 - abs(2 * v - 1)
+    return [a * scale, b * scale, 4.6 + 2.7 * crest + .25 * sin(PI * v)]
+  }, [0, 0, 1])
+  mesh.geometry.userData.mm = 3.95
+  mesh.position.set(x, y, z)
   mesh.rotation.y = -PI / 2
 }
 badge(nose, -1640, 605, 0, 1.04)
@@ -2106,7 +1622,12 @@ for (let s of [-1, 1]) {
       s * z,
     ]
   }
-  let clear = (u, v) => face(u, v, 6)
+  // The lens keeps the fracture grid's 89 by 36 stations. Low relief
+  // carries narrow vertical flutes under the clear perimeter land.
+  let clear = (u, v) => {
+    const land = smooth(min(u, 1 - u) * 12) * smooth(min(v, 1 - v) * 8)
+    return face(u, v, 6 + land * (.164 * cos(44 * PI * u) + .066 * cos(18 * PI * v)))
+  }
   grid(
     light,
     'Reflector housing',
@@ -2126,82 +1647,10 @@ for (let s of [-1, 1]) {
     ring((u, v) => face(u, v, 1), 0.018),
     5.4,
     true,
+    true,
   )
-  path(light, 'Moulded lip', black, ring(clear, 0.018), 2.6, true)
-  grid(
-    light,
-    'Outer return',
-    paint,
-    26,
-    38,
-    (u, v) => {
-      let p = face(1, v),
-        y = 532 + 189 * v
-      let q = mix(p, [-1570, y, s * (width(-1570, y) - 2.4)], u)
-      q[0] -= 4 * sin(PI * u)
-      q[2] += s * 4 * sin(PI * u)
-      return q
-    },
-    [0, 0, s],
-  )
-  grid(
-    light,
-    'Headlamp brow',
-    paint,
-    78,
-    20,
-    (u, v) => {
-      let p = face(u, 1),
-        b = bonnet(0, 0.5 + s * 0.5 * min(1, abs(p[2]) / 578))
-      const w = clamp((abs(p[2]) - 578) / 96)
-      let q = mix(p, [b[0] + 1 - 7 * w, b[1] - 2 + 15 * w ** 3 + 4 * sin(PI * w), p[2]], v)
-      q[0] -= 4 * sin(PI * v)
-      return q
-    },
-    up,
-  )
-  // Close the reveal underneath the lenses to the bumper top.
-  grid(
-    light,
-    'Lamp ledge',
-    paint,
-    78,
-    12,
-    (u, v) => {
-      let a = face(u, 0, 4)
-      return [a[0] - 2 + 2 * v, 540 - 15 * v, a[2]]
-    },
-    front,
-  )
-  grid(
-    light,
-    'Brow return',
-    paint,
-    32,
-    8,
-    (u, v) => {
-      let p = bonnet(0, (s + 1) / 2),
-        x = L(p[0], -1570, u)
-      return [
-        x + 1,
-        L(710, L(717, belt(x), u ** 3) + 5 * sin(PI * u), v),
-        s * (578 + u * (width(-1570, belt(-1570)) - 578)),
-      ]
-    },
-    front,
-  )
-  grid(
-    light,
-    'Lamp lower return',
-    paint,
-    82,
-    6,
-    (u, v) => {
-      let a = face(u, 0, 4)
-      return [a[0] - 1 + 33 * v, 526 - 3 * v, a[2]]
-    },
-    up,
-  )
+  path(light, 'Moulded lip', black, ring(clear, 0.018), 2.6, true, true)
+  frontOptics.push({ light, face, s })
   // Pressed parabolic reflector with fluted facets and a clipped
   // lower inboard corner to clear the pilot socket.
   function bowl(u, v) {
@@ -2212,7 +1661,8 @@ for (let s of [-1, 1]) {
     k *= 1 - 0.126 * bump((angle - 3.85) / 0.325)
     let x = 0.433 + c * 0.351 * k,
       y = 0.548 + 0.411 * h * k
-    let facet = 0.59 * sin(15 * angle + 0.84 * v) * v + 0.105 * cos(8 * v * PI)
+    const flute = sin(22 * angle + .76 * v)
+    const facet = v * (.76 * flute + .18 * flute ** 3 + .23 * cos(10 * v * PI))
     const r = 0.123 + 0.877 * v
     return face(x, y, -39 + 41 * r * r + facet)
   }
@@ -2223,16 +1673,22 @@ for (let s of [-1, 1]) {
   cyl(light, 'H4', lamp, [bx + 35, by, bz], [bx + 9, by, bz], 8, 26, 6.5)
   cyl(light, 'H4 tip', satin, [bx + 12, by, bz], [bx + 6, by, bz], 6.6, 28, 5)
   for (let d of [-1, 1]) {
+    const foot = bowl(.75 + .089 * d, .64)
+    const offset = d * s
+    cyl(light, 'Bulb shield ferrule', satin, foot, [foot[0] - 2, foot[1], foot[2]], 2.55, 16)
     path(
       light,
       'Bulb shield support',
       chrome,
       [
-        [bx + 1, by - 39, bz + 34 * d * s],
-        [bx + 4, by - 16, bz + 11 * d * s],
-        [bx + 4, by, bz + 8 * d * s],
+        foot,
+        [foot[0] - 4.8, foot[1] + 1, foot[2]],
+        [bx + 6, by - 17, bz + 12 * offset],
+        [bx + 4, by, bz + 8 * offset],
       ],
-      1.22,
+      1.16,
+      false,
+      true,
     )
   }
   grid(
@@ -2249,21 +1705,34 @@ for (let s of [-1, 1]) {
   )
   for (let r of [0.13, 0.92]) path(light, 'Refractor', lamp, seq(100, (t) => bowl(t, r)).slice(1), 0.78, true)
   const [px, py, pz] = face(0.135, 0.179)
-  cyl(light, 'Pilot surround', seal, [px + 11, py, pz], [px + 2, py, pz], 24, 48)
-  cyl(light, 'Pilot', satin, [px + 2, py, pz], [px - 1, py, pz], 20, 48, 16)
-  cyl(light, 'W5W', lamp, [px, py, pz], [px - 3, py, pz], 10)
+  // Drawn parabolic pilot cup, chrome flange, socket and domed W5W
+  // capsule, set separately from the main reflector.
+  const radial = (a, r, x) => [px + x, py + r * sin(tau * a), pz + s * r * cos(tau * a)]
+  cyl(light, 'Pilot surround', seal, [px + 13, py, pz], [px + 8, py, pz], 23, 48)
+  grid(light, 'Pilot', optical, 80, 12, (u, v) =>
+    radial(u, 6 + 14 * v, 8.5 - 8.4 * v ** 1.8 + .32 * sin(tau * 12 * u) * v), front,
+  ).geometry.userData.mm = .65
+  path(light, 'Pilot rim', chrome, seq(64, u => radial(u, 20, .1)).slice(1), 1.36, true)
+  path(light, 'Pilot retainer', black, seq(64, u => radial(u, 21.8, 1.3)).slice(1), 1.56, true)
+  cyl(light, 'Pilot socket', satin, [px + 9, py, pz], [px + 2, py, pz], 6.8, 30)
+  grid(light, 'W5W', lamp, 44, 9, (u, v) => {
+    const a = .038 + 1.51 * v
+    return radial(u, 6.4 * sin(a), 2 - 5.1 * cos(a))
+  }, front).geometry.userData.mm = .55
   // Horizontal smoked prismatic lenses along the outside of the housing.
-  for (let i = 0; i < 14; i++) {
-    const row = 0.068 + i * 0.065
+  for (let i = 0; i < 9; i++) {
+    const row = 0.068 + i * 0.098
     grid(
       light,
       'Corner prism',
-      i % 3 === 0 ? plastic : graphite,
-      15,
-      6,
+      i % 3 === 1 ? edgePrism : graphite,
+      20,
+      14,
       (u, v) => {
-        let a = 0.793 - 0.114 * abs(0.6 - row) ** 1.7
-        return face(L(a, 0.963, u), row + 0.047 * v, 0.8 + 1.74 * sin(PI * v))
+        const start = 0.793 - 0.114 * abs(0.6 - row) ** 1.7
+        const [a, b] = roundUV(u, v, .087, .29)
+        const ridge = 1.24 * sin(PI * b) + .57 * sin(4 * PI * b)
+        return face(L(start, .963, a), row + .071 * b, .92 + ridge * smooth(min(a, 1 - a) * 9))
       },
       front,
     )
@@ -2294,123 +1763,8 @@ for (let s of [-1, 1]) {
       seq(37, (u) => clear(0.023 + 0.95 * u, i / 15)),
       0.17,
     )
-  // wraparound rear combination lamps
-  let rearLamp = group('Combination ' + s)
-  const tf=(u,v,o=0)=>tailLamp(s,u,v,o)
-  grid(rearLamp, 'Gasket', seal, 66, 65, (u, v) => tf(u, v), rear)
-  path(
-    rearLamp,
-    'Outer seal',
-    seal,
-    ring((u, v) => tf(u,v,1.4),.046),
-    2.48,
-    true,
-  )
-  // Close off the space underneath the combination light and roll
-  // the backing lip around the outboard edge to meet the bumper.
-  grid(rearLamp,'Lower mounting lip',graphite,80,9,(u,v)=>{
-    const [x,y,z]=tf(u,0,-1.4)
-    return [x+5*v*cos(u*PI/2),y-16*v,z+s*4*v*sin(u*PI/2)]
-  },rear)
-  grid(rearLamp,'Lower mounting shelf',graphite,80,8,(u,v)=>{
-    const [x,y,z]=tf(u,0,-1.4)
-    return [x+5*cos(u*PI/2)+42*v,y-12+5*v,z+s*4*sin(u*PI/2)]
-  },up)
-  // At the outer corner a red perimeter wraps around the quarter panel.
-  // The horizontal clear strip and circular lens are both moulded into it.
-  grid(
-    rearLamp,
-    'Prismatic cover',
-    red,
-    88,
-    94,
-    (u, v) => {
-      const [a, b] = roundUV(u, v, 0.04, 0.08)
-      return tf(0.012 + 0.97 * a, 0.018 + 0.963 * b, 4 + 1.5 * sin(b * PI) + 0.17 * sin(PI * b * 54))
-    },
-    rear,
-  )
-  grid(
-    rearLamp,
-    'Reverse prismatic cover',
-    steel,
-    80,
-    36,
-    (u, v) => {
-      const [a, b] = roundUV(u, v, 0.06, 0.17)
-      return tf(0.043 + 0.78 * a, 0.109 + 0.159 * b, 6.5 + sin(b * PI * 20) * 0.6)
-    },
-    rear,
-  )
-  // Project circular facets onto the curved lens in model space, with
-  // the lateral coordinate held constant as the inner edge sweeps outward.
-  const facet=(z,y,o)=>{
-    const v=(y-538)/lampHeight
-    const left=abs(tf(0,v)[2]), right=abs(tf(1,v)[2])
-    return tf(2/PI*Math.asin(clamp((z-left)/(right-left))),v,o)
-  }
-  for (let [cy, r, col] of [
-    [739, 27, amber],
-    [654, 42, signal],
-  ]) {
-    const optic = (u, v) => {
-      const a = u * tau,
-        k = 0.5 + r * v
-      return facet(
-        598 + k * cos(a),
-        cy + k * sin(a),
-        2.8 + 1.45 * (1 - v * v) + 0.1 * cos(16 * a) * v + 0.09 * cos(9 * PI * v),
-      )
-    }
-    grid(rearLamp, 'Indicator lens', col, 88, 30, optic, rear)
-    for (let r of [0.973, 0.899])
-      path(rearLamp, 'Round optic', r > 0.92 ? red : col, seq(78, (t) => optic(t, r)).slice(1), .92, true)
-    for (let j = -10; j <= 10; j++) {
-      let y = (j * r) / 11,
-        half = sqrt(r * r - y * y)
-      path(
-        rearLamp,
-        'Lens flute',
-        cy === 739 ? amber : signal,
-        seq(24, (t) => {
-          const x = half * (2 * t - 1)
-          return facet(598 + x, cy + y, 3.01+1.45*(1-(x*x+y*y)/(r*r)))
-        }),
-        0.48,
-      )
-    }
-  }
-  grid(
-    car,
-    'Corner cap',
-    paint,
-    54,
-    96,
-    (u, v) => {
-      // Run the outboard edge along the exact quarter-panel boundary.
-      // At the lamp, start on the seal. At the top, finish on the C-pillar.
-      const a=tf(u,1)
-      const h=tail((s+1)/2,.628+.372*v)
-      const atBelt = smooth((h[1]-belt(1536))/(928-belt(1536)))
-      const edge = 1536-46*atBelt
-      const y = min(h[1],belt(edge))
-      const d = y-sideCrease(edge)
-      const stamp=1.8*bump(d/5)-2.1*bump((d-7)/10)-3.3*smooth(d/44)
-      const outZ=width(edge,y)+stamp-2.4*bump((1536-edge)/7)
-      const x=h[0]+.18
-      const z=abs(h[2])-1.25
-      const angle=u*PI/2
-      const corner=[
-        L(x,edge,1-cos(angle)),
-        L(h[1],y,u),
-        s*L(z,outZ,sin(angle))
-      ]
-      const pillar=[L(x,edge,u)+2*sin(PI*u),corner[1],s*(L(z,outZ,u)+5*sin(PI*u))]
-      const skin=mix(corner,pillar,smooth((v-.57)/.43))
-      return mix(skin,[a[0],h[1],a[2]],smooth(u/.25)*(1-smooth(v/.132)))
-    },
-    rear,
-  )
+  buildShoulder({ car, grid, tail, tailLamp, back, paint, rear, smooth, bump, mix, L, belt,
+    sideCrease, width, sideEdge: rearEdges[s] }, s)
   grid(
     car,
     'Wheel house liner',
@@ -2420,19 +1774,22 @@ for (let s of [-1, 1]) {
     (u, v) => [F + 329 * cos(u * PI), 257 + (2 + 329 * sin(u * PI)) * v, s * 394],
     [0, 0, s],
   )
-  box(car, 'Hatch hinge', graphite, [1171, 1360, s * 352], [55, 19, 58], 7)
 }
 for (let s of [-1, 1]) {
   const z = 393 * s,
-    x = 1589,
+    x = 1584.8,
     left = s > 0
   const pad = box(boot, 'Badge backing', seal, [x, 813, z], [8, left ? 43 : 30, left ? 140 : 122], 3)
-  pad.rotation.y = s * 0.077
+  pad.rotation.y = -s * .079
+  pad.rotation.z = .12
   const legend = left ? ['MARUTI', 'SUZUKI'] : ['800 AC']
   legend.forEach((text, i) => {
     const l = label(boot, text, [x + 5, left ? 824 - i * 21 : 813, z], left ? 16.5 : 21, 1, steel)
     l.scale.x = left ? 1.48 : 1.16
-    l.rotation.y = PI / 2 + s * 0.077
+    l.rotation.order = 'ZYX'
+    l.rotation.y = PI / 2 - s * .079
+    l.rotation.z = .12
+    l.position.x -= .12 * (left ? 11 - i * 21 : 0)
   })
 }
 
@@ -2477,6 +1834,7 @@ const ctx = {
   glass,
   optical,
   tailLamp,
+  shellInset,
   back,
   width,
   bonnet,
@@ -2502,8 +1860,11 @@ const ctx = {
 }
 buildBrakes(ctx)
 buildLamps(ctx)
-buildAprons(ctx)
+buildAprons({ ...ctx, grille })
 buildWings(ctx)
+formNose(ctx, grille, frontOptics)
+formScuttle(ctx, wind)
+const cowlJoins=formCowlCorners(ctx)
 buildAccessory(ctx)
 // Fit the outer shell and door trim together, before binding the moving parts.
 trimCabin({
@@ -2534,6 +1895,12 @@ trimCabin({
 })
 
 buildFittings(ctx)
+overhead(ctx)
+upholster(ctx)
+seatRelief(car)
+finishRear({ ...ctx, tail })
+fitFiller(ctx)
+sideHardware(ctx)
 // Match the forward overhang measured from the side wireframe.
 // Evaluate in assembled millimetres, then return each part to its hinge space.
 car.updateMatrixWorld(true)
@@ -2541,22 +1908,8 @@ car.updateMatrixWorld(true)
 // assembled reference frame so adjacent frames, seams, seals and returns
 // follow the same transverse stations. Leave the arches below the bumper,
 // running gear, and centre of the cabin in their original coordinates.
-const transverseResidual = [
-  [524, 0],
-  [557, 5.8],
-  [639, 15],
-  [718, 21],
-  [791, 24.2],
-  [875, 23.4],
-  [947, 20],
-  [1125, 13.8],
-  [1214, 13.6],
-  [1300, 16.4],
-  [1340, 17.8],
-  [1380, 23],
-  [1405, 23],
-]
 const local = new T.Matrix4().makeScale(1000, 1000, 1000)
+const slopeS = (t) => t > 0 && t < 1 ? 6 * t * (1 - t) : 0
 car.traverse((o) => {
   if (
     !o.isMesh ||
@@ -2573,16 +1926,34 @@ car.traverse((o) => {
     p = new T.Vector3()
   const fitShell =
     ![wheel, dial, dash, motor].includes(o.parent) && !/^(Column|Stalk|Switch stalk|12 V)/.test(o.name)
+  // The fit is a local warp in assembled space. Carry authored hard edges
+  // and smooth tube normals with its inverse transpose. Recalculating the
+  // non-indexed bevels as separate triangles would leave faceted corners.
+  const normals = !g.userData.quad && g.attributes.normal
+  const normal = new T.Vector3()
+  const toBody = normals && new T.Matrix3().getNormalMatrix(m)
+  const toMesh = normals && new T.Matrix3().setFromMatrix4(m).transpose()
   let changed = false
   for (let i = 0; i < attr.count; i++) {
     p.fromBufferAttribute(attr, i).applyMatrix4(m)
     if (p.y <= 502 || (p.x >= -1190 && (p.y <= 524 || abs(p.z) < 255))) continue
-    if (fitShell && p.y > 524 && abs(p.z) > 255) {
-      const inset = cubic(transverseResidual, p.y) * smooth((abs(p.z) - 255) / 252)
-      p.z -= Math.sign(p.z) * inset
+    const a = (-1190 - p.x) / 422, b = (p.y - 502) / 25, c = (abs(p.z) - 255) / 252
+    const inset = fitShell && p.y > 524 && c > 0 ? cubic(transverseResidual, p.y) : 0
+    if (normals) {
+      const dx = 1 - (54 / 422) * slopeS(a) * smooth(b)
+      const dy = (54 / 25) * smooth(a) * slopeS(b)
+      const dz = 1 - (inset / 252) * slopeS(c)
+      const zy = inset ? -Math.sign(p.z) * smooth(c) *
+        (cubic(transverseResidual, p.y + 0.05) - cubic(transverseResidual, p.y - 0.05)) * 10 : 0
+      normal.fromBufferAttribute(normals, i).applyMatrix3(toBody)
+      normal.x /= dx
+      normal.z /= dz
+      normal.y -= normal.x * dy + normal.z * zy
+      normal.applyNormalMatrix(toMesh)
+      normals.setXYZ(i, normal.x, normal.y, normal.z)
     }
-    let delta = 54 * smooth((-1190 - p.x) / 422) * smooth((p.y - 502) / 25)
-    p.x += delta
+    p.z -= Math.sign(p.z) * inset * smooth(c)
+    p.x += 54 * smooth(a) * smooth(b)
     p.applyMatrix4(inverse)
     attr.setXYZ(i, p.x, p.y, p.z)
     changed = true
@@ -2592,58 +1963,33 @@ car.traverse((o) => {
 
 buildChassis(ctx)
 buildBIW(ctx)
+fitBonnetHinges(ctx)
+buildBonnetStay(ctx)
+washerBranches(ctx)
+seatRearFrame(ctx)
+fitWheelhouseReturns(ctx)
 powertrain(ctx)
 services(ctx)
+tankRelief(car)
 fascia(ctx)
+coverPostToe(ctx, wind)
+hangFiller(ctx)
+buildHatchStays(ctx)
+rearLining(ctx)
 giveThickness(car)
+sideNormals(ctx, transverseResidual, flushLip)
 
-// Match paint normals across the moving joint while leaving every panel
-// independently hinged. The fixed patch inherits the tangent of the lid
-// along its inner edge, fading to its own curvature over the shoulder.
-// Carry the finish around the first support loop of a flush edge.
-// The second loop still shades the inside wall when the hatch opens.
+finishSeams(ctx)
+blendCowlCorners(cowlJoins, flushLip)
+
+// Match the first tangent loop at the moving upper door edges.
 function flushLip(panel, include) {
   const {index, attributes, userData} = panel.geometry
   const {gridCols, gridRows} = userData
-  const first = (gridCols-1)*(gridRows-1)*12
-  for(let t=first;t<index.count;t+=18){
+  const first = 2*(userData.outerIndices ?? (gridCols-1)*(gridRows-1)*6)
+  for(let t=first;t<index.count;t+=6*(userData.rimSegments||3)){
     const face=index.getX(t+1), lip=index.getX(t+2)
     if(include(face,gridCols)) attributes.normal.copyAt(lip,attributes.normal,face)
-  }
-}
-function matchHatchEdge(panel, lid, start, end, span, column=0) {
-  const {gridRows: rows, gridCols: cols} = panel.geometry.userData
-  const outer = panel.geometry.attributes.normal
-  const source = lid.geometry.attributes.normal
-  const a = new T.Vector3(), b = new T.Vector3(), n = new T.Vector3()
-  for(let j=0;j<rows;j++){
-    const t = L(start,end,j/(rows-1))
-    const lo = Math.floor(t)
-    a.fromBufferAttribute(source,lo*span+column)
-    b.fromBufferAttribute(source,Math.ceil(t)*span+column)
-    a.lerp(b,t-lo).normalize()
-    for(let i=0;i<=5;i++){
-      const k=j*cols+i
-      n.fromBufferAttribute(outer,k).lerp(a,1-smooth(i/5)).normalize()
-      outer.setXYZ(k,n.x,n.y,n.z)
-    }
-  }
-}
-const hatchSkin = boot.getObjectByName('Liftgate')
-const hatchFrame = boot.getObjectByName('Window surround')
-flushLip(hatchFrame,(i,cols)=>i<cols)
-flushLip(hatchSkin,(i,cols)=>i>=123*cols)
-for(const panel of car.children) {
-  if(!panel.isMesh || !['Corner cap','Pillar'].includes(panel.name)) continue
-  const p=panel.geometry.attributes.position
-  if(p.getX(0)<0)continue
-  flushLip(panel,(i,cols)=>i%cols===0)
-  const left=p.getZ(0)>0
-  if(panel.name==='Corner cap'){
-    const col=left?140:0
-    matchHatchEdge(panel,hatchSkin,196*.628,196,141,col)
-  } else {
-    matchHatchEdge(panel,hatchFrame,left?400:250,left?500:150,1)
   }
 }
 for (const material of [glass, lens]) material.side = T.FrontSide

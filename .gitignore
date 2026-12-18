@@ -5,3 +5,6 @@ Type3.glb
 Type3.obj
 Type3-mm.obj
 .env*
+Type3.blend
+Type3.blend[0-9]*
+__pycache__/

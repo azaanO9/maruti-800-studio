@@ -1,8 +1,8 @@
 {
-  "meshes": 5071,
+  "meshes": 6383,
   "size": [
     3334.99,
-    1404.88,
+    1405,
     1440
   ],
   "low": [
@@ -34,22 +34,22 @@
     [
       "Rear combination loom",
       "Electrical",
-      174.04
+      173.88
     ],
     [
       "Rear combination loom",
       "Electrical",
-      174.27
+      174.04
     ],
     [
-      "Front exhaust",
-      "Exhaust system",
-      179.97
+      "Fuel pipe saddle",
+      "Fuel delivery",
+      175.3
     ],
     [
-      "Rail kick-up",
-      "Structure • front L",
-      180
+      "Fuel pipe saddle",
+      "Fuel delivery",
+      175.3
     ]
   ],
   "hubs": [
@@ -81,73 +81,85 @@
   "base": 2175,
   "bonnet": [
     [
-      "Battery polarity",
+      "Battery cable sleeve",
       [
-        9.56,
+        19.21,
         [
-          -1170.39,
-          842.6,
-          257.63
-        ],
-        "Inner pressing"
-      ]
-    ],
-    [
-      "Intake duct",
-      [
-        11.56,
-        [
-          -1240.13,
-          815.2,
-          -117.07
-        ],
-        "Pressed reinforcement"
-      ]
-    ],
-    [
-      "Battery ferrule",
-      [
-        11.86,
-        [
-          -1191.69,
-          835.6,
+          -1200.13,
+          834.2,
           256.93
         ],
         "Inner pressing"
       ]
     ],
     [
-      "Battery cable boot",
+      "Battery lead",
       [
-        13.27,
+        22.12,
         [
-          -1183.19,
-          836,
-          261.43
+          -1208.86,
+          821.49,
+          257.78
         ],
         "Inner pressing"
       ]
     ],
     [
-      "Bellows",
+      "Battery polarity",
       [
-        14.21,
+        26.05,
         [
-          -1238.93,
-          811.11,
-          -223
+          -1170.39,
+          842.6,
+          257.63
         ],
-        "Pressed reinforcement"
+        "Bonnet skin"
       ]
     ],
     [
-      "Battery lead",
+      "Battery ferrule",
       [
-        15.65,
+        28.35,
         [
-          -1186.36,
-          833.01,
-          256.61
+          -1191.69,
+          835.6,
+          256.93
+        ],
+        "Bonnet skin"
+      ]
+    ],
+    [
+      "Battery cable boot",
+      [
+        29.71,
+        [
+          -1183.19,
+          836,
+          261.43
+        ],
+        "Bonnet skin"
+      ]
+    ],
+    [
+      "Coolant cap",
+      [
+        33.59,
+        [
+          -1335.8,
+          770,
+          -500.25
+        ],
+        "Inner pressing"
+      ]
+    ],
+    [
+      "Brake cap",
+      [
+        36.27,
+        [
+          -1000.22,
+          846,
+          -319.95
         ],
         "Inner pressing"
       ]
@@ -155,71 +167,59 @@
     [
       "Battery posts",
       [
-        20.19,
+        36.68,
         [
           -1164.69,
           833.23,
           256.93
         ],
-        "Inner pressing"
+        "Bonnet skin"
       ]
     ],
     [
-      "Reservoir",
+      "Battery top",
       [
-        21.36,
+        36.97,
         [
-          -1372.77,
-          749.46,
-          -467.48
-        ],
-        "Pressed reinforcement"
-      ]
-    ],
-    [
-      "Coolant cap",
-      [
-        25.64,
-        [
-          -1312.83,
-          767,
-          -472.05
-        ],
-        "Pressed reinforcement"
-      ]
-    ],
-    [
-      "Battery stud boot",
-      [
-        29.04,
-        [
-          -1090.6,
-          836,
-          374
+          -1183.5,
+          806.91,
+          361.48
         ],
         "Inner pressing"
       ]
     ],
     [
-      "Battery tie rod",
+      "Radiator carrier boxed lip",
       [
-        29.19,
+        37.34,
         [
-          -1089.59,
-          836,
-          375.07
+          -1503.7,
+          684.81,
+          386.91
+        ],
+        "Inner pressing return"
+      ]
+    ],
+    [
+      "Brake cap legend",
+      [
+        38.55,
+        [
+          -981.21,
+          846.59,
+          -326.27
         ],
         "Inner pressing"
       ]
     ],
     [
-      "Battery clamp nut",
+      "Reservoir cap legend",
       [
-        35.7,
+        39.67,
         [
-          -1091.94,
-          829,
-          376.85
+          -1329,
+          771.6,
+          -491.33
         ],
         "Inner pressing"
       ]
@@ -272,49 +272,49 @@
   "pedals": [
     [
       -478,
-      401,
+      405,
       -215
     ],
     [
       -478,
-      401,
+      405,
       -338
     ],
     [
-      -478,
-      401,
+      -509,
+      392,
       -461
     ]
   ],
   "movement": {
     "Front L": [
-      -172.4,
+      -171.47,
       0,
-      431.55
+      431.6
     ],
     "Front R": [
-      -172.4,
+      -171.47,
       0,
-      -431.55
+      -431.6
     ],
     "Rear L": [
-      -173.76,
+      -174.91,
       0,
-      466.62
+      465.16
     ],
     "Rear R": [
-      -173.76,
+      -174.91,
       0,
-      -466.62
+      -465.16
     ],
     "Tailgate": [
-      231.73,
-      576.69,
+      236.3,
+      565.58,
       0
     ],
     "Bonnet": [
-      74.91,
-      314.57,
+      94.51,
+      335.89,
       0
     ]
   }

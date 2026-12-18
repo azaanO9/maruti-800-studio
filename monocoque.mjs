@@ -244,7 +244,8 @@ export function buildBIW(ctx) {
     (u, v) => {
       let z = 1190 * u - 595
       return [
-        -897 + 188 * v + 27 * (z / 595) ** 2,
+        -897 + 188 * v + 27 * (z / 595) ** 2
+          + 51 * (1 - smooth((abs(abs(z)-515)-7)/32)) * (1 - v),
         899 - 60 * Math.sin(v * PI) ** 0.5 + 6 * rib(abs(z), 350, 32),
         z,
       ]
@@ -266,19 +267,24 @@ export function buildBIW(ctx) {
     32,
     [1, 0, 0],
   )
-  press(
-    roof,
-    'Windscreen header',
-    [
-      [-227, 1316, -460],
-      [-241, 1362, 0],
-      [-227, 1316, 460],
-    ],
-    81,
-    24,
-    [0, -1, 0],
-  )
-  for (const x of [242, 680, 1137])
+  // Offset the hat section from the same double-curved stations as the
+  // roof skin. Flat chording at the front exposed the flange at both
+  // corners and at the crown. The pressure lands follow the roof bow.
+  const ribs = [[-1,0],[-.87,0],[-.8,.035],[-.737,.15],[-.69,.74],[-.63,.94],[-.53,.995],[-.4,1],[0,1],[.4,1],[.53,.995],[.63,.94],[.69,.74],[.737,.15],[.8,.035],[.87,0],[1,0]]
+  for (const [station, halfWidth, draw] of [[0,41,17],[242,26.5,13],[680,26.5,13]]) {
+    sheet(roof,station ? 'Roof bow':'Windscreen header',(u,v)=>{
+      const t=.472*(u*2-1)+.5
+      const [a,d] = ribs[Math.round(v*(ribs.length-1))]
+      const first = ctx.roof(0,t)[0]
+      const len = ctx.roof(1,t)[0]-first
+      const x = (station || first+56) + a * halfWidth
+      const p = ctx.roof((x-first)/len,t)
+      p[1] -= 4 + d*draw
+      p[2] -= Math.sign(p[2])*20*roll(abs(p[2]),255,507)
+      return p
+    },[0,-1,0],72,ribs.length-1,station ? .9 : 1.15)
+  }
+  for (const x of [1137])
     press(
       roof,
       x > 900 ? 'Rear header' : 'Roof bow',
@@ -470,10 +476,8 @@ export function buildBIW(ctx) {
     box(front, 'Cowl side extension', zinc, [-836, 841, 551 * s], [97, 24, 44], 6)
     cyl(front, 'Bonnet stop cushion', seal, [-1454, 680, 504 * s], [-1454, 723, 504 * s], 13, 32, 9)
     cyl(front, 'Bonnet stop adjuster', zinc, [-1454, 665, 504 * s], [-1454, 687, 504 * s], 6, 6)
-    for (let x of [-965, -938])
-      cyl(ctx.hood, 'Hinge strap bolt', steel, [x, 884, 534 * s], [x, 894, 534 * s], 7, 6)
     for (let y of [837, 862])
-      cyl(front, 'Hinge base bolt', steel, [-883, y, 513 * s], [-883, y, 535 * s], 7, 6)
+      cyl(front, 'Hinge base bolt', steel, [-878, y, 479 * s], [-878, y, 502 * s], 7, 6)
   }
   // Through-punched radiator support, return flanges and lamp jambs.
   function pierced(g, n, x, y, z, w, h, t, holes, axis = 'y') {
@@ -582,9 +586,9 @@ export function buildBIW(ctx) {
     press(
       side,
       'Cantrail inner',
-      [pt(-224, 1317, 458), pt(247, 1350, 460), pt(735, 1351, 455), pt(1154, 1317, 440)],
-      66,
-      25,
+      [pt(-229,1295,438),pt(-138,1316,442),pt(224,1334,451),pt(728,1332,450),pt(1035,1319,441),pt(1151,1300,429)],
+      55,
+      21,
       [0, 0, -s],
     )
     press(
@@ -736,9 +740,9 @@ export function buildBIW(ctx) {
       )
       cyl(rear, 'Rear lamp nut', steel, pt(1476, y, 638), pt(1476, y - 9, 638), 8, 6)
     }
-    box(front, 'Bonnet lower hinge', zinc, pt(-897, 881, 534), [62, 33, 19], 6)
-    cyl(front, 'Bonnet hinge pin', satin, pt(-915, 901, 516), pt(-915, 901, 557), 7)
-    box(ctx.hood, 'Bonnet hinge strap', steel, pt(-945, 895, 534), [82, 8, 35], 3)
+    box(front, 'Bonnet lower hinge', zinc, pt(-897, 881, 499), [62, 33, 19], 6)
+    cyl(front, 'Bonnet hinge pin', satin, pt(-915, 901, 481), pt(-915, 901, 522), 7)
+    box(ctx.hood, 'Bonnet hinge strap', steel, pt(-945, 895, 499), [82, 8, 35], 3)
     box(rear, 'Hatch anchor plate', zinc, pt(1154, 1343, 345), [77, 10, 60], 3)
     cyl(rear, 'Hatch hinge axle', steel, pt(1184, 1366, 313), pt(1184, 1366, 377), 6)
     for (let y of [495, 799])

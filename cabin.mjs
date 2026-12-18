@@ -19,7 +19,6 @@ export function trimCabin({
   seal,
   voids,
   satin,
-  ivory,
   denim,
   cloth,
   paint,
@@ -32,16 +31,8 @@ export function trimCabin({
   const pvc = mat('Warm grey textured vinyl', 0x525555, 0.65)
   const rim = mat('Rim grain', 0x383b3b, 0.6)
   const insert = mat('Door insert', 0x34484e, 0.86)
-  const needleWhite = mat('Screen print', 0xd2d5ce, 0.44)
-  const smoked = mat('Instrument glazing', 0x343935, 0.13, 0.14, 0.12)
   const brushed = mat('Brushed metal', 0xb3b4ae, 0.36, 0.68)
-  const ac = mat('Switch filter', 0x13412f, 0.29)
   const all = (p, n) => p.children.filter((o) => o.name === n)
-  const remove = (p, n) =>
-    all(p, n).forEach((o) => {
-      p.remove(o)
-      o.geometry.dispose()
-    })
   const points = (n, fn) => Array.from({ length: n }, (_, i) => fn(i / n))
   function loop(p, name, m, x, y, z, w, h, r, t) {
     let ls = []
@@ -56,49 +47,37 @@ export function trimCabin({
       }
     path(p, name, m, ls, t, true)
   }
-  // Moulded bin walls and overhanging hood. The central gauge is set
-  // behind the binnacle and the two smaller dials rather than on its rim.
-  for (let n of ['Binnacle', 'Cluster face']) remove(dash, n)
-  box(dash, 'Cluster backing', seal, [-350, 886, -337], [13, 171, 408], 6)
-  for (let i = 0; i < 7; i++)
-    loop(dash, 'Binnacle wall', i < 2 ? seal : graphite, -345 + 5 * i, 886, -337, 396 + i, 161 + i, 28, 5.4)
-  loop(dash, 'Binnacle raised edge', coal, -312, 886, -337, 405, 170, 32, 5.3)
-  box(dash, 'Cluster hood', coal, [-342, 969, -337], [94, 21, 349], 10)
-  box(dash, 'Cluster glazing', smoked, [-316, 886, -337], [3, 144, 368], 1.4)
-  for (let sign of [-1, 1]) {
-    let z = -337 + sign * 140
-    for (let [r, x, material] of [
-      [34, -339, black],
-      [31, -335, graphite],
-    ]) {
-      path(
-        dash,
-        'Auxiliary rim',
-        material,
-        points(64, (t) => [x, 869 + r * sin(t * 2 * PI), z + r * cos(t * 2 * PI)]),
-        2,
-        true,
-      )
-    }
-    for (let i of [-1, 1]) {
-      let text = sign > 0 ? (i > 0 ? 'C' : 'H') : i > 0 ? 'E' : 'F'
-      label(dash, text, [-331, 875, z + i * 20], 4, 1, needleWhite).name = 'Auxiliary ' + text
-    }
-    cyl(dash, 'Auxiliary centre', black, [-333, 862, z], [-328, 862, z], 4, 18)
-    cyl(dash, 'Cluster fastener', seal, [-315, 950, z], [-311, 950, z], 4, 16)
-    box(dash, 'Cluster screw slot', plastic, [-310.5, 950, z], [0.8, 0.8, 6], 0)
-  }
-  box(dash, 'Cluster reset', seal, [-326, 848, -410], [32, 5, 5], 2)
-  cyl(dash, 'Cluster reset tip', graphite, [-313, 848, -410], [-301, 848, -410], 4, 12)
-  for (let n of ['Pod', 'Dash pad', 'Passenger tray', 'Glovebox', 'Centre stack', 'Bin lip', 'Blanks']) {
-    for (let o of all(dash, n)) o.material = pvc
-  }
-  for (let o of all(dash, 'AC button')) o.material = ac
+  for (const o of all(dash, 'Dash pad')) o.material = pvc
   // Grey two-spoke wheel with an inset, padded and embossed horn button.
   const wheel = joints.Steering
-  for (let n of ['Horn pad', 'Inset', 'MARUTI']) remove(wheel, n)
   for (let o of all(wheel, 'Steering rim')) o.material = rim
-  for (let o of all(wheel, 'Spoke')) o.material = pvc
+  // A variable section follows the angle of the two spokes out to the rim.
+  // The two roots disappear inside the moving horn pad and rubber hub.
+  box(wheel, 'Horn return', rim, [-167, 820, -337], [59, 146, 179], 27)
+  for (const side of [-1, 1]) {
+    const spoke = (u, v) => {
+      const a = 2 * PI * u
+      const round = (n) => Math.sign(n) * abs(n) ** 0.66
+      return [
+        -164 - 7 * v + (21 - 7 * v) * round(cos(a)),
+        813 - 47 * v - 3 * sin(PI * v) + (31 - 11 * v) * round(sin(a)),
+        -337 + side * (47 + 120 * v),
+      ]
+    }
+    grid(wheel, 'Spoke', pvc, 36, 35, spoke, [-1, 0, 0]).geometry.userData.mm = 3
+    const base = (t) => spoke(0.25 + 0.5 * t, 0.27)
+    path(wheel, 'Spoke mould seam', rim, points(24, base), 0.58)
+  }
+  path(
+    wheel,
+    'Rim mould seam',
+    coal,
+    points(164, (t) => [-161, 824 + 164.45 * sin(t * PI * 2), -337 + 164.45 * cos(t * PI * 2)]),
+    0.67,
+    true,
+  )
+  cyl(wheel, 'Steering hub', rim, [-220, 824, -337], [-188, 824, -337], 41, 48, 50)
+  cyl(wheel, 'Steering hub collar', seal, [-223, 824, -337], [-216, 824, -337], 43, 48)
   const pad = box(wheel, 'Horn pad', pvc, [-146, 820, -337], [92, 141, 173], 43)
   // Roll the corners of the cushion continuously into the top and side edge.
   let p = pad.geometry.attributes.position
@@ -121,20 +100,20 @@ export function trimCabin({
     n.normalize()
     normals.setXYZ(i, n.x, n.y, n.z)
   }
-  box(wheel, 'Recessed script surround', rim, [-100, 824, -337], [4, 20, 76], 1.7)
-  loop(wheel, 'Horn pad lip', coal, -98, 824, -337, 76, 20, 4, 0.86)
-  label(wheel, 'MARUTI', [-97, 824, -337], 10, 1, pvc)
+  box(wheel, 'Recessed script surround', rim, [-101.9, 824, -337], [5, 20, 76], 1.7)
+  loop(wheel, 'Horn pad lip', coal, -99.5, 824, -337, 76, 20, 4, 0.86)
+  label(wheel, 'MARUTI', [-99.16, 824, -337], 10, 1, satin)
   path(
     wheel,
     'Horn symbol',
     satin,
     [
-      [-98, 803, -342],
-      [-98, 803, -339],
-      [-98, 800, -334],
-      [-98, 808, -334],
-      [-98, 805, -339],
-      [-98, 805, -342],
+      [-100.2, 803, -342],
+      [-100.2, 803, -339],
+      [-100.2, 800, -334],
+      [-100.2, 808, -334],
+      [-100.2, 805, -339],
+      [-100.2, 805, -342],
     ],
     0.56,
     true,
@@ -145,24 +124,13 @@ export function trimCabin({
       'Horn symbol',
       satin,
       [
-        [-98, 802, -332 + j * 2],
-        [-98, 804, -331.4 + j * 2],
-        [-98, 806, -332 + j * 2],
+        [-100.2, 802, -332 + j * 2],
+        [-100.2, 804, -331.4 + j * 2],
+        [-100.2, 806, -332 + j * 2],
       ],
       0.45,
     )
-  // Stalk collars, keyed ignition and a split ring under the steering column.
-  for (let s of [-1, 1])
-    for (let i = 0; i < 4; i++)
-      cyl(
-        car,
-        'Stalk collar',
-        i === 0 ? seal : coal,
-        [-239 + i, 816 + i, -337 + s * (194 + i * 4)],
-        [-238 + i, 817 + i, -337 + s * (196 + i * 4)],
-        16.4,
-        24,
-      )
+  // The ignition lock stays with the column when the wheel turns.
   cyl(car, 'Column lock', graphite, [-249, 757, -387], [-239, 757, -423], 21, 36)
   cyl(car, 'Column key cylinder', satin, [-239, 757, -423], [-238, 757, -428], 16, 40)
   box(car, 'Column key blade', brushed, [-236, 757, -434], [4, 10, 14], 1)
@@ -223,20 +191,6 @@ export function trimCabin({
       let z = 310 * s
       if (!front) continue
       for (let h of [-1, 1]) {
-        path(
-          car,
-          'Seat piping',
-          cloth,
-          points(44, (t) => [213 + 79 * (t - 0.5), 557 + 400 * t, z + h * 132]),
-          1.6,
-        )
-        path(
-          car,
-          'Seat lower piping',
-          cloth,
-          points(45, (t) => [-108 + 351 * t, 535 - 24 * t, z + h * 134]),
-          1.5,
-        )
         box(car, 'Seat track slider', seal, [22, 310, z + h * 159], [132, 18, 30], 5)
       }
       cyl(car, 'Seat recline pivot', graphite, [235, 497, z + s * 218], [235, 497, z + s * 250], 42)
@@ -303,12 +257,6 @@ export function trimCabin({
           6,
         )
     }
-    // Strut ball joints. The matching telescopic bodies are posed in the viewer.
-    const hatch = joints.Tailgate
-    box(car, 'Hatch lower bracket', graphite, [1413, 985, s * 564], [29, 52, 18], 6).rotation.z = 0.67
-    cyl(car, 'Hatch lower pin', satin, [1413, 985, s * 572], [1413, 985, s * 544], 6, 16)
-    box(hatch, 'Hatch stay plate', paint, [1321, 1134, s * 556], [29, 62, 18], 6).rotation.z = 0.71
-    cyl(hatch, 'Hatch upper pin', satin, [1321, 1134, s * 558], [1321, 1134, s * 538], 6, 16)
     for (let j = 0; j < 7; j++)
       box(car, 'Tailgate threshold rib', coal, [1510, 542, s * (89 + j * 51)], [77, 3, 8], 1.2)
   }

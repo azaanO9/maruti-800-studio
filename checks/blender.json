@@ -1,0 +1,14 @@
+{
+  "meshes": 6383,
+  "UV": 6383,
+  "customNormals": 6383,
+  "faces": 4500756,
+  "vertices": 4392906,
+  "xyzMM": [
+    3335,
+    1440,
+    1405
+  ],
+  "supportPoses": 17,
+  "maxLinkErrorMM": 0.0003921845650763611
+}

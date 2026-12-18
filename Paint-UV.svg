@@ -1,0 +1,607 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8192" height="8192" viewBox="0 0 8192 8192" font-family="sans-serif"><title>Type 3 paint charts</title><rect width="8192" height="8192" fill="#15212b"/>
+<g><title>Roof and pillars Roof 1 / outer</title><rect x="8" y="8" width="2840" height="1787" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="37" font-size="24" fill="#bcfca4">Roof and pillars Roof 1 / outer</text></g>
+<g><title>Front R Metalwork Front skin 1 / outer</title><rect x="2864" y="8" width="1789" height="1294" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2870" y="37" font-size="24" fill="#bcfca4">Front R Metalwork Front skin 1 / outer</text></g>
+<g><title>Front L Metalwork Front skin 1 / outer</title><rect x="4669" y="8" width="1789" height="1294" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4675" y="37" font-size="24" fill="#bcfca4">Front L Metalwork Front skin 1 / outer</text></g>
+<g><title>Bonnet Bonnet skin 1 / outer</title><rect x="8" y="1811" width="2212" height="1283" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="1840" font-size="24" fill="#bcfca4">Bonnet Bonnet skin 1 / outer</text></g>
+<g><title>Bonnet Inner pressing 1 / outer</title><rect x="2236" y="1811" width="2167" height="1208" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2242" y="1840" font-size="24" fill="#bcfca4">Bonnet Inner pressing 1 / outer</text></g>
+<g><title>Rear R Metalwork Rear skin 1 / outer</title><rect x="4419" y="1811" width="1836" height="1098" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4425" y="1840" font-size="24" fill="#bcfca4">Rear R Metalwork Rear skin 1 / outer</text></g>
+<g><title>Rear L Metalwork Rear skin 1 / outer</title><rect x="6271" y="1811" width="1836" height="1098" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6277" y="1840" font-size="24" fill="#bcfca4">Rear L Metalwork Rear skin 1 / outer</text></g>
+<g><title>Tailgate Hatch Liftgate 1 / outer</title><rect x="8" y="3110" width="2101" height="819" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="3139" font-size="24" fill="#bcfca4">Tailgate Hatch Liftgate 1 / outer</text></g>
+<g><title>Tailgate Hatch Hatch inner pressing 1 / outer</title><rect x="2125" y="3110" width="2101" height="805" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2131" y="3139" font-size="24" fill="#bcfca4">Tailgate Hatch Hatch inner pressing 1 / outer</text></g>
+<g><title>Quarter L Quarter 1 / outer</title><rect x="4242" y="3110" width="920" height="791" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4248" y="3139" font-size="24" fill="#bcfca4">Quarter L Quarter 1 / outer</text></g>
+<g><title>Quarter R Quarter 1 / outer</title><rect x="5178" y="3110" width="870" height="746" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5184" y="3139" font-size="24" fill="#bcfca4">Quarter R Quarter 1 / outer</text></g>
+<g><title>Wing R Wing 1 / outer</title><rect x="6064" y="3110" width="1704" height="716" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6070" y="3139" font-size="24" fill="#bcfca4">Wing R Wing 1 / outer</text></g>
+<g><title>Wing L Wing 1 / outer</title><rect x="6474" y="8" width="1704" height="716" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6480" y="37" font-size="24" fill="#bcfca4">Wing L Wing 1 / outer</text></g>
+<g><title>Roof and pillars Roof 1 / inner</title><rect x="8" y="3945" width="909" height="572" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="14" y="3974" font-size="24" fill="#b9d1e8">Roof and pillars Roof 1 / inner</text></g>
+<g><title>Grille assembly Nose support 1 / outer</title><rect x="933" y="3945" width="566" height="441" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="939" y="3972.389" font-size="22.389" fill="#bcfca4">Grille assembly Nose support 1 / outer</text></g>
+<g><title>Grille assembly Nose support 2 / outer</title><rect x="1515" y="3945" width="566" height="441" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="1521" y="3972.389" font-size="22.389" fill="#bcfca4">Grille assembly Nose support 2 / outer</text></g>
+<g><title>Front R Metalwork Front skin 1 / inner</title><rect x="2097" y="3945" width="573" height="414" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="2103" y="3972.672" font-size="22.672" fill="#b9d1e8">Front R Metalwork Front skin 1 / inner</text></g>
+<g><title>Front L Metalwork Front skin 1 / inner</title><rect x="2686" y="3945" width="573" height="414" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="2692" y="3972.672" font-size="22.672" fill="#b9d1e8">Front L Metalwork Front skin 1 / inner</text></g>
+<g><title>Bonnet Bonnet skin 1 / inner</title><rect x="3275" y="3945" width="708" height="411" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="3281" y="3974" font-size="24" fill="#b9d1e8">Bonnet Bonnet skin 1 / inner</text></g>
+<g><title>Bonnet Inner pressing 1 / inner</title><rect x="3999" y="3945" width="694" height="387" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4005" y="3974" font-size="24" fill="#b9d1e8">Bonnet Inner pressing 1 / inner</text></g>
+<g><title>Wheelhouse FR Apron 1 / outer</title><rect x="4709" y="3945" width="1106" height="359" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4715" y="3974" font-size="24" fill="#bcfca4">Wheelhouse FR Apron 1 / outer</text></g>
+<g><title>Wheelhouse FL Apron 1 / outer</title><rect x="5831" y="3945" width="1106" height="359" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5837" y="3974" font-size="24" fill="#bcfca4">Wheelhouse FL Apron 1 / outer</text></g>
+<g><title>Rear R Metalwork Rear skin 1 / inner</title><rect x="6953" y="3945" width="588" height="352" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6959" y="3974" font-size="24" fill="#b9d1e8">Rear R Metalwork Rear skin 1 / inner</text></g>
+<g><title>Rear L Metalwork Rear skin 1 / inner</title><rect x="7557" y="3945" width="588" height="352" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7563" y="3974" font-size="24" fill="#b9d1e8">Rear L Metalwork Rear skin 1 / inner</text></g>
+<g><title>Roof and pillars B pillar pressing 1 / outer</title><rect x="8" y="4533" width="946" height="314" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="4562" font-size="24" fill="#bcfca4">Roof and pillars B pillar pressing 1 / outer</text></g>
+<g><title>Roof and pillars B pillar pressing 2 / outer</title><rect x="970" y="4533" width="946" height="314" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="976" y="4562" font-size="24" fill="#bcfca4">Roof and pillars B pillar pressing 2 / outer</text></g>
+<g><title>Fuel flap Fuel door 1 / outer</title><rect x="1932" y="4533" width="285" height="270" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="1938" y="4552.43" font-size="14.43" fill="#bcfca4">Fuel flap Fuel door 1 / outer</text></g>
+<g><title>Tailgate Hatch Liftgate 1 / inner</title><rect x="2233" y="4533" width="673" height="262" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="2239" y="4562" font-size="24" fill="#b9d1e8">Tailgate Hatch Liftgate 1 / inner</text></g>
+<g><title>Tailgate Hatch Hatch inner pressing 1 / inner</title><rect x="2922" y="4533" width="673" height="258" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="2928" y="4560.564" font-size="22.564" fill="#b9d1e8">Tailgate Hatch Hatch inner pressing 1 / inner</text></g>
+<g><title>Quarter L Quarter 1 / inner</title><rect x="3611" y="4533" width="295" height="253" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="3617" y="4554.068" font-size="16.068" fill="#b9d1e8">Quarter L Quarter 1 / inner</text></g>
+<g><title>Wheelhouse FR Upper rail 1 / outer</title><rect x="3922" y="4533" width="1137" height="249" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="3928" y="4562" font-size="24" fill="#bcfca4">Wheelhouse FR Upper rail 1 / outer</text></g>
+<g><title>Wheelhouse FL Upper rail 1 / outer</title><rect x="5075" y="4533" width="1137" height="249" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5081" y="4562" font-size="24" fill="#bcfca4">Wheelhouse FL Upper rail 1 / outer</text></g>
+<g><title>Quarter R Quarter 1 / inner</title><rect x="6228" y="4533" width="279" height="239" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6234" y="4553.157" font-size="15.157" fill="#b9d1e8">Quarter R Quarter 1 / inner</text></g>
+<g><title>Wing R Wing 1 / inner</title><rect x="6523" y="4533" width="546" height="229" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6529" y="4562" font-size="24" fill="#b9d1e8">Wing R Wing 1 / inner</text></g>
+<g><title>Wing L Wing 1 / inner</title><rect x="7085" y="4533" width="546" height="229" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7091" y="4562" font-size="24" fill="#b9d1e8">Wing L Wing 1 / inner</text></g>
+<g><title>Closures and flanges Vent plenum 1 / outer</title><rect x="8" y="4863" width="2361" height="225" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="4892" font-size="24" fill="#bcfca4">Closures and flanges Vent plenum 1 / outer</text></g>
+<g><title>Hatch surround Hatch aperture pressing 1 / outer</title><rect x="2385" y="4863" width="1908" height="183" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2391" y="4892" font-size="24" fill="#bcfca4">Hatch surround Hatch aperture pressing 1 / outer</text></g>
+<g><title>Hatch surround Hatch aperture pressing 2 / outer</title><rect x="4309" y="4863" width="1908" height="183" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4315" y="4892" font-size="24" fill="#bcfca4">Hatch surround Hatch aperture pressing 2 / outer</text></g>
+<g><title>Rear R Metalwork Door return 2 / outer</title><rect x="6233" y="4863" width="629" height="172" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6239" y="4892" font-size="24" fill="#bcfca4">Rear R Metalwork Door return 2 / outer</text></g>
+<g><title>Rear L Metalwork Door return 2 / outer</title><rect x="6878" y="4863" width="629" height="172" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6884" y="4892" font-size="24" fill="#bcfca4">Rear L Metalwork Door return 2 / outer</text></g>
+<g><title>Quarter R Shut face 1 / outer</title><rect x="7523" y="4863" width="624" height="168" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="7529" y="4892" font-size="24" fill="#bcfca4">Quarter R Shut face 1 / outer</text></g>
+<g><title>Quarter L Shut face 1 / outer</title><rect x="8" y="5104" width="624" height="168" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="5133" font-size="24" fill="#bcfca4">Quarter L Shut face 1 / outer</text></g>
+<g><title>Rear R Metalwork Door lower fold 1 / outer</title><rect x="648" y="5104" width="2130" height="165" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="654" y="5133" font-size="24" fill="#bcfca4">Rear R Metalwork Door lower fold 1 / outer</text></g>
+<g><title>Rear L Metalwork Door lower fold 1 / outer</title><rect x="2794" y="5104" width="2130" height="165" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2800" y="5133" font-size="24" fill="#bcfca4">Rear L Metalwork Door lower fold 1 / outer</text></g>
+<g><title>Front R Metalwork Door return 1 / outer</title><rect x="4940" y="5104" width="1273" height="162" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4946" y="5133" font-size="24" fill="#bcfca4">Front R Metalwork Door return 1 / outer</text></g>
+<g><title>Front L Metalwork Door return 1 / outer</title><rect x="6229" y="5104" width="1273" height="162" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6235" y="5133" font-size="24" fill="#bcfca4">Front L Metalwork Door return 1 / outer</text></g>
+<g><title>Rear R Metalwork Door return 1 / outer</title><rect x="8" y="5288" width="1285" height="161" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="5317" font-size="24" fill="#bcfca4">Rear R Metalwork Door return 1 / outer</text></g>
+<g><title>Rear L Metalwork Door return 1 / outer</title><rect x="1309" y="5288" width="1285" height="161" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="1315" y="5317" font-size="24" fill="#bcfca4">Rear L Metalwork Door return 1 / outer</text></g>
+<g><title>Front R Metalwork Door return 2 / outer</title><rect x="2610" y="5288" width="1285" height="161" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2616" y="5317" font-size="24" fill="#bcfca4">Front R Metalwork Door return 2 / outer</text></g>
+<g><title>Front L Metalwork Door return 2 / outer</title><rect x="3911" y="5288" width="1285" height="161" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="3917" y="5317" font-size="24" fill="#bcfca4">Front L Metalwork Door return 2 / outer</text></g>
+<g><title>Wing R Shut face 1 / outer</title><rect x="5212" y="5288" width="1271" height="160" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5218" y="5317" font-size="24" fill="#bcfca4">Wing R Shut face 1 / outer</text></g>
+<g><title>Wing L Shut face 1 / outer</title><rect x="6499" y="5288" width="1271" height="160" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6505" y="5317" font-size="24" fill="#bcfca4">Wing L Shut face 1 / outer</text></g>
+<g><title>Roof and pillars Pillar 1 / outer</title><rect x="8" y="5465" width="1312" height="144" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="5494" font-size="24" fill="#bcfca4">Roof and pillars Pillar 1 / outer</text></g>
+<g><title>Roof and pillars Pillar 3 / outer</title><rect x="1336" y="5465" width="1312" height="144" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="1342" y="5494" font-size="24" fill="#bcfca4">Roof and pillars Pillar 3 / outer</text></g>
+<g><title>Wing R Fender crown 1 / outer</title><rect x="2664" y="5465" width="1224" height="142" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2670" y="5494" font-size="24" fill="#bcfca4">Wing R Fender crown 1 / outer</text></g>
+<g><title>Wing L Fender crown 1 / outer</title><rect x="3904" y="5465" width="1224" height="142" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="3910" y="5494" font-size="24" fill="#bcfca4">Wing L Fender crown 1 / outer</text></g>
+<g><title>Grille assembly Nose support 1 / inner</title><rect x="5144" y="5465" width="181" height="141" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Nose support 2 / inner</title><rect x="5341" y="5465" width="181" height="141" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Quarter window ledge 1 / outer</title><rect x="5538" y="5465" width="787" height="141" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5544" y="5494" font-size="24" fill="#bcfca4">Quarter R Quarter window ledge 1 / outer</text></g>
+<g><title>Quarter L Quarter window ledge 1 / outer</title><rect x="6341" y="5465" width="787" height="141" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6347" y="5494" font-size="24" fill="#bcfca4">Quarter L Quarter window ledge 1 / outer</text></g>
+<g><title>Tailgate Hatch Hatch window reinforcement 1 / outer</title><rect x="8" y="5625" width="5726" height="137" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="5654" font-size="24" fill="#bcfca4">Tailgate Hatch Hatch window reinforcement 1 / outer</text></g>
+<g><title>Quarter glass R Window surround 1 / outer</title><rect x="8" y="5778" width="2721" height="128" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="5807" font-size="24" fill="#bcfca4">Quarter glass R Window surround 1 / outer</text></g>
+<g><title>Quarter glass L Window surround 1 / outer</title><rect x="2745" y="5778" width="2721" height="128" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2751" y="5807" font-size="24" fill="#bcfca4">Quarter glass L Window surround 1 / outer</text></g>
+<g><title>Front R Metalwork Door lower fold 1 / outer</title><rect x="5482" y="5778" width="1721" height="128" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5488" y="5807" font-size="24" fill="#bcfca4">Front R Metalwork Door lower fold 1 / outer</text></g>
+<g><title>Front L Metalwork Door lower fold 1 / outer</title><rect x="5750" y="5625" width="1721" height="128" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5756" y="5654" font-size="24" fill="#bcfca4">Front L Metalwork Door lower fold 1 / outer</text></g>
+<g><title>Tailgate Rear window Window surround 1 / outer</title><rect x="8" y="5922" width="5756" height="127" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="5951" font-size="24" fill="#bcfca4">Tailgate Rear window Window surround 1 / outer</text></g>
+<g><title>Wing R Lower wing mounting shelf 1 / outer</title><rect x="5780" y="5922" width="455" height="127" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5786" y="5943.19" font-size="16.19" fill="#bcfca4">Wing R Lower wing mounting shelf 1 / outer</text></g>
+<g><title>Wing L Lower wing mounting shelf 1 / outer</title><rect x="6251" y="5922" width="455" height="127" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6257" y="5943.19" font-size="16.19" fill="#bcfca4">Wing L Lower wing mounting shelf 1 / outer</text></g>
+<g><title>Quarter R Lower wing mounting shelf 1 / outer</title><rect x="6722" y="5922" width="421" height="127" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6728" y="5940.949" font-size="13.949" fill="#bcfca4">Quarter R Lower wing mounting shelf 1 / outer</text></g>
+<g><title>Quarter L Lower wing mounting shelf 1 / outer</title><rect x="7159" y="5922" width="421" height="127" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="7165" y="5940.949" font-size="13.949" fill="#bcfca4">Quarter L Lower wing mounting shelf 1 / outer</text></g>
+<g><title>Closures and flanges Rocker 1 / outer</title><rect x="8" y="6065" width="2930" height="124" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6094" font-size="24" fill="#bcfca4">Closures and flanges Rocker 1 / outer</text></g>
+<g><title>Closures and flanges Rocker 2 / outer</title><rect x="2954" y="6065" width="2930" height="124" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2960" y="6094" font-size="24" fill="#bcfca4">Closures and flanges Rocker 2 / outer</text></g>
+<g><title>Cowl and wipers Cowl corner 1 / outer</title><rect x="5900" y="6065" width="365" height="116" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5906" y="6084.636" font-size="14.636" fill="#bcfca4">Cowl and wipers Cowl corner 1 / outer</text></g>
+<g><title>Cowl and wipers Cowl corner 2 / outer</title><rect x="6281" y="6065" width="365" height="116" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6287" y="6084.636" font-size="14.636" fill="#bcfca4">Cowl and wipers Cowl corner 2 / outer</text></g>
+<g><title>Wheelhouse FR Apron 1 / inner</title><rect x="6662" y="6065" width="354" height="115" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6668" y="6088.09" font-size="18.09" fill="#b9d1e8">Wheelhouse FR Apron 1 / inner</text></g>
+<g><title>Wheelhouse FL Apron 1 / inner</title><rect x="7032" y="6065" width="354" height="115" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7038" y="6088.09" font-size="18.09" fill="#b9d1e8">Wheelhouse FL Apron 1 / inner</text></g>
+<g><title>Rear R Window assembly Window surround 1 / outer</title><rect x="8" y="6205" width="4335" height="115" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6234" font-size="24" fill="#bcfca4">Rear R Window assembly Window surround 1 / outer</text></g>
+<g><title>Rear L Window assembly Window surround 1 / outer</title><rect x="8" y="6336" width="4335" height="115" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6365" font-size="24" fill="#bcfca4">Rear L Window assembly Window surround 1 / outer</text></g>
+<g><title>Wing R Wing mounting flange 1 / outer</title><rect x="4359" y="6336" width="1225" height="112" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4365" y="6365" font-size="24" fill="#bcfca4">Wing R Wing mounting flange 1 / outer</text></g>
+<g><title>Wing L Wing mounting flange 1 / outer</title><rect x="5600" y="6336" width="1225" height="112" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5606" y="6365" font-size="24" fill="#bcfca4">Wing L Wing mounting flange 1 / outer</text></g>
+<g><title>Front R Window assembly Window surround 1 / outer</title><rect x="8" y="6467" width="4508" height="110" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6496" font-size="24" fill="#bcfca4">Front R Window assembly Window surround 1 / outer</text></g>
+<g><title>Front L Window assembly Window surround 1 / outer</title><rect x="8" y="6593" width="4508" height="110" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6622" font-size="24" fill="#bcfca4">Front L Window assembly Window surround 1 / outer</text></g>
+<g><title>Windscreen Window surround 1 / outer</title><rect x="8" y="6719" width="6586" height="108" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6748" font-size="24" fill="#bcfca4">Windscreen Window surround 1 / outer</text></g>
+<g><title>Grille assembly Upper nose lip 1 / outer</title><rect x="6610" y="6719" width="1491" height="108" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6616" y="6748" font-size="24" fill="#bcfca4">Grille assembly Upper nose lip 1 / outer</text></g>
+<g><title>Quarter R Arch flare 1 / outer</title><rect x="4532" y="6593" width="1574" height="104" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4538" y="6622" font-size="24" fill="#bcfca4">Quarter R Arch flare 1 / outer</text></g>
+<g><title>Quarter L Arch flare 1 / outer</title><rect x="6122" y="6593" width="1574" height="104" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6128" y="6622" font-size="24" fill="#bcfca4">Quarter L Arch flare 1 / outer</text></g>
+<g><title>Front R Metalwork Sill cap 1 / outer</title><rect x="4532" y="6467" width="1766" height="103" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4538" y="6496" font-size="24" fill="#bcfca4">Front R Metalwork Sill cap 1 / outer</text></g>
+<g><title>Front L Metalwork Sill cap 1 / outer</title><rect x="6314" y="6467" width="1766" height="103" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6320" y="6496" font-size="24" fill="#bcfca4">Front L Metalwork Sill cap 1 / outer</text></g>
+<g><title>Hatch surround Hatch header return 1 / outer</title><rect x="4359" y="6205" width="1688" height="102" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4365" y="6234" font-size="24" fill="#bcfca4">Hatch surround Hatch header return 1 / outer</text></g>
+<g><title>Roof and pillars B pillar pressing 1 / inner</title><rect x="7712" y="6593" width="303" height="101" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7718" y="6608.14" font-size="10.14" fill="#b9d1e8">Roof and pillars B pillar pressing 1 / inner</text></g>
+<g><title>Roof and pillars B pillar pressing 2 / inner</title><rect x="6841" y="6336" width="303" height="101" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6847" y="6351.14" font-size="10.14" fill="#b9d1e8">Roof and pillars B pillar pressing 2 / inner</text></g>
+<g><title>Closures and flanges Pinch weld 1 / outer</title><rect x="8" y="6843" width="2930" height="101" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6872" font-size="24" fill="#bcfca4">Closures and flanges Pinch weld 1 / outer</text></g>
+<g><title>Closures and flanges Pinch weld 2 / outer</title><rect x="2954" y="6843" width="2930" height="101" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2960" y="6872" font-size="24" fill="#bcfca4">Closures and flanges Pinch weld 2 / outer</text></g>
+<g><title>Roof and pillars Post 1 / face 1</title><rect x="5900" y="6843" width="617" height="101" stroke="#949ea8" stroke-width="2" fill="none"/><text x="5906" y="6872" font-size="24" fill="#949ea8">Roof and pillars Post 1 / face 1</text></g>
+<g><title>Roof and pillars Post 1 / face 2</title><rect x="6533" y="6843" width="617" height="101" stroke="#949ea8" stroke-width="2" fill="none"/><text x="6539" y="6872" font-size="24" fill="#949ea8">Roof and pillars Post 1 / face 2</text></g>
+<g><title>Roof and pillars Post 3 / face 1</title><rect x="7166" y="6843" width="617" height="101" stroke="#949ea8" stroke-width="2" fill="none"/><text x="7172" y="6872" font-size="24" fill="#949ea8">Roof and pillars Post 3 / face 1</text></g>
+<g><title>Roof and pillars Post 3 / face 2</title><rect x="7160" y="6336" width="617" height="101" stroke="#949ea8" stroke-width="2" fill="none"/><text x="7166" y="6365" font-size="24" fill="#949ea8">Roof and pillars Post 3 / face 2</text></g>
+<g><title>Roof and pillars Post 2 / face 1</title><rect x="6063" y="6205" width="632" height="100" stroke="#949ea8" stroke-width="2" fill="none"/><text x="6069" y="6234" font-size="24" fill="#949ea8">Roof and pillars Post 2 / face 1</text></g>
+<g><title>Roof and pillars Post 2 / face 2</title><rect x="6711" y="6205" width="632" height="100" stroke="#949ea8" stroke-width="2" fill="none"/><text x="6717" y="6234" font-size="24" fill="#949ea8">Roof and pillars Post 2 / face 2</text></g>
+<g><title>Roof and pillars Post 4 / face 1</title><rect x="7359" y="6205" width="632" height="100" stroke="#949ea8" stroke-width="2" fill="none"/><text x="7365" y="6234" font-size="24" fill="#949ea8">Roof and pillars Post 4 / face 1</text></g>
+<g><title>Roof and pillars Post 4 / face 2</title><rect x="7402" y="6065" width="632" height="100" stroke="#949ea8" stroke-width="2" fill="none"/><text x="7408" y="6094" font-size="24" fill="#949ea8">Roof and pillars Post 4 / face 2</text></g>
+<g><title>Wing R Arch flare 1 / outer</title><rect x="8" y="6960" width="1461" height="96" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="6989" font-size="24" fill="#bcfca4">Wing R Arch flare 1 / outer</text></g>
+<g><title>Wing L Arch flare 1 / outer</title><rect x="1485" y="6960" width="1461" height="96" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="1491" y="6989" font-size="24" fill="#bcfca4">Wing L Arch flare 1 / outer</text></g>
+<g><title>Rear R Metalwork Sill cap 1 / outer</title><rect x="2962" y="6960" width="1640" height="94" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2968" y="6989" font-size="24" fill="#bcfca4">Rear R Metalwork Sill cap 1 / outer</text></g>
+<g><title>Rear L Metalwork Sill cap 1 / outer</title><rect x="4618" y="6960" width="1640" height="94" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4624" y="6989" font-size="24" fill="#bcfca4">Rear L Metalwork Sill cap 1 / outer</text></g>
+<g><title>Rear quarter R Corner cap 1 / outer</title><rect x="6274" y="6960" width="314" height="93" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6280" y="6978.231" font-size="13.231" fill="#bcfca4">Rear quarter R Corner cap 1 / outer</text></g>
+<g><title>Rear quarter L Corner cap 1 / outer</title><rect x="6604" y="6960" width="314" height="93" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6610" y="6978.231" font-size="13.231" fill="#bcfca4">Rear quarter L Corner cap 1 / outer</text></g>
+<g><title>Fuel flap Fuel door 1 / inner</title><rect x="6934" y="6960" width="91" height="87" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Closures and flanges Vent plenum 1 / underside</title><rect x="7041" y="6960" width="850" height="81" stroke="#949ea8" stroke-width="2" fill="none"/><text x="7047" y="6989" font-size="24" fill="#949ea8">Closures and flanges Vent plenum 1 / underside</text></g>
+<g><title>Tailgate Hatch Hatch return 1 / outer</title><rect x="7219" y="5778" width="894" height="81" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="7225" y="5807" font-size="24" fill="#bcfca4">Tailgate Hatch Hatch return 1 / outer</text></g>
+<g><title>Tailgate Hatch Hatch return 2 / outer</title><rect x="7144" y="5465" width="894" height="81" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="7150" y="5494" font-size="24" fill="#bcfca4">Tailgate Hatch Hatch return 2 / outer</text></g>
+<g><title>Wheelhouse FR Upper rail 1 / inner</title><rect x="7799" y="6843" width="364" height="80" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7805" y="6863.882" font-size="15.882" fill="#b9d1e8">Wheelhouse FR Upper rail 1 / inner</text></g>
+<g><title>Wheelhouse FL Upper rail 1 / inner</title><rect x="7793" y="6336" width="364" height="80" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7799" y="6356.882" font-size="15.882" fill="#b9d1e8">Wheelhouse FL Upper rail 1 / inner</text></g>
+<g><title>Roof and pillars Pillar 2 / outer</title><rect x="8" y="7072" width="1110" height="79" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="7101" font-size="24" fill="#bcfca4">Roof and pillars Pillar 2 / outer</text></g>
+<g><title>Roof and pillars Pillar 4 / outer</title><rect x="1134" y="7072" width="1110" height="79" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="1140" y="7101" font-size="24" fill="#bcfca4">Roof and pillars Pillar 4 / outer</text></g>
+<g><title>Headlamp R Housing and fittings Headlamp brow 1 / outer</title><rect x="2260" y="7072" width="484" height="78" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2266" y="7090.175" font-size="13.175" fill="#bcfca4">Headlamp R Housing and fittings Headlamp brow 1 / outer</text></g>
+<g><title>Headlamp L Housing and fittings Headlamp brow 1 / outer</title><rect x="2760" y="7072" width="484" height="78" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2766" y="7090.175" font-size="13.175" fill="#bcfca4">Headlamp L Housing and fittings Headlamp brow 1 / outer</text></g>
+<g><title>Roof and pillars Cant rail 1 / outer</title><rect x="3260" y="7072" width="2648" height="76" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="3266" y="7101" font-size="24" fill="#bcfca4">Roof and pillars Cant rail 1 / outer</text></g>
+<g><title>Roof and pillars Cant rail 2 / outer</title><rect x="8" y="7167" width="2648" height="76" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="7196" font-size="24" fill="#bcfca4">Roof and pillars Cant rail 2 / outer</text></g>
+<g><title>Roof and pillars Post rear lock support 1 / face 1</title><rect x="2672" y="7167" width="175" height="66" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 1 / face 2</title><rect x="2863" y="7167" width="175" height="66" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 2 / face 1</title><rect x="3054" y="7167" width="175" height="66" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 2 / face 2</title><rect x="3245" y="7167" width="175" height="66" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 2 / face 5</title><rect x="3436" y="7167" width="80" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 2 / face 6</title><rect x="3532" y="7167" width="80" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 2 / face 5</title><rect x="3628" y="7167" width="80" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 2 / face 6</title><rect x="3724" y="7167" width="80" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 1 / face 5</title><rect x="3820" y="7167" width="72" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 1 / face 6</title><rect x="3908" y="7167" width="72" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 1 / face 5</title><rect x="3996" y="7167" width="72" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 1 / face 6</title><rect x="4084" y="7167" width="72" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 2 / face 5</title><rect x="4172" y="7167" width="69" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 2 / face 6</title><rect x="4257" y="7167" width="69" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 2 / face 5</title><rect x="4342" y="7167" width="69" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 2 / face 6</title><rect x="4427" y="7167" width="69" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 1 / face 5</title><rect x="4512" y="7167" width="67" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 1 / face 6</title><rect x="4595" y="7167" width="67" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 1 / face 5</title><rect x="4678" y="7167" width="67" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 1 / face 6</title><rect x="4761" y="7167" width="67" height="63" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Nose support flange 1 / outer</title><rect x="4844" y="7167" width="2163" height="63" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4850" y="7195.31" font-size="23.31" fill="#bcfca4">Grille assembly Nose support flange 1 / outer</text></g>
+<g><title>Tailgate Hatch Lower hem 1 / outer</title><rect x="5924" y="7072" width="1846" height="61" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5930" y="7099.57" font-size="22.57" fill="#bcfca4">Tailgate Hatch Lower hem 1 / outer</text></g>
+<g><title>Hatch surround Hatch aperture pressing 1 / inner</title><rect x="7023" y="7167" width="611" height="59" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7029" y="7191.167" font-size="19.167" fill="#b9d1e8">Hatch surround Hatch aperture pressing 1 / inner</text></g>
+<g><title>Hatch surround Hatch aperture pressing 2 / inner</title><rect x="7487" y="5625" width="611" height="59" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7493" y="5649.167" font-size="19.167" fill="#b9d1e8">Hatch surround Hatch aperture pressing 2 / inner</text></g>
+<g><title>Roof and pillars Post 2 / face 5</title><rect x="7518" y="5104" width="632" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="7524" y="5130.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 2 / face 5</text></g>
+<g><title>Roof and pillars Post 2 / face 6</title><rect x="8" y="7259" width="632" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="14" y="7285.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 2 / face 6</text></g>
+<g><title>Roof and pillars Post 4 / face 5</title><rect x="656" y="7259" width="632" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="662" y="7285.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 4 / face 5</text></g>
+<g><title>Roof and pillars Post 4 / face 6</title><rect x="1304" y="7259" width="632" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="1310" y="7285.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 4 / face 6</text></g>
+<g><title>Roof and pillars Post 1 / face 5</title><rect x="1952" y="7259" width="617" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="1958" y="7285.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 1 / face 5</text></g>
+<g><title>Roof and pillars Post 1 / face 6</title><rect x="2585" y="7259" width="617" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="2591" y="7285.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 1 / face 6</text></g>
+<g><title>Roof and pillars Post 3 / face 5</title><rect x="3218" y="7259" width="617" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="3224" y="7285.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 3 / face 5</text></g>
+<g><title>Roof and pillars Post 3 / face 6</title><rect x="3851" y="7259" width="617" height="57" stroke="#949ea8" stroke-width="2" fill="none"/><text x="3857" y="7285.09" font-size="21.09" fill="#949ea8">Roof and pillars Post 3 / face 6</text></g>
+<g><title>Roof and pillars Post 1 / face 3</title><rect x="4484" y="7259" width="101" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post 1 / face 4</title><rect x="4601" y="7259" width="101" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post 3 / face 3</title><rect x="4718" y="7259" width="101" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post 3 / face 4</title><rect x="4835" y="7259" width="101" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post 2 / face 3</title><rect x="4952" y="7259" width="100" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post 2 / face 4</title><rect x="5068" y="7259" width="100" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post 4 / face 3</title><rect x="5184" y="7259" width="100" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post 4 / face 4</title><rect x="5300" y="7259" width="100" height="57" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Lamp lower return 1 / outer</title><rect x="5416" y="7259" width="615" height="56" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5422" y="7279.698" font-size="15.698" fill="#bcfca4">Headlamp R Housing and fittings Lamp lower return 1 / outer</text></g>
+<g><title>Headlamp L Housing and fittings Lamp lower return 1 / outer</title><rect x="6047" y="7259" width="615" height="56" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6053" y="7279.698" font-size="15.698" fill="#bcfca4">Headlamp L Housing and fittings Lamp lower return 1 / outer</text></g>
+<g><title>Rear R Metalwork Door return 2 / inner</title><rect x="6678" y="7259" width="202" height="55" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Metalwork Door return 2 / inner</title><rect x="6896" y="7259" width="202" height="55" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Rain channel 1 / sweep</title><rect x="8" y="7332" width="2612" height="55" stroke="#949ea8" stroke-width="2" fill="none"/><text x="14" y="7357.35" font-size="20.35" fill="#949ea8">Roof and pillars Rain channel 1 / sweep</text></g>
+<g><title>Roof and pillars Rain channel 2 / sweep</title><rect x="2636" y="7332" width="2612" height="55" stroke="#949ea8" stroke-width="2" fill="none"/><text x="2642" y="7357.35" font-size="20.35" fill="#949ea8">Roof and pillars Rain channel 2 / sweep</text></g>
+<g><title>Quarter R Shut face 1 / inner</title><rect x="5264" y="7332" width="200" height="54" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5270" y="7346.92" font-size="9.92" fill="#b9d1e8">Quarter R Shut face 1 / inner</text></g>
+<g><title>Quarter L Shut face 1 / inner</title><rect x="5480" y="7332" width="200" height="54" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5486" y="7346.92" font-size="9.92" fill="#b9d1e8">Quarter L Shut face 1 / inner</text></g>
+<g><title>Rear R Metalwork Door lower fold 1 / inner</title><rect x="5696" y="7332" width="682" height="53" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5702" y="7356.61" font-size="19.61" fill="#b9d1e8">Rear R Metalwork Door lower fold 1 / inner</text></g>
+<g><title>Rear L Metalwork Door lower fold 1 / inner</title><rect x="6394" y="7332" width="682" height="53" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6400" y="7356.61" font-size="19.61" fill="#b9d1e8">Rear L Metalwork Door lower fold 1 / inner</text></g>
+<g><title>Front R Metalwork Door return 1 / inner</title><rect x="7092" y="7332" width="408" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7098" y="7352.582" font-size="15.582" fill="#b9d1e8">Front R Metalwork Door return 1 / inner</text></g>
+<g><title>Front L Metalwork Door return 1 / inner</title><rect x="7516" y="7332" width="408" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7522" y="7352.582" font-size="15.582" fill="#b9d1e8">Front L Metalwork Door return 1 / inner</text></g>
+<g><title>Rear R Metalwork Door return 1 / inner</title><rect x="7114" y="7259" width="412" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7120" y="7280.154" font-size="16.154" fill="#b9d1e8">Rear R Metalwork Door return 1 / inner</text></g>
+<g><title>Rear L Metalwork Door return 1 / inner</title><rect x="7542" y="7259" width="412" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7548" y="7280.154" font-size="16.154" fill="#b9d1e8">Rear L Metalwork Door return 1 / inner</text></g>
+<g><title>Front R Metalwork Door return 2 / inner</title><rect x="7650" y="7167" width="412" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7656" y="7187.74" font-size="15.74" fill="#b9d1e8">Front R Metalwork Door return 2 / inner</text></g>
+<g><title>Front L Metalwork Door return 2 / inner</title><rect x="7596" y="5922" width="412" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7602" y="5942.74" font-size="15.74" fill="#b9d1e8">Front L Metalwork Door return 2 / inner</text></g>
+<g><title>Wing R Shut face 1 / inner</title><rect x="7647" y="4533" width="407" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7653" y="4557.24" font-size="19.24" fill="#b9d1e8">Wing R Shut face 1 / inner</text></g>
+<g><title>Wing L Shut face 1 / inner</title><rect x="8" y="7403" width="407" height="52" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="14" y="7427.24" font-size="19.24" fill="#b9d1e8">Wing L Shut face 1 / inner</text></g>
+<g><title>Roof and pillars Post rear striker backing 1 / face 1</title><rect x="431" y="7403" width="79" height="49" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 1 / face 2</title><rect x="526" y="7403" width="79" height="49" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 2 / face 1</title><rect x="621" y="7403" width="79" height="49" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 2 / face 2</title><rect x="716" y="7403" width="79" height="49" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Lower pressed reveal 1 / outer</title><rect x="811" y="7403" width="1378" height="48" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="817" y="7425.76" font-size="17.76" fill="#bcfca4">Grille assembly Lower pressed reveal 1 / outer</text></g>
+<g><title>Headlamp R Housing and fittings Outer return 1 / outer</title><rect x="2205" y="7403" width="355" height="47" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2211" y="7417.744" font-size="9.744" fill="#bcfca4">Headlamp R Housing and fittings Outer return 1 / outer</text></g>
+<g><title>Headlamp L Housing and fittings Outer return 1 / outer</title><rect x="2576" y="7403" width="355" height="47" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2582" y="7417.744" font-size="9.744" fill="#bcfca4">Headlamp L Housing and fittings Outer return 1 / outer</text></g>
+<g><title>Roof and pillars Pillar 1 / inner</title><rect x="2947" y="7403" width="420" height="47" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="2953" y="7425.39" font-size="17.39" fill="#b9d1e8">Roof and pillars Pillar 1 / inner</text></g>
+<g><title>Roof and pillars Pillar 3 / inner</title><rect x="3383" y="7403" width="420" height="47" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="3389" y="7425.39" font-size="17.39" fill="#b9d1e8">Roof and pillars Pillar 3 / inner</text></g>
+<g><title>Wing R Fender crown 1 / inner</title><rect x="3819" y="7403" width="392" height="46" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="3825" y="7425.02" font-size="17.02" fill="#b9d1e8">Wing R Fender crown 1 / inner</text></g>
+<g><title>Wing L Fender crown 1 / inner</title><rect x="4227" y="7403" width="392" height="46" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4233" y="7425.02" font-size="17.02" fill="#b9d1e8">Wing L Fender crown 1 / inner</text></g>
+<g><title>Tailgate Hatch Hatch window fold 1 / outer</title><rect x="8" y="7471" width="6245" height="46" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="7493.02" font-size="17.02" fill="#bcfca4">Tailgate Hatch Hatch window fold 1 / outer</text></g>
+<g><title>Quarter R Quarter window ledge 1 / inner</title><rect x="6269" y="7471" width="252" height="45" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6275" y="7485.192" font-size="9.192" fill="#b9d1e8">Quarter R Quarter window ledge 1 / inner</text></g>
+<g><title>Quarter L Quarter window ledge 1 / inner</title><rect x="6537" y="7471" width="252" height="45" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6543" y="7485.192" font-size="9.192" fill="#b9d1e8">Quarter L Quarter window ledge 1 / inner</text></g>
+<g><title>Tailgate Hatch Hatch window reinforcement 1 / inner</title><rect x="4635" y="7403" width="1833" height="44" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4641" y="7424.28" font-size="16.28" fill="#b9d1e8">Tailgate Hatch Hatch window reinforcement 1 / inner</text></g>
+<g><title>Roof and pillars Post rear lock support 1 / face 5</title><rect x="6805" y="7471" width="175" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 1 / face 6</title><rect x="6996" y="7471" width="175" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 2 / face 5</title><rect x="7187" y="7471" width="175" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 2 / face 6</title><rect x="7378" y="7471" width="175" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 1 / face 3</title><rect x="7569" y="7471" width="84" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 1 / face 4</title><rect x="7669" y="7471" width="84" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 2 / face 3</title><rect x="7769" y="7471" width="84" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 2 / face 4</title><rect x="7869" y="7471" width="84" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 1 / face 3</title><rect x="7969" y="7471" width="66" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 1 / face 4</title><rect x="8051" y="7471" width="66" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 2 / face 3</title><rect x="6484" y="7403" width="66" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear lock support 2 / face 4</title><rect x="6566" y="7403" width="66" height="43" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter glass R Window surround 1 / inner</title><rect x="6648" y="7403" width="871" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6654" y="7423.17" font-size="15.17" fill="#b9d1e8">Quarter glass R Window surround 1 / inner</text></g>
+<g><title>Quarter glass L Window surround 1 / inner</title><rect x="8" y="7533" width="871" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="14" y="7553.17" font-size="15.17" fill="#b9d1e8">Quarter glass L Window surround 1 / inner</text></g>
+<g><title>Front R Metalwork Door lower fold 1 / inner</title><rect x="895" y="7533" width="551" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="901" y="7553.17" font-size="15.17" fill="#b9d1e8">Front R Metalwork Door lower fold 1 / inner</text></g>
+<g><title>Front L Metalwork Door lower fold 1 / inner</title><rect x="1462" y="7533" width="551" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="1468" y="7553.17" font-size="15.17" fill="#b9d1e8">Front L Metalwork Door lower fold 1 / inner</text></g>
+<g><title>Tailgate Rear window Window surround 1 / inner</title><rect x="2029" y="7533" width="1842" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="2035" y="7553.17" font-size="15.17" fill="#b9d1e8">Tailgate Rear window Window surround 1 / inner</text></g>
+<g><title>Wing R Lower wing mounting shelf 1 / inner</title><rect x="3887" y="7533" width="146" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Wing L Lower wing mounting shelf 1 / inner</title><rect x="4049" y="7533" width="146" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Lower wing mounting shelf 1 / inner</title><rect x="4211" y="7533" width="135" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter L Lower wing mounting shelf 1 / inner</title><rect x="4362" y="7533" width="135" height="41" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Closures and flanges Rocker 1 / inner</title><rect x="4513" y="7533" width="938" height="40" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4519" y="7552.8" font-size="14.8" fill="#b9d1e8">Closures and flanges Rocker 1 / inner</text></g>
+<g><title>Closures and flanges Rocker 2 / inner</title><rect x="5467" y="7533" width="938" height="40" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5473" y="7552.8" font-size="14.8" fill="#b9d1e8">Closures and flanges Rocker 2 / inner</text></g>
+<g><title>Cowl and wipers Cowl corner 1 / inner</title><rect x="6421" y="7533" width="117" height="37" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Cowl and wipers Cowl corner 2 / inner</title><rect x="6554" y="7533" width="117" height="37" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Window assembly Window surround 1 / inner</title><rect x="6687" y="7533" width="1388" height="37" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6693" y="7551.69" font-size="13.69" fill="#b9d1e8">Rear R Window assembly Window surround 1 / inner</text></g>
+<g><title>Rear L Window assembly Window surround 1 / inner</title><rect x="8" y="7590" width="1388" height="37" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="14" y="7608.69" font-size="13.69" fill="#b9d1e8">Rear L Window assembly Window surround 1 / inner</text></g>
+<g><title>Bonnet Inner pressing return 2 / outer</title><rect x="1412" y="7590" width="2217" height="36" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="1418" y="7608.32" font-size="13.32" fill="#bcfca4">Bonnet Inner pressing return 2 / outer</text></g>
+<g><title>Wing R Wing mounting flange 1 / inner</title><rect x="3645" y="7590" width="392" height="36" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="3651" y="7608.32" font-size="13.32" fill="#b9d1e8">Wing R Wing mounting flange 1 / inner</text></g>
+<g><title>Wing L Wing mounting flange 1 / inner</title><rect x="4053" y="7590" width="392" height="36" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4059" y="7608.32" font-size="13.32" fill="#b9d1e8">Wing L Wing mounting flange 1 / inner</text></g>
+<g><title>Front R Window assembly Window surround 1 / inner</title><rect x="4461" y="7590" width="1443" height="36" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4467" y="7608.32" font-size="13.32" fill="#b9d1e8">Front R Window assembly Window surround 1 / inner</text></g>
+<g><title>Front L Window assembly Window surround 1 / inner</title><rect x="5920" y="7590" width="1443" height="36" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5926" y="7608.32" font-size="13.32" fill="#b9d1e8">Front L Window assembly Window surround 1 / inner</text></g>
+<g><title>Windscreen Window surround 1 / inner</title><rect x="8" y="7643" width="2108" height="35" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="14" y="7660.95" font-size="12.95" fill="#b9d1e8">Windscreen Window surround 1 / inner</text></g>
+<g><title>Grille assembly Upper nose lip 1 / inner</title><rect x="2132" y="7643" width="477" height="35" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="2138" y="7660.95" font-size="12.95" fill="#b9d1e8">Grille assembly Upper nose lip 1 / inner</text></g>
+<g><title>Front R Hardware Hinge backing plate 1 / face 1</title><rect x="2625" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 1 / face 2</title><rect x="2711" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 2 / face 1</title><rect x="2797" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 2 / face 2</title><rect x="2883" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 1 / face 1</title><rect x="2969" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 1 / face 2</title><rect x="3055" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 2 / face 1</title><rect x="3141" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 2 / face 2</title><rect x="3227" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 1 / face 1</title><rect x="3313" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 1 / face 2</title><rect x="3399" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 2 / face 1</title><rect x="3485" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 2 / face 2</title><rect x="3571" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 1 / face 1</title><rect x="3657" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 1 / face 2</title><rect x="3743" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 2 / face 1</title><rect x="3829" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 2 / face 2</title><rect x="3915" y="7643" width="70" height="34" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Arch flare 1 / inner</title><rect x="4001" y="7643" width="504" height="34" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4007" y="7660.58" font-size="12.58" fill="#b9d1e8">Quarter R Arch flare 1 / inner</text></g>
+<g><title>Quarter L Arch flare 1 / inner</title><rect x="4521" y="7643" width="504" height="34" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="4527" y="7660.58" font-size="12.58" fill="#b9d1e8">Quarter L Arch flare 1 / inner</text></g>
+<g><title>Roof and pillars Post rear striker backing 1 / face 5</title><rect x="5041" y="7643" width="79" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 1 / face 6</title><rect x="5136" y="7643" width="79" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 2 / face 5</title><rect x="5231" y="7643" width="79" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 2 / face 6</title><rect x="5326" y="7643" width="79" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 1 / face 3</title><rect x="5421" y="7643" width="49" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 1 / face 4</title><rect x="5486" y="7643" width="49" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 2 / face 3</title><rect x="5551" y="7643" width="49" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Post rear striker backing 2 / face 4</title><rect x="5616" y="7643" width="49" height="33" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Metalwork Sill cap 1 / inner</title><rect x="5681" y="7643" width="565" height="33" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5687" y="7660.21" font-size="12.21" fill="#b9d1e8">Front R Metalwork Sill cap 1 / inner</text></g>
+<g><title>Front L Metalwork Sill cap 1 / inner</title><rect x="6262" y="7643" width="565" height="33" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6268" y="7660.21" font-size="12.21" fill="#b9d1e8">Front L Metalwork Sill cap 1 / inner</text></g>
+<g><title>Headlamp R Housing and fittings Lamp ledge 1 / outer</title><rect x="6843" y="7643" width="593" height="33" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="6849" y="7660.21" font-size="12.21" fill="#bcfca4">Headlamp R Housing and fittings Lamp ledge 1 / outer</text></g>
+<g><title>Headlamp L Housing and fittings Lamp ledge 1 / outer</title><rect x="7452" y="7643" width="593" height="33" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="7458" y="7660.21" font-size="12.21" fill="#bcfca4">Headlamp L Housing and fittings Lamp ledge 1 / outer</text></g>
+<g><title>Hatch surround Hatch header return 1 / inner</title><rect x="7379" y="7590" width="541" height="33" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7385" y="7607.21" font-size="12.21" fill="#b9d1e8">Hatch surround Hatch header return 1 / inner</text></g>
+<g><title>Closures and flanges Pinch weld 1 / inner</title><rect x="8" y="7694" width="938" height="33" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="14" y="7711.21" font-size="12.21" fill="#b9d1e8">Closures and flanges Pinch weld 1 / inner</text></g>
+<g><title>Closures and flanges Pinch weld 2 / inner</title><rect x="962" y="7694" width="938" height="33" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="968" y="7711.21" font-size="12.21" fill="#b9d1e8">Closures and flanges Pinch weld 2 / inner</text></g>
+<g><title>Front R Hardware Hinge knuckle 1 / cap 1</title><rect x="1916" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 1 / cap 2</title><rect x="1963" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 2 / cap 1</title><rect x="2010" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 2 / cap 2</title><rect x="2057" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 3 / cap 1</title><rect x="2104" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 3 / cap 2</title><rect x="2151" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 4 / cap 1</title><rect x="2198" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 4 / cap 2</title><rect x="2245" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 1 / cap 1</title><rect x="2292" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 1 / cap 2</title><rect x="2339" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 2 / cap 1</title><rect x="2386" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 2 / cap 2</title><rect x="2433" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 3 / cap 1</title><rect x="2480" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 3 / cap 2</title><rect x="2527" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 4 / cap 1</title><rect x="2574" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 4 / cap 2</title><rect x="2621" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 1 / cap 1</title><rect x="2668" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 1 / cap 2</title><rect x="2715" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 2 / cap 1</title><rect x="2762" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 2 / cap 2</title><rect x="2809" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 3 / cap 1</title><rect x="2856" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 3 / cap 2</title><rect x="2903" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 4 / cap 1</title><rect x="2950" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 4 / cap 2</title><rect x="2997" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 1 / cap 1</title><rect x="3044" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 1 / cap 2</title><rect x="3091" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 2 / cap 1</title><rect x="3138" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 2 / cap 2</title><rect x="3185" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 3 / cap 1</title><rect x="3232" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 3 / cap 2</title><rect x="3279" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 4 / cap 1</title><rect x="3326" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 4 / cap 2</title><rect x="3373" y="7694" width="31" height="31" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing R Arch flare 1 / inner</title><rect x="3420" y="7694" width="468" height="31" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="3426" y="7710.47" font-size="11.47" fill="#b9d1e8">Wing R Arch flare 1 / inner</text></g>
+<g><title>Wing L Arch flare 1 / inner</title><rect x="3904" y="7694" width="468" height="31" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="3910" y="7710.47" font-size="11.47" fill="#b9d1e8">Wing L Arch flare 1 / inner</text></g>
+<g><title>Headlamp R Housing and fittings Brow return 1 / outer</title><rect x="4388" y="7694" width="341" height="31" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4394" y="7708.521" font-size="9.521" fill="#bcfca4">Headlamp R Housing and fittings Brow return 1 / outer</text></g>
+<g><title>Headlamp L Housing and fittings Brow return 1 / outer</title><rect x="4745" y="7694" width="341" height="31" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4751" y="7708.521" font-size="9.521" fill="#bcfca4">Headlamp L Housing and fittings Brow return 1 / outer</text></g>
+<g><title>Rear R Metalwork Sill cap 1 / inner</title><rect x="5102" y="7694" width="525" height="30" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5108" y="7710.1" font-size="11.1" fill="#b9d1e8">Rear R Metalwork Sill cap 1 / inner</text></g>
+<g><title>Rear L Metalwork Sill cap 1 / inner</title><rect x="5643" y="7694" width="525" height="30" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="5649" y="7710.1" font-size="11.1" fill="#b9d1e8">Rear L Metalwork Sill cap 1 / inner</text></g>
+<g><title>Rear quarter R Corner cap 1 / inner</title><rect x="6184" y="7694" width="101" height="30" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Rear quarter L Corner cap 1 / inner</title><rect x="6301" y="7694" width="101" height="30" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 1 / outer</title><rect x="8" y="7743" width="2109" height="30" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="14" y="7759.1" font-size="11.1" fill="#bcfca4">Bonnet Inner pressing return 1 / outer</text></g>
+<g><title>Bonnet Inner pressing return 3 / outer</title><rect x="2133" y="7743" width="1163" height="29" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="2139" y="7758.73" font-size="10.73" fill="#bcfca4">Bonnet Inner pressing return 3 / outer</text></g>
+<g><title>Bonnet Inner pressing return 4 / outer</title><rect x="3312" y="7743" width="1163" height="29" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="3318" y="7758.73" font-size="10.73" fill="#bcfca4">Bonnet Inner pressing return 4 / outer</text></g>
+<g><title>Bonnet Rolled edge 2 / outer</title><rect x="4491" y="7743" width="2276" height="28" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4497" y="7758.36" font-size="10.36" fill="#bcfca4">Bonnet Rolled edge 2 / outer</text></g>
+<g><title>Tailgate Hatch Hatch return 1 / inner</title><rect x="6783" y="7743" width="286" height="26" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6789" y="7757.62" font-size="9.62" fill="#b9d1e8">Tailgate Hatch Hatch return 1 / inner</text></g>
+<g><title>Tailgate Hatch Hatch return 2 / inner</title><rect x="7085" y="7743" width="286" height="26" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7091" y="7757.62" font-size="9.62" fill="#b9d1e8">Tailgate Hatch Hatch return 2 / inner</text></g>
+<g><title>Roof and pillars Pillar 2 / inner</title><rect x="7387" y="7743" width="355" height="25" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7393" y="7757.25" font-size="9.25" fill="#b9d1e8">Roof and pillars Pillar 2 / inner</text></g>
+<g><title>Roof and pillars Pillar 4 / inner</title><rect x="7758" y="7743" width="355" height="25" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="7764" y="7757.25" font-size="9.25" fill="#b9d1e8">Roof and pillars Pillar 4 / inner</text></g>
+<g><title>Headlamp R Housing and fittings Headlamp brow 1 / inner</title><rect x="6418" y="7694" width="155" height="25" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Headlamp brow 1 / inner</title><rect x="6589" y="7694" width="155" height="25" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Cant rail 1 / inner</title><rect x="6760" y="7694" width="848" height="25" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="6766" y="7708.25" font-size="9.25" fill="#b9d1e8">Roof and pillars Cant rail 1 / inner</text></g>
+<g><title>Roof and pillars Cant rail 2 / inner</title><rect x="8" y="7789" width="848" height="25" stroke="#b9d1e8" stroke-width="2" fill="none"/><text x="14" y="7803.25" font-size="9.25" fill="#b9d1e8">Roof and pillars Cant rail 2 / inner</text></g>
+<g><title>Bonnet Rolled edge 1 / outer</title><rect x="872" y="7789" width="2162" height="24" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="878" y="7802.88" font-size="8.88" fill="#bcfca4">Bonnet Rolled edge 1 / outer</text></g>
+<g><title>Bonnet Rolled edge 3 / outer</title><rect x="3050" y="7789" width="1225" height="22" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="3056" y="7802.14" font-size="8.14" fill="#bcfca4">Bonnet Rolled edge 3 / outer</text></g>
+<g><title>Bonnet Rolled edge 4 / outer</title><rect x="4291" y="7789" width="1225" height="22" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="4297" y="7802.14" font-size="8.14" fill="#bcfca4">Bonnet Rolled edge 4 / outer</text></g>
+<g><title>Fuel flap Fuel return flange 1 / outer</title><rect x="5532" y="7789" width="992" height="22" stroke="#bcfca4" stroke-width="2" fill="none"/><text x="5538" y="7802.14" font-size="8.14" fill="#bcfca4">Fuel flap Fuel return flange 1 / outer</text></g>
+<g><title>Grille assembly Nose support flange 1 / inner</title><rect x="6540" y="7789" width="693" height="20" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Lower hem 1 / inner</title><rect x="7249" y="7789" width="591" height="20" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 2 / face 3</title><rect x="7856" y="7789" width="80" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 2 / face 4</title><rect x="7952" y="7789" width="80" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 2 / face 3</title><rect x="8048" y="7789" width="80" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 2 / face 4</title><rect x="7624" y="7694" width="80" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 1 / face 3</title><rect x="7720" y="7694" width="72" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 1 / face 4</title><rect x="7808" y="7694" width="72" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 1 / face 3</title><rect x="7896" y="7694" width="72" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 1 / face 4</title><rect x="7984" y="7694" width="72" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 2 / face 3</title><rect x="8072" y="7694" width="69" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 2 / face 4</title><rect x="8061" y="7643" width="69" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 2 / face 3</title><rect x="7936" y="7590" width="69" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 2 / face 4</title><rect x="8021" y="7590" width="69" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 1 / face 3</title><rect x="8106" y="7590" width="67" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 1 / face 4</title><rect x="8091" y="7533" width="67" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 1 / face 3</title><rect x="7535" y="7403" width="67" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 1 / face 4</title><rect x="7618" y="7403" width="67" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 1 / face 1</title><rect x="7701" y="7403" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 1 / face 2</title><rect x="7780" y="7403" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 2 / face 1</title><rect x="7859" y="7403" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge leaf 2 / face 2</title><rect x="7938" y="7403" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 1 / face 1</title><rect x="8017" y="7403" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 1 / face 2</title><rect x="8096" y="7403" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 2 / face 1</title><rect x="7940" y="7332" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge leaf 2 / face 2</title><rect x="8019" y="7332" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 1 / face 1</title><rect x="8098" y="7332" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 1 / face 2</title><rect x="7970" y="7259" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 2 / face 1</title><rect x="8049" y="7259" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge leaf 2 / face 2</title><rect x="8078" y="7167" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 1 / face 1</title><rect x="7786" y="7072" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 1 / face 2</title><rect x="7865" y="7072" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 2 / face 1</title><rect x="7944" y="7072" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge leaf 2 / face 2</title><rect x="8023" y="7072" width="63" height="19" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Lamp lower return 1 / inner</title><rect x="7907" y="6960" width="197" height="18" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Lamp lower return 1 / inner</title><rect x="7786" y="5288" width="197" height="18" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Lower pressed reveal 1 / inner</title><rect x="8" y="7830" width="441" height="16" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Outer return 1 / inner</title><rect x="465" y="7830" width="114" height="15" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Outer return 1 / inner</title><rect x="595" y="7830" width="114" height="15" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch window fold 1 / inner</title><rect x="725" y="7830" width="1999" height="15" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 1 / barrel</title><rect x="2740" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 2 / barrel</title><rect x="2854" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 3 / barrel</title><rect x="2968" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge knuckle 4 / barrel</title><rect x="3082" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 1 / barrel</title><rect x="3196" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 2 / barrel</title><rect x="3310" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 3 / barrel</title><rect x="3424" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge knuckle 4 / barrel</title><rect x="3538" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 1 / barrel</title><rect x="3652" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 2 / barrel</title><rect x="3766" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 3 / barrel</title><rect x="3880" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge knuckle 4 / barrel</title><rect x="3994" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 1 / barrel</title><rect x="4108" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 2 / barrel</title><rect x="4222" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 3 / barrel</title><rect x="4336" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge knuckle 4 / barrel</title><rect x="4450" y="7830" width="98" height="14" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 2 / inner</title><rect x="4564" y="7830" width="710" height="12" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Lamp ledge 1 / inner</title><rect x="5290" y="7830" width="190" height="11" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Lamp ledge 1 / inner</title><rect x="5496" y="7830" width="190" height="11" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Brow return 1 / inner</title><rect x="5702" y="7830" width="110" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Brow return 1 / inner</title><rect x="5828" y="7830" width="110" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 1 / inner</title><rect x="5954" y="7830" width="675" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 1 / face 5</title><rect x="6645" y="7830" width="84" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 1 / face 6</title><rect x="6745" y="7830" width="84" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 2 / face 5</title><rect x="6845" y="7830" width="84" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 2 / face 6</title><rect x="6945" y="7830" width="84" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 1 / face 1</title><rect x="7045" y="7830" width="43" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 1 / face 2</title><rect x="7104" y="7830" width="43" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 2 / face 1</title><rect x="7163" y="7830" width="43" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet hinge reinforcement 2 / face 2</title><rect x="7222" y="7830" width="43" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 3 / inner</title><rect x="7281" y="7830" width="373" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 4 / inner</title><rect x="7670" y="7830" width="373" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 2 / inner</title><rect x="8" y="7862" width="729" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 1 / face 5</title><rect x="753" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 1 / face 6</title><rect x="839" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 2 / face 5</title><rect x="925" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 2 / face 6</title><rect x="1011" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 1 / face 5</title><rect x="1097" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 1 / face 6</title><rect x="1183" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 2 / face 5</title><rect x="1269" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 2 / face 6</title><rect x="1355" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 1 / face 5</title><rect x="1441" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 1 / face 6</title><rect x="1527" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 2 / face 5</title><rect x="1613" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 2 / face 6</title><rect x="1699" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 1 / face 5</title><rect x="1785" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 1 / face 6</title><rect x="1871" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 2 / face 5</title><rect x="1957" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 2 / face 6</title><rect x="2043" y="7862" width="70" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 1 / face 3</title><rect x="2129" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 1 / face 4</title><rect x="2179" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 2 / face 3</title><rect x="2229" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Hardware Hinge backing plate 2 / face 4</title><rect x="2279" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 1 / face 3</title><rect x="2329" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 1 / face 4</title><rect x="2379" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 2 / face 3</title><rect x="2429" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Hardware Hinge backing plate 2 / face 4</title><rect x="2479" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 1 / face 3</title><rect x="2529" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 1 / face 4</title><rect x="2579" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 2 / face 3</title><rect x="2629" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Hardware Hinge backing plate 2 / face 4</title><rect x="2679" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 1 / face 3</title><rect x="2729" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 1 / face 4</title><rect x="2779" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 2 / face 3</title><rect x="2829" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Hardware Hinge backing plate 2 / face 4</title><rect x="2879" y="7862" width="34" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Rain channel 1 / start cap</title><rect x="2929" y="7862" width="10" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Rain channel 1 / end cap</title><rect x="2955" y="7862" width="10" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Rain channel 2 / start cap</title><rect x="2981" y="7862" width="10" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Rain channel 2 / end cap</title><rect x="3007" y="7862" width="10" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 1 / inner</title><rect x="3033" y="7862" width="692" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 3 / inner</title><rect x="3741" y="7862" width="392" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 4 / inner</title><rect x="4149" y="7862" width="392" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Fuel flap Fuel return flange 1 / inner</title><rect x="4557" y="7862" width="318" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch shoulder hem 1 / outer</title><rect x="4891" y="7862" width="48" height="10" stroke="#bcfca4" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch shoulder hem 2 / outer</title><rect x="4955" y="7862" width="48" height="10" stroke="#bcfca4" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch shoulder hem 1 / inner</title><rect x="5019" y="7862" width="16" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch shoulder hem 2 / inner</title><rect x="5051" y="7862" width="16" height="10" stroke="#b9d1e8" stroke-width="2" fill="none"/></g>
+<g><title>Wheelhouse FL Upper rail 1 / hem 1</title><rect x="5083" y="7862" width="610" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wheelhouse FR Upper rail 1 / hem 1</title><rect x="5709" y="7862" width="610" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Closures and flanges Vent plenum 1 / slot walls</title><rect x="8" y="7888" width="2102" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Closures and flanges Rocker 1 / hem 1</title><rect x="2126" y="7888" width="1344" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Closures and flanges Rocker 2 / hem 1</title><rect x="3486" y="7888" width="1344" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars B pillar pressing 2 / hem 2</title><rect x="4846" y="7888" width="54" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars B pillar pressing 1 / hem 2</title><rect x="4916" y="7888" width="54" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars B pillar pressing 2 / hem 1</title><rect x="4986" y="7888" width="85" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars B pillar pressing 1 / hem 1</title><rect x="5087" y="7888" width="85" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing L Lower wing mounting shelf 1 / hem 1</title><rect x="5188" y="7888" width="256" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing R Lower wing mounting shelf 1 / hem 1</title><rect x="5460" y="7888" width="256" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter L Lower wing mounting shelf 1 / hem 1</title><rect x="5732" y="7888" width="241" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Lower wing mounting shelf 1 / hem 1</title><rect x="5989" y="7888" width="241" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wheelhouse FL Apron 1 / hem 1</title><rect x="6246" y="7888" width="652" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Metalwork Sill cap 1 / hem 1</title><rect x="6914" y="7888" width="761" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Metalwork Sill cap 1 / hem 1</title><rect x="6335" y="7862" width="821" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Metalwork Sill cap 1 / hem 1</title><rect x="7172" y="7862" width="761" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wheelhouse FR Apron 1 / hem 1</title><rect x="8" y="7914" width="652" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Metalwork Sill cap 1 / hem 1</title><rect x="676" y="7914" width="821" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter L Quarter window ledge 1 / hem 1</title><rect x="1513" y="7914" width="408" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Pillar 4 / hem 1</title><rect x="1937" y="7914" width="522" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Quarter window ledge 1 / hem 1</title><rect x="2475" y="7914" width="408" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Pillar 3 / hem 1</title><rect x="2899" y="7914" width="636" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Pillar 1 / hem 1</title><rect x="3551" y="7914" width="636" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Rear window Window surround 1 / hem 2</title><rect x="4203" y="7914" width="1157" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Metalwork Door return 2 / hem 1</title><rect x="5376" y="7914" width="615" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Metalwork Door return 2 / hem 1</title><rect x="6007" y="7914" width="347" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter glass L Window surround 1 / hem 2</title><rect x="6370" y="7914" width="514" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Rear window Window surround 1 / hem 1</title><rect x="8" y="7940" width="1380" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Window assembly Window surround 1 / hem 2</title><rect x="1404" y="7940" width="883" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Window assembly Window surround 1 / hem 1</title><rect x="2303" y="7940" width="1066" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Window assembly Window surround 1 / hem 2</title><rect x="3385" y="7940" width="919" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Metalwork Door return 1 / hem 1</title><rect x="4320" y="7940" width="612" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter glass R Window surround 1 / hem 1</title><rect x="4948" y="7940" width="684" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Window assembly Window surround 1 / hem 1</title><rect x="5648" y="7940" width="1026" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Window assembly Window surround 1 / hem 2</title><rect x="6690" y="7940" width="919" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Metalwork Door return 1 / hem 1</title><rect x="6900" y="7914" width="615" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Metalwork Door return 1 / hem 1</title><rect x="7531" y="7914" width="615" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Window assembly Window surround 1 / hem 2</title><rect x="8" y="7966" width="883" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Metalwork Door return 1 / hem 1</title><rect x="907" y="7966" width="612" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Metalwork Door return 2 / hem 1</title><rect x="1535" y="7966" width="615" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter glass R Window surround 1 / hem 2</title><rect x="2166" y="7966" width="514" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Windscreen Window surround 1 / hem 2</title><rect x="2696" y="7966" width="1382" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Metalwork Door return 2 / hem 1</title><rect x="4094" y="7966" width="347" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Pillar 2 / hem 1</title><rect x="4457" y="7966" width="522" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch return 2 / hem 1</title><rect x="4995" y="7966" width="417" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch aperture pressing 2 / hem 1</title><rect x="5428" y="7966" width="903" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch window reinforcement 1 / hem 2</title><rect x="6347" y="7966" width="1157" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Closures and flanges Pinch weld 1 / hem 1</title><rect x="8" y="7992" width="1333" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch window fold 1 / hem 2</title><rect x="1357" y="7992" width="1368" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch return 1 / hem 1</title><rect x="2741" y="7992" width="417" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Lamp lower return 1 / hem 1</title><rect x="3174" y="7992" width="294" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch inner pressing 1 / hem 1</title><rect x="3484" y="7992" width="1314" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Metalwork Door lower fold 1 / hem 1</title><rect x="4814" y="7992" width="1012" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Metalwork Door lower fold 1 / hem 1</title><rect x="5842" y="7992" width="812" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Lower pressed reveal 1 / hem 1</title><rect x="6670" y="7992" width="628" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch header return 1 / hem 1</title><rect x="7314" y="7992" width="790" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Closures and flanges Pinch weld 2 / hem 1</title><rect x="8" y="8018" width="1333" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Metalwork Door lower fold 1 / hem 1</title><rect x="1357" y="8018" width="812" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Lamp lower return 1 / hem 1</title><rect x="2185" y="8018" width="294" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch window fold 1 / hem 1</title><rect x="2495" y="8018" width="1380" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Upper nose lip 1 / hem 1</title><rect x="3891" y="8018" width="709" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Metalwork Door lower fold 1 / hem 1</title><rect x="4616" y="8018" width="1012" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch aperture pressing 1 / hem 1</title><rect x="5644" y="8018" width="903" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Liftgate 1 / hem 1</title><rect x="6563" y="8018" width="1321" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Cant rail 2 / hem 1</title><rect x="8" y="8044" width="1208" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Nose support flange 1 / hem 1</title><rect x="1232" y="8044" width="979" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear quarter R Corner cap 1 / hem 1</title><rect x="2227" y="8044" width="191" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Hatch window reinforcement 1 / hem 1</title><rect x="2434" y="8044" width="1368" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Cant rail 1 / hem 1</title><rect x="3818" y="8044" width="1208" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear quarter L Corner cap 1 / hem 1</title><rect x="5042" y="8044" width="191" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Tailgate Hatch Lower hem 1 / hem 1</title><rect x="5249" y="8044" width="839" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Nose support 2 / hem 1</title><rect x="6104" y="8044" width="426" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Grille assembly Nose support 1 / hem 1</title><rect x="6546" y="8044" width="426" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Fuel flap Fuel door 1 / hem 1</title><rect x="6988" y="8044" width="230" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Outer return 1 / hem 1</title><rect x="7234" y="8044" width="185" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Lamp ledge 1 / hem 1</title><rect x="7435" y="8044" width="283" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing R Shut face 1 / hem 1</title><rect x="7520" y="7966" width="630" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Brow return 1 / hem 1</title><rect x="7734" y="8044" width="179" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing L Shut face 1 / hem 1</title><rect x="8" y="8070" width="630" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter L Shut face 1 / hem 1</title><rect x="654" y="8070" width="352" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Shut face 1 / hem 1</title><rect x="1022" y="8070" width="352" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Headlamp brow 1 / hem 1</title><rect x="1390" y="8070" width="247" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Lamp ledge 1 / hem 1</title><rect x="1653" y="8070" width="283" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Headlamp brow 1 / hem 1</title><rect x="1952" y="8070" width="247" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing R Wing mounting flange 1 / hem 1</title><rect x="2215" y="8070" width="588" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Cowl and wipers Cowl corner 2 / hem 1</title><rect x="2819" y="8070" width="220" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Cowl and wipers Cowl corner 1 / hem 1</title><rect x="3055" y="8070" width="220" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing L Wing mounting flange 1 / hem 1</title><rect x="3291" y="8070" width="588" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing L Arch flare 1 / hem 1</title><rect x="3895" y="8070" width="704" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing R Arch flare 1 / hem 1</title><rect x="4615" y="8070" width="704" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter L Arch flare 1 / hem 1</title><rect x="5335" y="8070" width="763" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Arch flare 1 / hem 1</title><rect x="6114" y="8070" width="763" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Windscreen Window surround 1 / hem 1</title><rect x="8" y="8096" width="1515" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter glass L Window surround 1 / hem 1</title><rect x="1539" y="8096" width="684" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp L Housing and fittings Brow return 1 / hem 1</title><rect x="2239" y="8096" width="179" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing L Fender crown 1 / hem 1</title><rect x="2434" y="8096" width="596" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Bonnet skin 1 / hem 1</title><rect x="3046" y="8096" width="1515" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter R Quarter 1 / hem 1</title><rect x="4577" y="8096" width="702" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front R Metalwork Front skin 1 / hem 1</title><rect x="5295" y="8096" width="1336" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Metalwork Rear skin 1 / hem 1</title><rect x="6647" y="8096" width="1260" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear R Metalwork Rear skin 1 / hem 1</title><rect x="6893" y="8070" width="1260" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing R Fender crown 1 / hem 1</title><rect x="8" y="8122" width="596" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing L Wing 1 / hem 1</title><rect x="620" y="8122" width="1191" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter L Quarter 1 / hem 1</title><rect x="1827" y="8122" width="702" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Metalwork Front skin 1 / hem 1</title><rect x="2545" y="8122" width="1336" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Wing R Wing 1 / hem 1</title><rect x="3897" y="8122" width="1191" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Quarter L Quarter 1 / hem 2</title><rect x="5104" y="8122" width="32" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Rear L Window assembly Window surround 1 / hem 1</title><rect x="5152" y="8122" width="1026" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Front L Window assembly Window surround 1 / hem 1</title><rect x="6194" y="8122" width="1066" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 3 / hem 1</title><rect x="7276" y="8122" width="549" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Roof and pillars Roof 1 / hem 1</title><rect x="8" y="8148" width="1988" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 2 / hem 1</title><rect x="2012" y="8148" width="1014" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Headlamp R Housing and fittings Outer return 1 / hem 1</title><rect x="3042" y="8148" width="185" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 4 / hem 1</title><rect x="3243" y="8148" width="549" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 7</title><rect x="3808" y="8148" width="344" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 48</title><rect x="4168" y="8148" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 37</title><rect x="4244" y="8148" width="55" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 31</title><rect x="4315" y="8148" width="61" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 16</title><rect x="4392" y="8148" width="55" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 21</title><rect x="4463" y="8148" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 40</title><rect x="4539" y="8148" width="53" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 18</title><rect x="4608" y="8148" width="386" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 17</title><rect x="5010" y="8148" width="53" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 22</title><rect x="5079" y="8148" width="61" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 2</title><rect x="5156" y="8148" width="54" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 8</title><rect x="5226" y="8148" width="181" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 44</title><rect x="5423" y="8148" width="58" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 35</title><rect x="5497" y="8148" width="344" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 14</title><rect x="5857" y="8148" width="400" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 28</title><rect x="6273" y="8148" width="400" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 15</title><rect x="6689" y="8148" width="56" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 13</title><rect x="6761" y="8148" width="58" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 27</title><rect x="6835" y="8148" width="386" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 24</title><rect x="7237" y="8148" width="30" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 33</title><rect x="7283" y="8148" width="55" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 45</title><rect x="7354" y="8148" width="37" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 26</title><rect x="7407" y="8148" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 46</title><rect x="7483" y="8148" width="54" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 38</title><rect x="7553" y="8148" width="56" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 34</title><rect x="7625" y="8148" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 43</title><rect x="7701" y="8148" width="58" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 12</title><rect x="7775" y="8148" width="54" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 30</title><rect x="7845" y="8148" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 41</title><rect x="7921" y="8148" width="58" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 3</title><rect x="7995" y="8148" width="55" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 4</title><rect x="8066" y="8148" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 9</title><rect x="8142" y="8148" width="37" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 4 / hem 1</title><rect x="7625" y="7940" width="525" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 25</title><rect x="7841" y="8122" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 32</title><rect x="7917" y="8122" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 23</title><rect x="7993" y="8122" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 42</title><rect x="7923" y="8096" width="181" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 39</title><rect x="8069" y="8122" width="54" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 36</title><rect x="8120" y="8096" width="53" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 1 / hem 1</title><rect x="8" y="8174" width="941" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 10</title><rect x="965" y="8174" width="58" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 11</title><rect x="1039" y="8174" width="53" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 1</title><rect x="1108" y="8174" width="1447" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 6</title><rect x="2571" y="8174" width="58" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 29</title><rect x="2645" y="8174" width="30" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 20</title><rect x="2691" y="8174" width="55" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 47</title><rect x="2762" y="8174" width="55" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 49</title><rect x="2833" y="8174" width="62" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 19</title><rect x="2911" y="8174" width="60" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing 1 / hem 5</title><rect x="2987" y="8174" width="62" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch shoulder hem 2 / hem 1</title><rect x="3065" y="8174" width="24" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 3 / hem 1</title><rect x="3105" y="8174" width="525" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Inner pressing return 2 / hem 1</title><rect x="3646" y="8174" width="989" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Bonnet Rolled edge 1 / hem 1</title><rect x="4651" y="8174" width="962" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Fuel flap Fuel return flange 1 / hem 1</title><rect x="5629" y="8174" width="227" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Fuel flap Fuel return flange 1 / hem 2</title><rect x="5872" y="8174" width="205" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+<g><title>Hatch surround Hatch shoulder hem 1 / hem 1</title><rect x="6093" y="8174" width="24" height="10" stroke="#949ea8" stroke-width="2" fill="none"/></g>
+</svg>

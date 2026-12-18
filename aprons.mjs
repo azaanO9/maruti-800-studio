@@ -58,7 +58,10 @@ export function buildAprons(ctx) {
     [525, 18],
     [530, 32],
   ]
-  const amberCover = mat('Prismatic indicator', 0xff740c, 0.18, 0.1, 0.54)
+  const tunnel = mat('Blackened intake baffle', 0x17181a, 0.85, 0.69)
+  const fin = mat('E-coated cooling fin', 0x272932, 0.62, 0.59)
+  const amberCover = mat('Prismatic indicator', 0xff7310, 0.17, 0.18, 0.49)
+  const reflector = mat('Amber return prisms', 0xdb5108, 0.19, 0.41)
   const eCoat = mat('Pressed steel carrier', 0x353939, 0.48, 0.37)
   for (const e of [-1, 1]) {
     const fr = e < 0,
@@ -117,7 +120,7 @@ export function buildAprons(ctx) {
           const [z, y] = rim(t)
           const a = 1 - (1 - v) ** 3
           return [
-            e * L(x(z, y) - 5.5, fr ? 1558 : 1594, v),
+            e * L(x(z, y) - 5.5, fr ? 1500 : 1594, v),
             L(y, (hi + lo) / 2, 0.115 * a),
             z * (1 - (fr ? 0.028 : 0.04) * a),
           ]
@@ -125,7 +128,7 @@ export function buildAprons(ctx) {
         skin(
           g,
           fr ? 'Intake throat' : 'Plate well',
-          graphite,
+          fr ? tunnel : graphite,
           n,
           14,
           inside,
@@ -151,11 +154,21 @@ export function buildAprons(ctx) {
         g,
         'Moulding return',
         graphite,
-        244,
-        9,
+        fr && top ? 380 : 244,
+        fr && top ? 16 : 9,
         (u, t) => {
           const w = 1900 * u - 950,
             [x, y, z] = skirt(w, top ? 1 : 0)
+          if (fr && top) {
+            // The upper mounting shelf turns in under the lamps, then
+            // wraps round the wing. Keep the turning radius clear of the arch.
+            const turn = smooth((abs(w) - 562) / 208)
+            return [
+              x + (116 - 116 * turn) * t,
+              y + sin(PI * t) * 2.1 - 5.8 * t ** 2,
+              z * (1 - (.027 + .098 * turn) * t),
+            ]
+          }
           return [
             x - e * 65 * t * (1 - smooth((abs(w) - 541) / 186)),
             y + s * sin(PI * t) * 3,
@@ -181,7 +194,7 @@ export function buildAprons(ctx) {
         cyl(g, 'Beam bolt', steel, [e * 1545, 473, z + dz], [e * 1552, 473, z + dz], 7, 6)
       }
       box(g, 'Beam pad', seal, [e * 1587, 476, s * 471], [89, 48, 126], 6)
-      box(g, 'Plate stay', black, [e * (fr ? 1587 : 1578), 375, s * 179], [fr ? 88 : 60, 118, 25], 5)
+      box(g, 'Plate stay', fr ? tunnel : black, [e * (fr ? 1587 : 1578), 375, s * 179], [fr ? 88 : 60, fr ? 90 : 118, 25], 5)
     }
     const board = fr ? 1641 : 1617
     grid(g, 'Plate backing', black, 70, 20, (u, v) => [e * (board + 7.3), 303 + 118 * v, 476 * (u - 0.5)], [
@@ -190,6 +203,41 @@ export function buildAprons(ctx) {
       0,
     ]).geometry.userData.mm = 4
     if (!fr) {
+      // Roll the edge of the rear number plate and close the gap back
+      // to the rubber frame. Stay with the plate when it comes loose.
+      const plate = g.getObjectByName('Plate').geometry
+      const pos = plate.attributes.position
+      for (let i = 0; i < pos.count; i++) {
+        const [a,b] = roundUV((1 - cos(PI * (i % 61) / 60)) / 2,
+          (1 - cos(PI * Math.floor(i / 61) / 18)) / 2, .018, .075)
+        pos.setXYZ(i, 1633, 306 + 112 * b, 469 * (a - .5))
+      }
+      plate.computeVertexNormals()
+      const lip = []
+      for (let i = 0; i < 4; i++) {
+        const x = i < 2 ? 1 : -1, z = i === 1 || i === 2 ? -1 : 1
+        for (let j = 0; j <= 7; j++) {
+          const a = .5 * PI * (i + j / 7)
+          lip.push([1632,362 + x * 48 + 9.5 * sin(a), z * 226 + 9.5 * cos(a)])
+        }
+      }
+      path(g, 'Plate backing', graphite, lip, 1.27, true, true)
+      box(g, 'Plate backing', seal, [1630.3,362,0], [4.4,119,474], 2)
+      for (const s of [-1,1]) {
+        // Bridge the stay to the backing. A shielded pair of lamps
+        // above the plate shares the parking light's powered material.
+        box(g, 'Plate stay', black, [1614,369,s * 179], [16,89,21], 3)
+        const at = s * 139
+        box(g, 'Lamp number plate housing', black, [1633,440,at], [31,10,69], 4)
+        box(g, 'Lamp number plate lens', ctx.lamp, [1633,435,at], [14,4,50], 1.7)
+        for (const dz of [-29,29])
+          cyl(g, 'Lamp number plate fastener', satin, [1633,436,at+dz], [1633,434,at+dz], 2.6, 12)
+        const z = s * 222
+        cyl(g, 'Plate screw', black, [1632,389,z], [1634.4,389,z], 6.8, 28, 6.15)
+        cyl(g, 'Plate screw', steel, [1634,389,z], [1636.6,389,z], 4.6, 28, 3.85)
+        for (const n of [-1,1])
+          box(g, 'Plate screw', voids, [1636.55,389,z], [.52,.93,5.45], .19).rotation.x = n * PI / 4
+      }
       // Follow the outline at the far end of the recess, including the radiused bottom.
       skin(
         g,
@@ -205,17 +253,34 @@ export function buildAprons(ctx) {
       )
       continue
     }
+    // Radius the front plate blank before turning the narrow perimeter bead.
+    // It stays in its own damage group together with the two fixings.
+    remove(g, n => n === 'Plate')
+    skin(g, 'Plate', ctx.ivory, 104, 28, (u, v) => {
+      const [a, b] = roundUV(u, v, .012, .05)
+      const margin = Math.min(a * 469, (1 - a) * 469, b * 112, (1 - b) * 112)
+      return [-1657 - .64 * bump((margin - 4.2) / 2.25), 306 + 112 * b, 469 * (a - .5)]
+    }, front, 1.2)
+    for (const s of [-1, 1]) {
+      const z = 222 * s
+      cyl(g, 'Plate screw', seal, [-1656,389,z], [-1658.4,389,z], 6, 28, 5.5)
+      cyl(g, 'Plate screw', steel, [-1658,389,z], [-1659.6,389,z], 5.2, 28, 4.7)
+      for (const a of [.38, .38 + PI / 2])
+        cyl(g, 'Plate screw', seal, [-1660,389 + 2.35 * cos(a),z + 2.35 * sin(a)],
+          [-1660,389 - 2.35 * cos(a),z - 2.35 * sin(a)], .55, 8)
+    }
     box(g, 'Duct shroud', voids, [-1492, 361, 0], [20, 171, 1100], 6)
-    for (let i = 0; i < 16; i++) box(g, 'Radiator fin', black, [-1507, 300 + i * 8, 0], [14, 2, 834], 0)
+    for (let i = 0; i < 21; i++) box(g, 'Radiator fin', fin, [-1506, 311 + i * 6, 0], [12, 1.65, 810], 0)
     for (let i = -6; i <= 6; i++) {
-      const end = abs(i) > 4
-      box(g, 'Intake rib', black, [-1582, end ? 342 : 370, 75 * i], [54, end ? 63 : 126, 10], 4)
+      const bottom = abs(i) === 6 ? 305 : 300
+      const top = abs(i) > 4 ? 365 : 442
+      box(g, 'Intake rib', seal, [-1582, (top + bottom) / 2, 75 * i], [64, top - bottom, 9], 3.8)
     }
     path(
       g,
       'Slat',
       graphite,
-      seq(65, (t) => [-1636 + 22 * (t * 2 - 1) ** 2, 365, 1040 * t - 520]),
+      seq(65, (t) => [-1636 + 22 * (t * 2 - 1) ** 2, 365, 1060 * t - 530]),
       8.4,
     )
     // Two return faces give the transverse slat a moulded box section.
@@ -223,13 +288,13 @@ export function buildAprons(ctx) {
       skin(
         g,
         'Slat return',
-        graphite,
+        tunnel,
         90,
         7,
         (u, v) => [
           L(-1636 + 22 * (2 * u - 1) ** 2, -1575, v),
           365 + s * (7.5 - 2 * v),
-          (2 * u - 1) * (520 - 12 * v),
+          (2 * u - 1) * (530 - 8 * v),
         ],
         [0, s, 0],
       )
@@ -241,7 +306,7 @@ export function buildAprons(ctx) {
       }
       box(g, 'Lamp bucket', seal, [-1584, 401, s * 434], [64, 70, 174], 12)
       cyl(g, 'Lamp socket', black, [-1557, 401, s * 434], [-1520, 401, s * 434], 17, 24)
-      box(g, 'Lamp silvering', optical, [-1617, 401, s * 434], [4, 48, 144], 2)
+      box(g, 'Lamp silvering', optical, [-1612, 401, s * 434], [3, 44, 136], 2)
       const borders = [
         [(t) => [t, 0], [0, -1, 0]],
         [(t) => [t, 1], [0, 1, 0]],
@@ -266,21 +331,33 @@ export function buildAprons(ctx) {
       }
       for (const uv of [(t) => [t, 0], (t) => [1, t], (t) => [1 - t, 1], (t) => [0, 1 - t]])
         for (let i = 0; i < 30; i++) around.push(map(...uv(i / 30)))
-      path(g, 'Lamp surround', seal, around, 4.3, true)
-      skin(g, 'Amber reflector', amber, 72, 16, (u, v) => map(u, v, 3.7 + 0.6 * cos(24 * PI * u)), front, 1.6)
+      path(g, 'Lamp surround', seal, around, 4.3, true, true)
+      // Keep an uninterrupted flat land around the fluted cover and the
+      // two screw bosses. This prevents the teeth breaching the rubber.
+      const field = (u, v) => {
+        const rim = smooth(Math.min(u, 1 - u) * 16) * smooth(Math.min(v, 1 - v) * 6)
+        const hole = Math.hypot((Math.min(u, 1 - u) - .08) * 151, (v - .5) * 53)
+        return rim * smooth((hole - 5.1) / 3.5)
+      }
+      skin(g, 'Amber reflector', reflector, 132, 30, (u, v) => {
+        const flute = .62 * cos(44 * PI * u) * cos(10 * PI * v) + .23 * sin(20 * PI * v)
+        return map(u, v, 4.25 + flute * field(u,v))
+      }, front, 1.5)
       skin(
         g,
         'Amber lens',
         amberCover,
-        106,
-        24,
-        (u, v) => map(u, v, -1.1 - 0.75 * sin(PI * u * 48) - 0.26 * cos(12 * PI * v)),
+        132,
+        30,
+        (u, v) => map(u, v, -.62 - field(u, v) * (.43 * sin(PI * u * 44) + .23 * cos(10 * PI * v))),
         front,
         2,
       )
       for (const u of [0.08, 0.92]) {
         const [x, y, z] = map(u, 0.5)
-        cyl(g, 'Lamp screw', steel, [x + 2, y, z], [x - 3.5, y, z], 3.4, 12)
+        cyl(g, 'Lamp gasket', seal, [x + 2, y, z], [x - 1.7, y, z], 5.2, 28, 4.86)
+        cyl(g, 'Lamp ferrule', satin, [x - 1.5, y, z], [x - 2.65, y, z], 4.48, 28, 4.05)
+        cyl(g, 'Lamp screw', steel, [x + 2, y, z], [x - 3.5, y, z], 3.46, 28, 3.1)
         for (const angle of [0, PI / 2])
           cyl(
             g,
@@ -302,7 +379,7 @@ export function buildAprons(ctx) {
   const grille = (u, v, t) => {
     const a = 2 * u - 1
     return [
-      L(-1621 + 13 * a * a + 3 * v, -1526, t),
+      L(ctx.grille(u, v)[0], -1515, t),
       551 + 110 * v + (1 - 2 * v) * 6 * t,
       (357 + 39 * v - 17 * t) * a,
     ]
@@ -323,21 +400,21 @@ export function buildAprons(ctx) {
       front,
       1,
     )
-    skin(nose, 'Grille collar', graphite, 38, 13, (u, v) => grille(side, u, v), [0, 0, -s], 2.7)
-    skin(nose, 'Grille return', graphite, 88, 15, (u, v) => grille(u, side, v), [0, -s, 0], 2.7)
-    box(nose, 'Grille support lug', black, [-1564, 600, s * 357], [54, 28, 22], 4)
+    skin(nose, 'Grille collar', tunnel, 38, 13, (u, v) => grille(side, u, v), [0, 0, -s], 2.7)
+    skin(nose, 'Grille return', tunnel, 88, 15, (u, v) => grille(u, side, v), [0, -s, 0], 2.7)
+    box(nose, 'Grille support lug', tunnel, [-1564, 600, s * 357], [54, 28, 22], 4)
     cyl(nose, 'Grille support stud', steel, [-1590, 600, s * 353], [-1599, 600, s * 353], 5, 6)
   }
-  box(nose, 'Radiator end panel', voids, [-1507, 605, 0], [19, 128, 794], 6)
-  for (let j = -6; j <= 6; j++) box(nose, 'Radiator tube', black, [-1520, 605 + 8 * j, 0], [11, 2, 754], 0)
-  for (let j = -3; j <= 3; j++) box(nose, 'Grille support rib', seal, [-1586, 605, 104 * j], [54, 107, 5], 2)
+  box(nose, 'Radiator end panel', voids, [-1531, 605, 0], [19, 128, 794], 6)
+  for (let j = -8; j <= 8; j++) box(nose, 'Radiator tube', fin, [-1544, 606 + 6 * j, 0], [10, 1.65, 756], 0)
+  for (let j = -3; j <= 3; j++) box(nose, 'Grille support rib', tunnel, [-1586, 605, 104 * j], [54, 107, 5], 2)
   skin(
     nose,
     'Blade return',
     graphite,
     72,
     8,
-    (u, v) => [-1629 + 14 * (u * 2 - 1) ** 2 + 38 * v, 604 + 9 * (1 - v), u * 748 - 374],
+    (u, v) => [-1629 + 8 * (u * 2 - 1) ** 2 + 11 * (u * 2 - 1) ** 24 + 38 * v, 604 + 9 * (1 - v), u * 748 - 374],
     [0, 1, 0],
     2.5,
   )
@@ -345,11 +422,14 @@ export function buildAprons(ctx) {
   const badge = nose.getObjectByName('S badge')
   const pad = badge.clone()
   pad.name = 'Badge plinth'
-  pad.position.x += 5.5
-  pad.scale.set(1.086, 1.078, 1.4)
+  pad.position.x += 3.4
   pad.geometry = badge.geometry.clone()
+  pad.geometry.scale(1.086, 1.078, 1)
+  // The thickness pass marks its own userData. Keep the paired metal
+  // and rubber shells independent, even with shared source stations.
+  pad.geometry.userData = { ...badge.geometry.userData, mm: 3.35 }
   pad.material = seal
   nose.add(pad)
   for (const d of [-1, 1])
-    cyl(nose, 'Badge retainer', black, [-1637, 605 + 21 * d, 0], [-1600, 605 + 21 * d, 0], 5, 16)
+    cyl(nose, 'Badge retainer', tunnel, [-1639, 605 + 27 * d, 0], [-1600, 605 + 27 * d, 0], 3.75, 18)
 }

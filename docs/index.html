@@ -1297,8 +1297,10 @@ body.hide #film{display:none}
  <path d="M9 40L2 42V46L9 45M67 40L74 42V46L67 45M23 6H16L13 9M53 6H60L63 9M11 116V121L14 125M65 116V121L62 125"/>
 </svg></div>
 <div id=parts></div></div>
-<div class=row><button id=windows>Front windows ↓</button></div><label>Steering<output id=deg>0°</output></label><input aria-label=Steering id=steer type=range min=-32 max=32 value=0>
+<div class=row><button id=windows>Front windows ↓</button><button id=fuelFlap>Fuel flap</button></div><label>Steering<output id=deg>0°</output></label><input aria-label=Steering id=steer type=range min=-32 max=32 value=0>
 <hr></div><div class=cap>Finish <span id=paintName>Superior white</span></div><div id=paint class=row></div><div class=row><button id=finish>Matte</button><button id=lamps>Lights</button><button id=strips class=on>Trim</button></div>
+<div id=rearTests hidden><hr><div class=cap>Rear lamp test</div>
+<div class=row><button id=stopTest aria-pressed=false>Brake</button><button id=turnTest aria-pressed=false>Indicators</button><button id=backTest aria-pressed=false>Reverse</button></div></div>
 <hr><div class=cap>Lighting</div><div class=row id=light></div>
 <details id=credits><summary>Asset credit</summary>Car Battery by <a target="_blank" rel="noopener" href="https://vinish.dev/free-3d-models/car-parts">vinish.dev</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Resized, recoloured and fitted with cables and mounts.</details></div></aside>
 <footer class=studio><section id=views></section><button id=measure title="Orthographic side, front, rear and top with dimensions">Dimensions</button></footer>
@@ -1337,7 +1339,7 @@ body.hide #film{display:none}
 <div class=drive id=meter><div><strong id=speed>0</strong><small>km/h</small></div><div><strong id=gear>1</strong><small>gear</small></div><div><strong id=rpm>890</strong><small>rpm</small></div><div><strong id=time>0.0</strong><small>sec</small></div></div>
 <div class=drive id=pad><button data-key=KeyA>←</button><button data-key=KeyD>→</button><button data-key=KeyW>↑</button><button data-key=KeyS>↓</button><button data-key=Space>Brake</button></div>
 <section id=cut hidden><button id=cycle class=on>Cycle</button><input type=range id=rev min=850 max=5500 value=1500 step=50 aria-label="Engine RPM"><output id=revval>1500 rpm</output></section><div id=hint></div>
-<div id=load role=status><div><strong>800</strong><div id="status">Loading the 3D studio</div><i></i><div><a href="trailer/">Watch trailer</a> · <a href="https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip">Download ZIP</a></div></div></div>
+<div id=load role=status><div><strong>800</strong><div id="status">Loading the 3D studio</div><i></i><div><a href="trailer/">Watch trailer</a> · <a href="https://github.com/azaanO9/maruti-800-studio/releases/download/v0.6.0/Maruti800-Studio06.zip">Download ZIP</a></div></div></div>
 
 <script>
 function unavailable(text) {
@@ -1350,7 +1352,7 @@ window.addEventListener('error',function(e) {
  if (!window.ready && e.message) unavailable('The 3D studio could not start. Try a browser with WebGL 2 and hardware acceleration enabled.')
 })
 const script = document.createElement('script')
-script.src='studio05.js?v=ed46a61a786c'
+script.src='studio06.js?v=c9a7bec337f0'
 script.onerror=()=>unavailable('Download interrupted. Refresh to try again.')
 script.onload=()=>{ if(!window.ready && !document.querySelector('#load i').hidden)document.querySelector('#status').textContent='Building the vehicle' }
 document.body.appendChild(script)

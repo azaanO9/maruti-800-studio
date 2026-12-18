@@ -1,0 +1,135 @@
+{
+  "poses": 51,
+  "band": 4,
+  "method": "Moving vertices to cup triangles. Distances capped at the search band. Link edges also checked for intersections with the slot wall.",
+  "rows": [
+    {
+      "part": "Fuel door",
+      "minimumMM": 1.756,
+      "step": 11,
+      "intersections": 0,
+      "point": [
+        1254.962,
+        703.27,
+        692.827
+      ]
+    },
+    {
+      "part": "Fuel return flange",
+      "minimumMM": 2.211,
+      "step": 16,
+      "intersections": 0,
+      "point": [
+        1255.062,
+        704.318,
+        693.294
+      ]
+    },
+    {
+      "part": "Fuel lock backing",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel latch cylinder",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel lock pawl",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel hinge web",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel hinge fastening",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel grommet",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel lock",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel rim",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel reveal",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel plug",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel keyway",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel wafer",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel hinge barrel",
+      "minimumMM": 3.174,
+      "step": 44,
+      "intersections": 0,
+      "point": [
+        1240.141,
+        765.5,
+        682.557
+      ]
+    },
+    {
+      "part": "Fuel hinge bend",
+      "minimumMM": 0.881,
+      "step": 46,
+      "intersections": 0,
+      "point": [
+        1263.63,
+        763.8,
+        660.877
+      ]
+    },
+    {
+      "part": "Fuel hinge arm",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    },
+    {
+      "part": "Fuel hinge toe",
+      "minimumMM": 4,
+      "step": 0,
+      "intersections": 0
+    }
+  ]
+}

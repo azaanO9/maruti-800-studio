@@ -356,7 +356,7 @@ function gauge(o, p, id, size) {
   summary.projectionBelow75pct += small
   if (small) summary.oblique.push(s)
   if (Math.max(Math.abs(mm - lo), Math.abs(mm - hi)) > 0.002) report.thicknessOutliers.push(s)
-  const nix = (w - 1) * (h - 1) * 6,
+  const nix = g.userData.outerIndices ?? (w - 1) * (h - 1) * 6,
     ix = g.index.array
   const normal = vec(),
     curvature = report.curvature,

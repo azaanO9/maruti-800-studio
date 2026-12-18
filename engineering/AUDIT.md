@@ -1,4 +1,8 @@
-# Type 3 · Studio 05 | evidence and work list
+# Type 3 · Engineering references
+
+Studio 06 retains the MPI AC selection below. See the [lamp study](LAMPS.md) for the later rear optics, the [current verification record](../checks/RESULTS.md) for measurements and [the guide](../GUIDE.md) for the seven opening panels. The bonnet prop and the two hatch supports now follow their moving mounts in the browser, GLB and Blender files. The historical notes below record the earlier build.
+
+## Studio 05 evidence and work list
 
 Studio 04 retained in Maruti800-Studio04.zip (SHA-256 DCE62234537262DBA7BB1179408930C225C5ABFCA83FAA7B09999A83A9E92D54). The pre-change scene inventory contains 4,026 meshes. Values in baseline.txt are parent | part | X up-axis-height lateral | extents in that order in mm (legacy renderer).
 
@@ -64,4 +68,3 @@ Coordinates in datums.csv, parts.csv, Type3-mm.obj and the viewer's surface prob
 - Fitted A, B, C, D, E, M, O, P, Q and S stations drive selected piercings, rail, carrier, tower, pivot and frame geometry. For example C is the inboard strut fastener, 60 mm inboard of the estimated strut axis. The other points are checks on a reference network. A small span residual does not certify that the corresponding metal edges are at factory coordinates.
 - 9-21 uses a separate floor reference system. The lower-arm transverse span of 524 mm corroborates D–d. The Y and W hanger stations belong to the illustrated spring-hanger arrangement. Their use on the coil variant is unconfirmed.
 - Ground reference is the neutral, level car. The lowest sampled rigid part excluding wheels and flexible mud flaps is the catalyst at 171 mm. The manual lists nominal clearance of 170 mm. The flaps reach 153.15 mm.
-

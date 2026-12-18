@@ -4,83 +4,83 @@
     "travel": 0,
     "tested": 57,
     "missing": 0,
-    "minMM": 84.33
+    "minMM": 84.99
   },
   {
     "key": "FL",
     "travel": 55,
     "tested": 57,
     "missing": 0,
-    "minMM": 47.27
+    "minMM": 47.96
   },
   {
     "key": "FL",
     "travel": 85,
     "tested": 57,
     "missing": 0,
-    "minMM": 19.06
+    "minMM": 19.69
   },
   {
     "key": "FR",
     "travel": 0,
     "tested": 57,
     "missing": 0,
-    "minMM": 84.33
+    "minMM": 84.99
   },
   {
     "key": "FR",
     "travel": 55,
     "tested": 57,
     "missing": 0,
-    "minMM": 47.27
+    "minMM": 47.96
   },
   {
     "key": "FR",
     "travel": 85,
     "tested": 57,
     "missing": 0,
-    "minMM": 19.06
+    "minMM": 19.69
   },
   {
     "key": "RL",
     "travel": 0,
     "tested": 57,
     "missing": 0,
-    "minMM": 122.12
+    "minMM": 122.82
   },
   {
     "key": "RL",
     "travel": 55,
     "tested": 57,
     "missing": 0,
-    "minMM": 67.12
+    "minMM": 67.82
   },
   {
     "key": "RL",
     "travel": 85,
     "tested": 57,
     "missing": 0,
-    "minMM": 37.12
+    "minMM": 37.82
   },
   {
     "key": "RR",
     "travel": 0,
     "tested": 57,
     "missing": 0,
-    "minMM": 122.12
+    "minMM": 122.82
   },
   {
     "key": "RR",
     "travel": 55,
     "tested": 57,
     "missing": 0,
-    "minMM": 67.12
+    "minMM": 67.82
   },
   {
     "key": "RR",
     "travel": 85,
     "tested": 57,
     "missing": 0,
-    "minMM": 37.12
+    "minMM": 37.82
   }
 ]

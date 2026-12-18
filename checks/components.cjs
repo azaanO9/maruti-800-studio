@@ -14,6 +14,8 @@ const fs = require('node:fs')
     p.on('console', (m) => {
       if (m.type() === 'error') console.log(m.text().slice(0, 170))
     })
+    p.setDefaultNavigationTimeout(150000)
+    p.setDefaultTimeout(75000)
     await p.goto(pathToFileURL(process.cwd() + '/Studio.html').href)
     await p.waitForFunction(() => window.ready, null, { timeout: 85000 })
     fs.mkdirSync('previews', { recursive: true })

@@ -15,13 +15,15 @@ export function classify(o) {
     !g.startsWith('Front ') &&
     !g.startsWith('Rear ')
   )
-    return ['biw', 0]
+    return ['biw', /^(Roof$|Drip seam)/.test(n) ? 3 : 0]
   if (g === 'Steering system') return ['steering', 0]
   if (g === 'Instrument cluster' || g === 'Speedometer')
     return ['cluster', g === 'Speedometer' ? 1 : /shell|bezel/i.test(n) ? -1 : /lens/i.test(n) ? 2 : 0]
   if (g.startsWith('HVAC')) return ['air', g.includes('air distribution') ? 0 : -1]
   if (g === 'Electrical' || /^(Wiper motor|Loom)/.test(n)) return ['electric', 0]
   if (g === 'Accessories') return ['aux', 0]
+  if (g === 'Fuel flap') return ['quarterL', 1]
+  if (g === 'Quarter L' && n.startsWith('Filler ')) return ['quarterL', 0]
   if (
     g === 'Cooling system' ||
     /^(Radiator$|Radiator cap|Cooling fin|Reservoir|Coolant cap|Filler neck)/.test(n)
@@ -73,7 +75,9 @@ export function classify(o) {
       g.startsWith('Wheelhouse') ? -1 : g.startsWith('Repeater') || /^Fuel/.test(n) ? 1 : 0,
     ]
   }
-  if (g === 'Bonnet') return ['hood', /^(Inner|Pressed)/.test(n) ? -1 : /Washer/.test(n) ? 0.56 : 0]
+  if (g === 'Bonnet stay') return ['hood', -1]
+  if (g.startsWith('Hatch stay ') || n.startsWith('Hatch stay ')) return ['hatch', 0]
+  if (g === 'Bonnet') return ['hood', /^(Inner|Pressed|Stay |Washer (union|branch|cross|hose|tee|hinge))/.test(n) ? -1 : /Washer/.test(n) ? 0.56 : 0]
   if (g === 'Tailgate')
     return [
       'hatch',
@@ -265,8 +269,12 @@ export function explosion({ unit: u, layer: l }) {
   if (u === 'hatch') return [702 + 213 * l, 654, 0]
   if (['internals', 'cast', 'mounts', 'transmission', 'aux', 'cooling'].includes(u))
     return [-235, 370, l * 170 + (u === 'transmission' ? 485 : 0)]
-  if (['cluster', 'controls', 'seats', 'roofTrim'].includes(u))
-    return [0, u === 'roofTrim' ? 980 : 540, u === 'seats' ? 450 : -130]
+  // Lift the roof and keep the headlining below the outer skin.
+  // The seats stay between the B-pillars throughout the full slide.
+  if (u === 'biw' && l === 3) return [0, 992, 0]
+  if (u === 'roofTrim') return [0, 788, 0]
+  if (u === 'seats') return [0, 218, 0]
+  if (u === 'cluster' || u === 'controls') return [42, 120, 0]
   if (u === 'motor' || u === 'battery') return [-235, 370, 0]
   if (u === 'structure' || u === 'suspension') return [0, -314, 0]
   return [0, 0, 0]

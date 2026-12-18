@@ -252,8 +252,9 @@ function fairOffset(p, n, ix, cols, rows, wrapU, wrapV, gauge) {
 function press(o) {
   const g = o.geometry,
     { position: src, normal: sn, uv } = g.attributes
-  const cols = g.userData.gridCols,
-    rows = g.userData.gridRows,
+  const trimmed = g.userData.trimLoops
+  const cols = trimmed ? src.count : g.userData.gridCols,
+    rows = trimmed ? 1 : g.userData.gridRows,
     N = src.count
   if (!cols || !rows || N !== cols * rows) throw Error('Grid dimensions missing on ' + o.name)
   const same = (a, b) =>
@@ -261,15 +262,20 @@ function press(o) {
       Math.abs(src.getY(a) - src.getY(b)) +
       Math.abs(src.getZ(a) - src.getZ(b)) <
     0.001
-  let wrapU = true,
-    wrapV = true
+  let wrapU = !trimmed,
+    wrapV = !trimmed
   for (let j = 0; j < rows; j++) wrapU &&= same(j * cols, (j + 1) * cols - 1)
   for (let i = 0; i < cols; i++) wrapV &&= same(i, (rows - 1) * cols + i)
   const gauge = g.userData.mm ?? stock[o.name] ?? 1.05
   const rev = g.index.array[1] === cols
   const loops = []
   const line = (count, fn) => Array.from({ length: count }, (_, i) => fn(i))
-  if (wrapU && !wrapV) {
+  if (trimmed) {
+    // The cutting die supplied ordered outer and inner boundaries. An
+    // aperture is wound opposite the outer contour and rolled identically.
+    loops.push(...trimmed)
+    delete g.userData.trimLoops
+  } else if (wrapU && !wrapV) {
     loops.push(
       line(cols - 1, (i) => i),
       line(cols - 1, (i) => N - 1 - i),
@@ -287,9 +293,36 @@ function press(o) {
       ...line(rows - 1, (j) => N - (j + 1) * cols),
     ])
   }
+  // A lanced slot spans one quad across, retaining every vertex in
+  // the sheet. Its border runs opposite the outside hem. A continuous
+  // rolled edge carries that cut through the full wall thickness.
+  if (g.userData.slot) {
+    const {column, bottom, top} = g.userData.slot
+    if (column < 1 || column > cols-3 || bottom < 1 || top > rows-2 ||
+        top <= bottom || wrapU || wrapV) throw Error('Invalid slot in '+o.name)
+    const border = [
+      ...line(top-bottom+1, j => (bottom+j)*cols+column),
+      ...line(top-bottom+1, j => (top-j)*cols+column+1),
+    ]
+    loops.push(border)
+    const old = g.index.array, filtered = []
+    for (let i=0;i<old.length;i+=6) {
+      const cell=i/6, j=Math.floor(cell/(cols-1))
+      if (cell%(cols-1)===column && j>=bottom && j<top) continue
+      for (let k=0;k<6;k++) filtered.push(old[i+k])
+    }
+    g.setIndex(filtered)
+    g.userData.outerIndices=filtered.length
+  }
   if (rev) for (let loop of loops) loop.reverse()
   const border = loops.reduce((a, t) => a + t.length, 0)
-  const count = N * 2 + border * 2
+  // The exposed edges get two samples per quarter-circle. The original
+  // outer and inner edges are both tangents to the roll. Concealed ribs
+  // keep a single step so the extra vertices go to visible contours.
+  const fine = o.material.name === 'Pearl ivory' ||
+    /^(Safety glass|Lens|Prismatic cover|Reverse prismatic cover|Indicator|Amber lens|Rub strip|Injection moulded wrap|Moulding return|Bumper end|Intake throat|Wrap corner|Plate well|Mirror|Door card|Rim barrel|Rolled rim|Dish|Gasket|Plate$)/.test(o.name)
+  const rings = fine && gauge > 0.48 ? 4 : 2
+  const count = N * 2 + border * rings
   const p = new Float32Array(count * 3),
     n = p.slice(),
     tex = new Float32Array(2 * count)
@@ -326,8 +359,8 @@ function press(o) {
   for (let j = 0; j < g.index.count; j += 6) {
     quad(ix[j] + N, ix[j + 5] + N, ix[j + 2] + N, ix[j + 1] + N)
   }
-  // Roll each outer lip into its wall. The two support loops are genuine
-  // side geometry, leaving no open rim even when viewed from behind.
+  // Sweep the lip in the plane normal to its edge. Both halves meet a
+  // straight web, with a locally limited radius around tight bends.
   let start = 2 * N
   for (let loop of loops) {
     const l = loop.length
@@ -344,39 +377,41 @@ function press(o) {
           : M(index)
       const a = u.clone().sub(P(before)),
         b = P(after).sub(u)
-      const r = min(0.38, 0.21 * gauge, 0.21 * a.length(), 0.21 * b.length())
+      const r = min(rings === 4 ? 0.82 : 0.38, (rings === 4 ? 0.32 : 0.21) * gauge, 0.21 * a.length(), 0.21 * b.length())
       const rim = a.normalize().add(b.normalize()).normalize().cross(axis).normalize()
       if (rim.lengthSq() < 0.5) rim.copy(b).cross(axis).normalize()
       if (rim.lengthSq() < 0.5) rim.copy(axis)
-      for (let k = 0; k < 2; k++) {
-        const id = start + j + k * l
-        u.clone()
-          .addScaledVector(axis, k ? -gauge + r : -r)
-          .addScaledVector(rim, r)
-          .toArray(p, 3 * id)
-        rim
-          .clone()
-          .addScaledVector(axis, k ? -0.22 : 0.22)
-          .normalize()
-          .toArray(n, 3 * id)
-        tex.set([j / l, k], 2 * id)
-      }
       const m = (j + 1) % l
-      quad(after, index, start + j, start + m)
-      quad(start + m, start + j, start + l + j, start + l + m)
-      quad(start + l + m, start + l + j, N + index, N + after)
+      let last = index, next = after
+      for (let k = 0; k < rings; k++) {
+        const id = start + j + k * l, peer = start + m + k * l
+        const back = k >= rings / 2
+        const theta = Math.PI * (back ? rings - k : k + 1) / rings
+        const lift = Math.sin(theta), tangent = Math.cos(theta)
+        const depth = r * (1 - tangent)
+        u.clone().addScaledVector(axis, back ? depth - gauge : -depth)
+          .addScaledVector(rim, r * lift).toArray(p, 3 * id)
+        rim.clone().multiplyScalar(lift)
+          .addScaledVector(axis, (back ? -1 : 1) * (rings === 4 ? tangent : 0.22))
+          .normalize().toArray(n, 3 * id)
+        tex.set([j / l, back ? 1 - depth / gauge : depth / gauge], 2 * id)
+        quad(next, last, id, peer)
+        last = id
+        next = peer
+      }
+      quad(next, last, N + index, N + after)
     }
-    start += l * 2
+    start += l * rings
   }
   finish(g, p, n, tex, ix)
-  Object.assign(g.userData, { mm: gauge, outerVertices: N, periodicU: wrapU, periodicV: wrapV })
+  Object.assign(g.userData, { mm: gauge, outerVertices: N, periodicU: wrapU, periodicV: wrapV, rimSegments: rings + 1 })
 }
 export function giveThickness(root) {
   root.traverse((o) => {
     if (!o.isMesh) return
     const g = o.geometry
     if (g.userData.closed) return
-    if (g.userData.gridCols) press(o)
+    if (g.userData.gridCols || g.userData.trimLoops) press(o)
     else if (g.type === 'TubeGeometry') closeTube(g)
   })
 }

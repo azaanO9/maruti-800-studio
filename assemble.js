@@ -94,77 +94,91 @@ for (let o of parts) {
       layer,
       rows: o.geometry.userData.gridRows,
       columns: isSheet ? o.geometry.userData.gridCols : 0,
-      p: [],
-      n: [],
-      color: [],
+      source: [],
+      size: 0,
+      faces: 0,
+      edges: 0,
       members: [],
-      tri: [],
-      lines: [],
     })
-  let b = batches.get(id),
-    g = o.geometry,
-    p = g.attributes.position,
-    n = g.attributes.normal,
-    m = parent.matrixWorld.clone().invert().multiply(o.matrixWorld),
-    nm = new T.Matrix3().getNormalMatrix(m),
-    v = new T.Vector3()
-  let start = b.p.length / 3
-  for (let j = 0; j < p.count; j++) {
-    let value = shade[aoIndex++] / 255
-    b.color.push(value, value, value)
-    v.fromBufferAttribute(p, j).applyMatrix4(m)
-    b.p.push(v.x, v.y, v.z)
-    v.fromBufferAttribute(n, j).applyMatrix3(nm).normalize()
-    b.n.push(v.x, v.y, v.z)
-  }
-  let a = g.index?.array,
-    at = (j) => start + (a ? a[j] : j),
-    count = a ? a.length : p.count
-  const member = {
-    start: b.tri.length,
-    count,
-    line: b.lines.length,
-    label: area + ' / ' + o.name,
-    box: new T.Box3(),
-    first: start,
-    length: p.count,
-  }
-  for (let i = start * 3; i < b.p.length; i += 3) member.box.expandByPoint(v.fromArray(b.p, i))
-  b.members.push(member)
-  for (let j = 0; j < count; j++) b.tri.push(at(j))
-  for (let i = 0; i < count;) {
-    let quad =
-      g.userData.quad ||
-      ['BoxGeometry', 'RoundedBoxGeometry', 'TubeGeometry'].includes(g.type) ||
-      (g.type == 'CylinderGeometry' && i < g.groups[0].count)
-    let order = g.userData.quad ? [0, 1, 2, 5] : quad ? [0, 1, 4, 2] : [0, 1, 2]
-    for (let k = 0; k < order.length; k++)
-      b.lines.push(at(i + order[k]), at(i + order[(k + 1) % order.length]))
-    i += quad ? 6 : 3
-  }
-  member.lineCount = b.lines.length - member.line
-  o.removeFromParent()
-  g.dispose()
+  const b = batches.get(id), g = o.geometry
+  const size = g.attributes.position.count, faces = g.index?.count || size
+  const grid = !!g.userData.quad
+  const quads = grid || g.type === 'BoxGeometry' || g.type === 'RoundedBoxGeometry' || g.type === 'TubeGeometry'
+  const quadEnd = quads ? faces : g.type === 'CylinderGeometry' ? g.groups[0].count : 0
+  const closedGrid = grid && g.userData.outerVertices && !g.userData.periodicU && !g.userData.periodicV
+  const edges = quadEnd / 6 * (closedGrid ? 4 : 8) + (faces - quadEnd) * 2
+  b.source.push({o, area, shadeAt:aoIndex, grid, closedGrid, quadEnd, size, faces, edges})
+  b.size += size
+  b.faces += faces
+  b.edges += edges
+  aoIndex += size
 }
 parts.length = 0
+if (aoIndex !== shade.length) throw Error('Bake shade.bin again')
+
+// Allocate each final GPU buffer once. Keeping the intermediate values
+// in growable JS arrays used to duplicate the car in memory at startup.
+// The ambient occlusion bake is already eight bits, so upload it directly.
 export const batches3D = []
-for (let b of batches.values()) {
-  let geo = new T.BufferGeometry()
-  geo.setAttribute('position', new T.Float32BufferAttribute(b.p, 3))
-  geo.setAttribute('normal', new T.Float32BufferAttribute(b.n, 3))
-  geo.setAttribute('color', new T.Float32BufferAttribute(b.color, 3))
+const v = new T.Vector3(), nm = new T.Matrix3(), m = new T.Matrix4()
+const faceQuad = [0, 1, 2, 5], boxQuad = [0, 1, 4, 2], triangle = [0, 1, 2]
+for (const b of batches.values()) {
+  const geo = new T.BufferGeometry(), p = new Float32Array(3 * b.size)
+  const n = new Float32Array(p.length), color = new Uint8Array(p.length)
+  const Index = b.size >= 65535 ? Uint32Array : Uint16Array
+  const tri = new Index(b.faces), edges = new Index(b.edges)
+  let start = 0, face = 0, line = 0
+  for (const {o, area, shadeAt, grid, closedGrid, quadEnd, size, faces} of b.source) {
+    const g = o.geometry, a=g.index?.array, box=new T.Box3()
+    m.copy(b.parent.matrixWorld).invert().multiply(o.matrixWorld)
+    nm.getNormalMatrix(m)
+    for(let j=0,k=start*3;j<size;j++,k+=3){
+      color[k] = color[k+1] = color[k+2] = shade[shadeAt+j]
+      v.fromBufferAttribute(g.attributes.position,j).applyMatrix4(m).toArray(p,k)
+      box.expandByPoint(v.fromArray(p,k))
+      v.fromBufferAttribute(g.attributes.normal,j).applyNormalMatrix(nm).toArray(n,k)
+    }
+    const member = {
+      start: face, count: faces, line, label: area+' / '+o.name, box,
+      first: start, length: size, rows: g.userData.gridRows, cols: g.userData.gridCols,
+    }
+    for(let i=0;i<faces;i++) tri[face+i]=start+(a ? a[i] : i)
+    // Both directions occur exactly once for every edge on these closed
+    // grids. Draw one of them. Keep both on aliased UV and cap seams.
+    for(let i=0;i<faces;){
+      const order=i<quadEnd ? (grid ? faceQuad:boxQuad) : triangle
+      for(let k=0;k<order.length;k++){
+        const from=tri[face+i+order[k]], to=tri[face+i+order[(k+1)%order.length]]
+        if(!closedGrid || from<to){edges[line++]=from; edges[line++]=to}
+      }
+      i+=i<quadEnd?6:3
+    }
+    member.lineCount=line-member.line
+    b.members.push(member)
+    start+=size
+    face+=faces
+    o.removeFromParent()
+    g.dispose()
+  }
+  b.source.length=0
+  if(line!==edges.length || face!==tri.length || start!==b.size) throw Error('Incomplete batch '+b.name)
+  geo.setAttribute('position', new T.BufferAttribute(p, 3))
+  geo.setAttribute('normal', new T.BufferAttribute(n, 3))
+  geo.setAttribute('color', new T.BufferAttribute(color, 3, true))
   b.mat.vertexColors = true
-  geo.setIndex(b.tri)
+  geo.setIndex(new T.BufferAttribute(tri, 1))
   geo.computeBoundingBox()
   let mesh = new T.Mesh(geo, b.mat)
   b.parent.add(mesh)
   mesh.name = b.part || b.tag
   if (b.mat.name === 'Clear acrylic') mesh.renderOrder = 4
+  if (b.mat.name === 'Ruby acrylic') mesh.renderOrder = 3
+  if (b.mat.name === 'Combination clear coat') mesh.renderOrder = 5
   mesh.castShadow = !b.mat.transparent
   mesh.receiveShadow = true
   let lineGeo = new T.BufferGeometry()
   lineGeo.setAttribute('position', geo.attributes.position)
-  lineGeo.setIndex(b.lines)
+  lineGeo.setIndex(new T.BufferAttribute(edges, 1))
   let wire = new T.LineSegments(
     lineGeo,
     new T.LineBasicMaterial({ color: 0x15212b, opacity: 0.46, transparent: true }),
@@ -209,7 +223,6 @@ for (let b of batches.values()) {
   }
   batches3D.push(data)
 }
-if (aoIndex != shade.length) throw Error('Bake shade.bin again')
 batches.clear()
 const delta = new Float32Array(template.p.length)
 let last = -1, installed = false, streaming = false

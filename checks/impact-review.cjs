@@ -17,6 +17,8 @@ const assert = require('node:assert/strict')
       }
     })
     const wait = (fn) => p.waitForFunction(fn, null, { timeout: 100000 })
+    p.setDefaultNavigationTimeout(150000)
+    p.setDefaultTimeout(75000)
     await p.goto(process.argv[2] || pathToFileURL(process.cwd() + '/Studio.html').href)
     await wait(() => window.ready)
     const click = (id) => p.locator('#' + id).click({ timeout: 12500 })

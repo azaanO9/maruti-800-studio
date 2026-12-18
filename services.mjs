@@ -1,3 +1,5 @@
+import { form } from './relief.mjs'
+import { finishMotor } from './motor-finish.mjs'
 export function services(c) {
   const { car, box, cyl, mat, path, group, black, rub, satin, seal, steel, chrome, ivory, graphite } = c
   const hyd = group('Brake hydraulics'),
@@ -12,15 +14,10 @@ export function services(c) {
   const hose = (g, n, m, r, ...pts) => path(g, n, m, pts, r, false, true)
   for (let o of car.children.slice()) {
     if (/^(Hard line|Loom|Silencer|Exhaust downpipe)$/.test(o.name)) car.remove(o)
-    if (/^(Brake servo|Master cylinder|Brake reservoir|Brake cap)$/.test(o.name)) o.position.z += 88
   }
   // Brake and clutch controls
-  for (let x of [-924, -973]) {
-    cyl(hyd, 'Reservoir feed', seal, [x, 714, -248], [x, 767, -254], 10)
-    cyl(hyd, 'Outlet union', zinc, [x, 676, -240], [x, 666, -240], 8, 6)
-  }
-  cyl(hyd, 'Pedal pushrod', steel, [-597, 668, -336], [-858, 697, -239], 9)
-  cyl(hyd, 'Servo standoff', graphite, [-855, 698, -239], [-794, 698, -239], 55)
+  cyl(hyd, 'Pedal pushrod', steel, [-597, 668, -336], [-858, 697, -256], 9)
+  cyl(hyd, 'Servo standoff', graphite, [-843, 698, -256], [-794, 698, -256], 49)
 
   box(hyd, 'Pedal carrier', graphite, [-602, 665, -335], [51, 86, 334], 6)
   cyl(hyd, 'Pedal spindle', satin, [-600, 666, -495], [-600, 666, -181], 10)
@@ -28,7 +25,20 @@ export function services(c) {
     cyl(hyd, 'Carrier brace', steel, [-604, 674, -337 + s * 118], [-761, 587, -337 + s * 118], 13)
     const x = s > 0 ? -924 : -973
     const tee = [-820, 490, 296 * s]
-    hose(hyd, 'Master to union', zinc, 3, [x, 670, -240], [-863, 615, -168], [-828, 598, 193 * s], tee)
+    if (s > 0)
+      hose(
+        hyd,
+        'Master to union',
+        zinc,
+        3,
+        [x, 670, -240],
+        [-865, 644, -141],
+        [-839, 564, 13],
+        [-833, 513, 118],
+        tee,
+      )
+    else
+      hose(hyd, 'Master to union', zinc, 3, [x, 670, -240], [-863, 615, -168], [-828, 598, -193], tee)
     box(hyd, 'Brake tee', zinc, tee, [27, 22, 22], 3)
     for (let front of [true, false]) {
       const start = front ? [-877, 428, s * 369] : [800, 387, s * 333],
@@ -75,56 +85,29 @@ export function services(c) {
     )
   }
   box(hyd, 'Parking equaliser', satin, [282, 324, 0], [44, 12, 91], 3)
-  hose(aux, 'Clutch cable', rub, 6, [-605, 694, -211], [-886, 683, -130], [-881, 543, 62], [-1070, 547, 134])
-  // Tank ahead of beam, between sills
-  box(fuel, 'Pressed petrol tank', graphite, [840, 338, 0], [253, 139, 544], 53)
-  box(fuel, 'Seam weld rim', steel, [840, 350, 0], [261, 5, 554], 2)
-  for (let s of [-1, 1])
-    hose(
-      fuel,
-      'Tank strap',
-      satin,
-      8,
-      [699, 376, s * 177],
-      [708, 279, s * 177],
-      [802, 271, s * 177],
-      [944, 284, s * 177],
-      [952, 463, s * 177],
-    )
-  cyl(fuel, 'Sender module', steel, [825, 399, 0], [825, 423, 0], 53)
   hose(
-    fuel,
-    'Filler hose',
+    aux,
+    'Clutch cable',
     rub,
-    19,
-    [908, 366, 211],
-    [978, 420, 305],
-    [1174, 481, 314],
-    [1218, 562, 327],
-    [1296, 591, 354],
+    6,
+    [-605, 694, -211],
+    [-799, 698, -172],
+    [-874, 681, -125],
+    [-886, 589, -66],
+    [-897, 562, 6],
+    [-937, 556, 79],
+    [-993, 546, 122],
+    [-1070, 547, 134],
   )
-  for (let d of [0, 14])
-    hose(
-      fuel,
-      d ? 'Fuel return' : 'Supply pipe',
-      zinc,
-      4,
-      [825, 424, d],
-      [622, 227, 234 + d],
-      [-535, 229, 232 + d],
-      [-406, 229, 232 + d],
-      [-668, 230, 233 + d],
-      [-850, 484, 189 + d],
-      [-880, 693, 72 + d],
-      [-1000, 748, 44 + d],
-    )
-  cyl(fuel, 'In-line filter', steel, [-525, 229, 232], [-406, 229, 232], 19)
+  fitTank(c, fuel, zinc, hose)
   hose(
     ex,
     'Front exhaust',
     satin,
     20,
-    [-1234, 338, -105],
+    [-1275, 335, -105],
+    [-1246, 291, -105],
+    [-1205, 267, -103],
     [-1158, 246, -100],
     [-802, 216, -100],
     [-613, 215, -89],
@@ -140,12 +123,12 @@ export function services(c) {
   )
   cyl(ex, 'Catalyst shell', zinc, [-295, 218, -35], [16, 218, -31], 47, 40)
   cyl(ex, 'Rear silencer', satin, [1240, 269, -337], [1412, 269, -337], 69, 48)
-  for (let x of [1251, 1400]) cyl(ex, 'Rolled silencer end', chrome, [x, 269, -337], [x + 6, 269, -337], 71)
+  for (let x of [1251, 1400])
+    cyl(ex, 'Rolled silencer end', chrome, [x, 269, -337], [x + 6, 269, -337], 71)
   // Cooling, charging, starter and auxiliary drive
   for (let [g, n, x, y, z, r] of [
-    [aux, 'Alternator', -1283, 441, -236, 58],
-    [ac, 'AC compressor', -1022, 445, -247, 51],
-    [aux, 'Starter motor', -1263, 480, 76, 38],
+    [ac, 'AC compressor', -970, 524, -210, 43],
+    [aux, 'Starter motor', -1295, 481, 90, 33],
   ]) {
     cyl(g, n, satin, [x, y, z - 45], [x, y, z + 53], r)
     for (let i = 0; i < 12; i++) {
@@ -159,33 +142,21 @@ export function services(c) {
         3,
       )
     }
-    cyl(g, 'Accessory bracket', graphite, [x, y, z], [-1150, 475, z], 19)
-    if (z < 0) cyl(g, 'Accessory spindle', chrome, [x, y, z], [x, y, -337], 12)
+    if (z < 0) {
+      cyl(g, 'Accessory bracket', graphite, [x, y, z], [-1055, 495, z], 15)
+      cyl(g, 'Accessory spindle', chrome, [x, y, z], [x, y, -292], 12)
+    } else {
+      cyl(g, 'Starter bracket', satin, [x, y, 57], [-1253, 461, 57], 16, 20, 12)
+      cyl(g, 'Starter lug bolt', steel, [-1254, 461, 49], [-1254, 461, 73], 6, 6)
+    }
   }
-  cyl(aux, 'Starter solenoid', black, [-1284, 526, 14], [-1284, 526, 119], 18)
+  cyl(aux, 'Starter solenoid', black, [-1284, 526, 44], [-1284, 526, 119], 18)
   for (let [x, y, r] of [
-    [-1283, 441, 27],
-    [-1150, 404, 55],
-    [-1022, 445, 40],
+    [-1300, 476, 25],
+    [-1150, 404, 44],
+    [-970, 524, 34],
   ])
-    cyl(aux, 'Belt pulley', graphite, [x, y, -345], [x, y, -326], r, 48)
-  path(
-    aux,
-    'Accessory belt',
-    seal,
-    [
-      [-1310, 441, -336],
-      [-1283, 469, -336],
-      [-1022, 486, -336],
-      [-981, 445, -336],
-      [-1022, 404, -336],
-      [-1150, 348, -336],
-      [-1284, 413, -336],
-    ],
-    4,
-    true,
-    true,
-  )
+    cyl(aux, 'Belt pulley', graphite, [x, y, -299], [x, y, -285], r, 48)
   box(ac, 'Condenser', graphite, [-1460, 505, 97], [16, 242, 512], 6)
   for (let y = 398; y <= 610; y += 13)
     cyl(ac, 'Refrigerant tube', steel, [-1471, y, -149], [-1471, y, 342], 3, 12)
@@ -195,22 +166,41 @@ export function services(c) {
     'High side',
     satin,
     7,
-    [-1022, 458, -274],
-    [-1086, 540, -351],
-    [-1370, 508, -279],
+    [-970, 549, -246],
+    [-985, 600, -276],
+    [-1138, 607, -316],
+    [-1311, 562, -284],
     [-1414, 570, -237],
     [-1462, 585, -145],
   )
-  hose(ac, 'Liquid line', satin, 6, [-1461, 469, 344], [-1275, 442, 380], [-880, 544, 352], [-602, 724, 145])
+  hose(
+    ac,
+    'Liquid line',
+    satin,
+    6,
+    [-1461, 606, 270],
+    [-1450, 644, 270],
+    [-1394, 670, 319],
+    [-1295, 565, 317],
+    [-1072, 558, 298],
+    [-887, 570, 231],
+    [-834, 637, 161],
+    [-805, 670, 145],
+    [-745, 697, 145],
+    [-602, 724, 150],
+  )
   hose(
     ac,
     'Suction line',
     seal,
     11,
-    [-602, 724, 127],
-    [-851, 596, 122],
-    [-885, 514, -295],
-    [-1022, 477, -246],
+    [-602, 724, 121],
+    [-745, 691, 119],
+    [-804, 661, 123],
+    [-859, 559, 112],
+    [-912, 524, 59],
+    [-906, 535, -206],
+    [-930, 531, -226],
   )
   box(aux, 'Washer bottle', ivory, [-1311, 624, 440], [108, 149, 85], 25)
   cyl(aux, 'Washer cap', ochre, [-1311, 697, 442], [-1311, 712, 442], 23)
@@ -223,37 +213,84 @@ export function services(c) {
     [-1252, 610, 442],
     [-1097, 601, 488],
     [-863, 798, 542],
-    [-880, 904, 286],
-    [-882, 904, -289],
+    [-863, 832, 472],
+    [-841, 881, 473],
+    [-841, 894, 473],
   )
   cyl(aux, 'Disc horn', graphite, [-1472, 466, -315], [-1498, 466, -315], 43)
   const relay = [-863, 782, 215]
   box(wire, 'Main fuse box', black, relay, [82, 59, 138], 7)
-  for (let i = 0; i < 6; i++) box(wire, 'Fuse', i % 2 ? ochre : red, [-866, 813, 175 + 16 * i], [19, 9, 9], 1)
   const line = (n, r, ...pts) => {
     hose(wire, n, seal, r, ...pts)
     box(wire, n + ' connector', graphite, pts.at(-1), [19, 14, 22], 3)
   }
-  line('Battery positive', 7, [-1120, 790, 289], [-967, 805, 231], relay)
-  line('Starter feed', 7, relay, [-937, 598, 256], [-1215, 562, 165], [-1284, 526, 119])
-  line('Alternator lead', 6, [-1284, 526, 119], [-1356, 515, -152], [-1283, 441, -192])
-  line('Fan feed', 5, relay, [-1219, 588, 246], [-1315, 501, 213])
-  line('Washer feed', 4, relay, [-1042, 651, 211], [-1252, 609, 438])
-  line('Wiper feed', 5, relay, [-855, 815, -20], [-884, 800, -217])
-  line('Horn lead', 4, relay, [-1280, 547, 308], [-1430, 397, -136], [-1478, 466, -315])
-  line('Cluster harness', 10, relay, [-781, 764, 55], [-566, 788, -288], [-442, 847, -337])
+  line(
+    'Alternator lead',
+    6,
+    [-1284, 526, 119],
+    [-1308, 530, 88],
+    [-1321, 522, 47],
+    [-1322, 491, 19],
+    [-1318, 421, 25],
+    [-1346, 360, -51],
+    [-1362, 345, -135],
+    [-1370, 386, -171],
+    [-1327, 454, -184],
+  )
+  line(
+    'Fan feed',
+    5,
+    relay,
+    [-924, 627, 200],
+    [-1018, 588, 215],
+    [-1226, 576, 204],
+    [-1303, 511, 209],
+    [-1329, 509, 208],
+  )
+  line(
+    'Washer feed',
+    4,
+    relay,
+    [-928, 640, 215],
+    [-1169, 579, 203],
+    [-1225, 613, 240],
+    [-1243, 657, 273],
+    [-1243, 672, 355],
+    [-1252, 686, 428],
+  )
+  line('Wiper feed', 5, relay, [-852, 794, 23], [-849, 784, -144], [-875, 781, -181])
+  line(
+    'Horn lead',
+    4,
+    [-1226, 576, 204],
+    [-1241, 537, 171],
+    [-1312, 362, 180],
+    [-1387, 337, 65],
+    [-1383, 345, -168],
+    [-1373, 380, -264],
+    [-1432, 423, -299],
+    [-1478, 466, -315],
+  )
+  line('Cluster harness', 10, relay, [-799, 722, 76], [-566, 788, -288], [-442, 847, -337])
   line('Cabin feed', 8, [-566, 788, -288], [-547, 647, -371], [-490, 601, -496])
-  line('Engine loom', 10, relay, [-859, 652, 120], [-985, 763, 36], [-990, 761, -242])
-  for (let i = -1; i <= 1; i++)
-    line(
-      'Injector pigtail',
-      4,
-      [-988, 763, -109 + 94 * i],
-      [-960, 759, -109 + 94 * i],
-      [-980, 746, -109 + 94 * i],
-    )
   for (let s of [-1, 1]) {
-    line('Headlight branch', 7, relay, [-841, 719, 513 * s], [-1266, 688, 528 * s], [-1440, 611, 493 * s])
+    line(
+      'Headlight branch',
+      7,
+      relay,
+      ...(s < 0
+        ? [
+            [-845, 817, 22],
+            [-845, 824, -288],
+            [-833, 823, -354],
+          ]
+        : [[-849, 777, 289]]),
+      [-827, 787, 429 * s],
+      [-824, 718, 541 * s],
+      [-951, 693, 564 * s],
+      [-1266, 688, 528 * s],
+      [-1440, 611, 493 * s],
+    )
     line('Indicator spur', 4, [-1440, 611, 493 * s], [-1438, 488, 484 * s], [-1552, 385, 499 * s])
     line(
       'Rear combination loom',
@@ -267,4 +304,234 @@ export function services(c) {
       [1510, 664, 549 * s],
     )
   }
+  finishMotor(c, { aux, wire, hyd, ac, ex, fuel, relay, zinc, red, ochre })
+}
+
+// Two pressed shells and a trapped weld flange fit around the rear bench
+// crossmember, exhaust sweep and forward pivot of the trailing arm.
+function fitTank(c, fuel, zinc, hose) {
+  const { T, V, grid, box, cyl, graphite, steel, satin, seal, rub } = c
+  const ease = (t) => {
+    const u = Math.max(0, Math.min(1, t))
+    return u * u * (3 - 2 * u)
+  }
+  const { sin, cos, PI } = Math
+  const cx = 859,
+    X = 280,
+    Z = 466
+  const shape = (p) => {
+    const neg = ease((p.x - 741) / 178),
+      pos = ease((p.x - 763) / 97)
+    p.z *= p.z < 0 ? 0.654 + 0.338 * neg : 0.794 + 0.206 * pos
+    const bead = 1 - ease((Math.abs(Math.abs(p.z) - 59) - 7) / 17)
+    p.y +=
+      4.6 * bead * (1 - ease((p.y - 194) / 14)) * ease((p.x - 804) / 18) * (1 - ease((p.x - 945) / 19))
+    if (p.y > 269) p.y -= 61 * (1 - ease((p.x - 813) / 51)) * ((p.y - 269) / 79)
+    if (p.y < 269) p.y += 57 * (1 - ease((p.x - 748) / 45)) * ((269 - p.y) / 75)
+  }
+  const press = (name, m, center, dims, r, rows, round = 4) => {
+    const part = box(fuel, name, m, center, dims, r)
+    form(part, dims, r, rows, shape, round)
+  }
+  press('Pressed petrol tank', graphite, [cx, 232, 0], [X, 76, Z], 18, [29, 3, 35])
+  press('Tank upper pressing', graphite, [cx, 308, 0], [X, 80, Z], 22, [31, 6, 15])
+  // Draw the flange with the same generous plan radii as the shells,
+  // then coin it to thickness. It cannot use the tiny 2 mm edge radius
+  // as its plan radius without leaving sharp ears at all four corners.
+  const rim = box(fuel, 'Seam weld rim', satin, [cx, 269, 0], [X + 12, 4, Z + 12], 1.7)
+  form(
+    rim,
+    [X + 12, 60, Z + 12],
+    26,
+    [26, 1, 11],
+    (p) => {
+      p.y = 269 + (p.y - 269) / 15
+      shape(p)
+    },
+    6,
+  )
+  for (let s of [-1, 1]) {
+    const z = s * 122
+    const curve = new T.CatmullRomCurve3(
+      [
+        [720, 241, z],
+        [720, 245, z],
+        [735, 247, z],
+        [749, 245, z],
+        [763, 230, z],
+        [777, 203, z],
+        [792, 194, z],
+        [812, 192, z],
+        [965, 192, z],
+        [986, 193, z],
+        [1000, 206, z],
+        [1004, 234, z],
+        [1010, 283, z],
+        [1017, 312, z],
+        [1030, 356, z],
+        [1045, 388, z],
+        [1053.5, 411, z],
+        [1062, 426, z],
+        [1070, 430, z],
+        [1082, 430, z],
+      ].map(V),
+    )
+    const strap = grid(
+      fuel,
+      'Tank strap',
+      satin,
+      3,
+      90,
+      (u, v) => {
+        const p = curve.getPoint(v)
+        p.z += 22 * (u - 0.5)
+        return p.toArray()
+      },
+      [0, -1, 0],
+    )
+    strap.geometry.userData.mm = 3.1
+    box(fuel, 'Tank insulator', rub, [884, 194.4, z], [182, 3.5, 24], 1.6)
+    cyl(fuel, 'Tank stay bolt', steel, [731, 239, z], [731, 252, z], 6, 6)
+    cyl(fuel, 'Tank stay bolt', steel, [1072, 426, z], [1072, 437, z], 6, 6)
+  }
+  cyl(fuel, 'Sender seal', rub, [907, 346, 0], [907, 350, 0], 45, 36)
+  cyl(fuel, 'Sender module', satin, [907, 349, 0], [907, 355, 0], 44, 36)
+  cyl(fuel, 'Sender cover', graphite, [907, 354, 0], [907, 362, 0], 31, 32, 28)
+  for (let i = 0; i < 6; i++) {
+    const x = 907 + 38 * cos((i * PI) / 3),
+      z = 38 * sin((i * PI) / 3)
+    cyl(fuel, 'Sender bolt', steel, [x, 353, z], [x, 358, z], 4.25, 6)
+  }
+  box(fuel, 'Sender socket', rub, [905, 363, 0], [29, 9, 18], 2)
+  box(fuel, 'Tank outlet plate', satin, [718, 271, 92], [9, 28, 45], 4)
+  for (let z of [75.5, 108.5]) {
+    cyl(fuel, 'Tank outlet washer', graphite, [712.2, 278, z], [714, 278, z], 3.9, 16)
+    cyl(fuel, 'Tank outlet screw', steel, [710.4, 278, z], [712.7, 278, z], 3.1, 6)
+  }
+  for (let d of [0, 14])
+    cyl(fuel, 'Tank banjo union', zinc, [704, 271, 85 + d], [716, 271, 85 + d], 6.5, 6)
+  // The rear crossmember has a local wheel-side pressing over the
+  // filler passage. It keeps the lower face clear of the rising rear beam.
+  const cross = c.car.getObjectByName('Rear deck reinforcement')
+  form(cross, [66, 46, 746], 8, [3, 2, 154], (p) => {
+    const h = 1 - ease((Math.abs(p.z - 281) - 19) / 13)
+    const eye = ease((p.z - 296) / 23) * ease((p.x - 1088) / 23)
+    p.y += h * (19 + (20 * (477 - p.y)) / 46) + ((1 - h) * eye * 18 * (477 - p.y)) / 46
+  })
+  const line = hose(
+    fuel,
+    'Filler hose',
+    rub,
+    16,
+    [972, 328, 192],
+    [1001, 347, 219],
+    [1021, 371, 259],
+    [1038, 407, 276],
+    [1051, 434, 281],
+    [1069, 446, 281],
+    [1115, 446, 281],
+    [1152, 443, 278],
+    [1202, 422, 261],
+    [1231, 464, 244],
+    [1242, 497, 265],
+    [1251, 515, 281],
+    [1264, 530, 309],
+  ).geometry.parameters.path
+  const collar = (name, metal, t, a, b, r, r2 = r) => {
+    const p = line.getPoint(t),
+      d = line.getTangent(t)
+    cyl(
+      fuel,
+      name,
+      metal,
+      p.clone().addScaledVector(d, a).toArray(),
+      p.clone().addScaledVector(d, b).toArray(),
+      r,
+      28,
+      r2,
+    )
+  }
+  collar('Filler sleeve spigot', satin, 0.047, -11, 11, 23, 17.1)
+  collar('Filler sleeve clamp', steel, 0.105, -4.5, 4.5, 17.3)
+  collar('Filler sleeve clamp', steel, 0.744, -4.5, 4.5, 17.3)
+  // The hose passes through the luggage floor to the existing upper tube.
+  collar('Filler sleeve boot', seal, 0.831, -12, 5, 18, 23)
+  collar('Filler sleeve bead', rub, 0.831, 3, 6, 24)
+
+  const pipes = []
+  for (let d of [0, 14]) {
+    const route = [
+      [718, 271, 85 + d],
+      [692, 269, 85 + d],
+      [681, 269, 85 + d],
+      [665, 268, 85 + d],
+      [630, 253, 85 + d],
+      [601, 227, 90 + d],
+      [561, 211, 133 + d],
+      [426, 222, 188 + d],
+      [350, 196, 194 + d],
+      [317, 184, 194 + d],
+      [268, 184, 194 + d],
+      [198, 221, 194 + d],
+      [112, 227, 194 + d],
+      [-308, 227, 194 + 2 * d],
+      [-406, 227, 194 + 2 * d],
+      [-525, 227, 194 + 2 * d],
+      [-586, 226, 194 + 2 * d],
+      [-658, 185, 194 + 2 * d],
+      [-693, 184, 194 + 2 * d],
+      [-736, 195, 194 + 2 * d],
+      [-789, 291, 195 + 2 * d],
+      [-850, 484, 189 + d],
+      [-885, 570, 155 + d],
+      [-976, 589, 85 + d],
+      [-1026 + d, 640, 93 + d],
+      [-1031 + d, 695, 76 + d],
+    ]
+    const line = new T.CatmullRomCurve3(route.map(V))
+    pipes.push(line)
+    c.add(fuel, d ? 'Fuel return' : 'Supply pipe', new T.TubeGeometry(line, 298, 4, 12, false), zinc)
+  }
+  // Retain the pair just underneath each floor cross tie. Interpolate
+  // the actual points on the tubes rather than assuming a flat road bed.
+  for (const x of [-690, 294]) {
+    const row = pipes.map((pipe) => {
+      let lo = 0,
+        hi = 1
+      for (let k = 0; k < 16; k++) {
+        const t = (lo + hi) * 0.5
+        if (pipe.getPoint(t).x > x) lo = t
+        else hi = t
+      }
+      const p = pipe.getPoint(lo),
+        dir = pipe.getTangent(lo)
+      cyl(
+        fuel,
+        'Fuel pipe saddle',
+        rub,
+        p.clone().addScaledVector(dir, -5).toArray(),
+        p.clone().addScaledVector(dir, 5).toArray(),
+        6,
+        16,
+      )
+      return p
+    })
+    box(
+      fuel,
+      'Fuel line clip',
+      graphite,
+      [x, 192, (row[0].z + row[1].z) * 0.5],
+      [11, 8, row[1].z - row[0].z + 19],
+      2,
+    )
+    cyl(fuel, 'Fuel line clip stud', steel, [x, 194, row[0].z - 6], [x, 201, row[0].z - 6], 3.8, 6)
+  }
+  cyl(fuel, 'In-line filter', steel, [-525, 227, 194], [-406, 227, 194], 19)
+  // Cradle the filter from the floor pan without fouling the return pipe.
+  cyl(fuel, 'Fuel filter band', graphite, [-477, 227, 194], [-461, 227, 194], 20)
+  box(fuel, 'Fuel filter seat', graphite, [-469, 250, 191], [15, 13, 18], 2)
+  box(fuel, 'Fuel filter mounting ear', satin, [-469, 254, 178], [19, 4.5, 42], 1.9)
+  cyl(fuel, 'Fuel filter screw', steel, [-469, 248, 166], [-469, 258, 166], 5, 6)
+  for (let x of [-524, -407])
+    cyl(fuel, 'Fuel filter lip', satin, [x - 1.6, 227, 194], [x + 1.6, 227, 194], 20)
 }

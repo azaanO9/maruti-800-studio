@@ -1,0 +1,13 @@
+{
+  "size": 8192,
+  "padding": 8,
+  "charts": 605,
+  "objects": 155,
+  "vertices": 1354770,
+  "triangles": 2494120,
+  "collapsed": 0,
+  "smallest": 0.0032997429370880127,
+  "pixelsPerMM": 1.935,
+  "utilisation": 0.773,
+  "triangleCoverage": 0.748787684349375
+}

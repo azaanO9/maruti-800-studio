@@ -1,3 +1,4 @@
+import { turned } from './wheel-finish.mjs'
 import { renderPoint } from './datums.mjs'
 // Body coordinates, mm. Mounts and sections are inferred from the available
 // package volume, not factory repair dimensions or a validated crash model.
@@ -160,14 +161,41 @@ export function buildChassis(ctx) {
   function sleeve(g, a, b, name, m, r, t, u, r2 = r) {
     return cyl(g, name, m, mix(a, b, t), mix(a, b, u), r, 28, r2)
   }
+  // Revolve an annular steel or elastomer section along an existing link.
+  // The axial coordinate is a fraction of the link's unloaded length.
+  function journal(g, a, b, name, m, section, n = 32) {
+    const axis = V(b).sub(V(a))
+    const x = V(abs(axis.z / axis.length()) > 0.92 ? [0, 1, 0] : [0, 0, 1])
+      .cross(axis)
+      .normalize()
+    const z = axis.clone().cross(x).normalize()
+    const at = (t, r, h) =>
+      V(a)
+        .addScaledVector(axis, h)
+        .addScaledVector(x, r * cos(t))
+        .addScaledVector(z, r * sin(t))
+        .toArray()
+    return ctx.add(g, name, turned(section, n, at), m)
+  }
   function boot(g, a, b, t, u, r, n) {
+    const section = [
+      [r * 0.714, t],
+      [r * 0.818, t],
+    ]
     for (let k = 0; k < n; k++) {
       const at = (f) => t + ((u - t) * (k + f)) / n
-      sleeve(g, a, b, 'Bellows outer', rubber, r * 0.8, at(0), at(0.46), r)
-      sleeve(g, a, b, 'Bellows inner', rubber, r, at(0.46), at(1), r * 0.8)
+      section.push(
+        [0.804 * r, at(0.12)],
+        [0.971 * r, at(0.37)],
+        [r, at(0.48)],
+        [0.971 * r, at(0.6)],
+        [0.796 * r, at(0.91)],
+      )
     }
+    section.push([r * 0.802, u], [r * 0.714, u])
+    journal(g, a, b, 'Bellows outer', rubber, section, 22)
   }
-  function spring(g, a, b, lo, hi, r, turns) {
+  function spring(g, a, b, lo, hi, r, turns, taper = 0.46) {
     const axis = V(b).sub(V(a)).normalize(),
       x = V([0, 0, 1]).cross(axis).normalize(),
       z = x.clone().cross(axis)
@@ -175,9 +203,11 @@ export function buildChassis(ctx) {
       g,
       'Helical spring',
       wire,
-      seq(212, (t) => {
+      seq(Math.round(turns * 40), (t) => {
         const angle = turns * t * tau
-        const travel = t - (0.43 * sin(t * tau)) / tau
+        // Ease the end turns onto the seats, keeping a progressive pitch.
+        const up = t - (taper * sin(t * tau)) / tau
+        const travel = t < 0.5 ? up * smooth(t / 0.033) : 1 - (1 - up) * smooth((1 - t) / 0.033)
         const radius = r * (1 - 0.075 * Math.pow(Math.abs(2 * t - 1), 8))
         return V(mix(a, b, lo + (hi - lo) * travel))
           .addScaledVector(x, radius * cos(angle))
@@ -188,8 +218,53 @@ export function buildChassis(ctx) {
     )
     for (let k of [lo, hi]) {
       const dir = k === lo ? -1 : 1
-      sleeve(g, a, b, 'Isolator', rubber, r + 4, k + dir * 0.013, k + dir * 0.029)
-      sleeve(g, a, b, 'Dished seat', forged, r + 9, k + dir * 0.028, k + dir * 0.061, r - 5)
+      const length = V(b).distanceTo(V(a))
+      const section = (points) => points.map(([rad, depth]) => [rad, k + (dir * depth) / length])
+      journal(
+        g,
+        a,
+        b,
+        'Isolator',
+        rubber,
+        section([
+          [r - 13, 3],
+          [r - 10.5, 2.5],
+          [r - 9, 3.6],
+          [r - 7.2, 5.4],
+          [r - 3, 5.8],
+          [r, 4.9],
+          [r + 2.5, 2.85],
+          [r + 4.9, 3.2],
+          [r + 5, 7.6],
+          [r + 2.4, 10.1],
+          [r - 12.4, 10.1],
+        ]),
+        40,
+      )
+      journal(
+        g,
+        a,
+        b,
+        'Dished seat',
+        forged,
+        section([
+          [23, 9],
+          [r - 12, 8.9],
+          [r - 4, 9],
+          [r + 2.8, 9.4],
+          [r + 4.8, 6.8],
+          [r + 5.8, 4],
+          [r + 7.3, 3.8],
+          [r + 8.6, 5],
+          [r + 8.5, 8],
+          [r + 7.6, 10.4],
+          [r + 4.4, 12.5],
+          [r - 12, 15.4],
+          [26, 17],
+          [23, 17],
+        ]),
+        48,
+      )
     }
   }
   for (let i = 0; i < 4; i++) {
@@ -208,19 +283,38 @@ export function buildChassis(ctx) {
         cyl(spindle, 'Hub bearing dust seal', rubber, p(0, 260, z + 9), p(0, 260, z + 12), 43)
       }
     if (front) cyl(spindle, 'Knuckle', forged, p(0, 204, 477), p(0, 304, 477), 24, 24, 31)
-    const bottom = front ? p(0, 275, 467) : p(85, 246, 386)
+    // Locate the strut on the upper pinch boss. Starting its axis in the
+    // hub made the inboard tyre sweep through the spring at steering lock.
+    const bottom = front ? p(13, 330, 442) : p(85, 246, 386)
     const [cx, cy] = renderPoint('C')
     const top = front ? [cx, cy - 2, s * 450] : p(105, 510, 379)
     const unit = link(id + ' damper tube', bottom, top, i, -1, 'a')
     const piston = link(id + ' piston', bottom, top, i, -1, 'b')
     const pack = link(id + ' strut', bottom, top, i)
     const tube = (n, m, r, t, u, r2) => sleeve(unit, bottom, top, n, m, r, t, u, r2)
-    tube('Damper body', forged, front ? 25 : 20, -0.02, 0.52)
-    tube('Guide collar', satin, front ? 26 : 21, 0.49, 0.535)
+    tube('Damper body', forged, front ? 25 : 20, -0.02, front ? 0.41 : 0.52)
+    tube('Guide collar', satin, front ? 26 : 21, front ? 0.397 : 0.49, front ? 0.436 : 0.535)
     sleeve(piston, bottom, top, 'Hard chromed rod', chrome, 11, 0.28, 0.994)
     sleeve(piston, bottom, top, 'Top bush', rubber, 31, 0.945, 1.013)
     sleeve(piston, bottom, top, 'Top hat', satin, front ? 57 : 35, 0.97, 0.994)
-    boot(pack, bottom, top, 0.54, 0.915, 20, 10)
+    const bootStart = front ? 0.644 : 0.535
+    boot(pack, bottom, top, bootStart, front ? 0.79 : 0.935, 20, front ? 5 : 10)
+    journal(
+      pack,
+      bottom,
+      top,
+      'Gaiter clamp',
+      satin,
+      [
+        [14, bootStart - 0.006],
+        [17, bootStart - 0.006],
+        [18, bootStart - 0.002],
+        [18, bootStart + 0.004],
+        [17, bootStart + 0.007],
+        [14, bootStart + 0.007],
+      ],
+      24,
+    )
     if (front) {
       for (let [n, r, t, u, m] of [
         ['Rebound cup', 39, 0.995, 1.014, forged],
@@ -230,21 +324,88 @@ export function buildChassis(ctx) {
         ['Upper bearing seal', 49, 0.953, 0.965, rubber],
         ['Thrust race', 44, 0.936, 0.953, satin],
         ['Seat isolator', 55, 0.915, 0.933, rubber],
-        ['Jounce stop', 25, 0.786, 0.91, zinc],
       ])
         sleeve(piston, bottom, top, n, m, r, t, u)
-      cyl(piston, 'Stem locknut', zinc, p(149, cy + 26, 450), p(149, cy + 37, 450), 13, 6)
-      spring(pack, bottom, top, 0.37, 0.904, 49, 6.25)
+      journal(piston, bottom, top, 'Jounce stop', rubber, [
+        [11, 0.783],
+        [19, 0.783],
+        [22, 0.79],
+        [23, 0.8],
+        [21, 0.808],
+        [17, 0.812],
+        [17, 0.818],
+        [22, 0.824],
+        [24, 0.832],
+        [24, 0.843],
+        [22, 0.851],
+        [18, 0.855],
+        [18, 0.861],
+        [24, 0.866],
+        [25, 0.874],
+        [25, 0.889],
+        [24, 0.898],
+        [21, 0.902],
+        [21, 0.908],
+        [11, 0.91],
+      ])
+      cyl(piston, 'Stem locknut', zinc, mix(bottom, top, 1.057), mix(bottom, top, 1.079), 13, 6)
+      // The spring pan clears the shoulder above the tyre. A telescoping
+      // sleeve bridges the moving guide to the load-bearing side of the pan.
+      journal(pack, bottom, top, 'Spring pan sleeve', forged, [
+        [12, 0.29],
+        [22, 0.29],
+        [22, 0.57],
+        [23.5, 0.593],
+        [24, 0.60],
+        [24, 0.631],
+        [21, 0.636],
+        [17, 0.644],
+        [12, 0.644],
+      ])
+      spring(pack, bottom, top, 0.64, 0.904, 45, 4.85, 0.24)
       box(unit, 'Pinch bracket', forged, p(13, 310, 480), [63, 81, 55], 7)
-      for (let y of [295, 328]) bolt(unit, p(13, y, 452), [0, 0, -s])
+      for (let y of [295, 328]) {
+        bolt(unit, p(13, y, 452), [0, 0, -s])
+        cyl(unit, 'Pinch boss', forged, p(13, y, 505), p(13, y, 511), 11.7, 18)
+        cyl(unit, 'Pinch washer', satin, p(13, y, 510), p(13, y, 513), 10.8, 18)
+        cyl(unit, 'Pinch nut', zinc, p(13, y, 513), p(13, y, 519), 8.8, 6)
+        cyl(unit, 'Pinch thread', steel, p(13, y, 518), p(13, y, 521), 4.8, 14)
+      }
       const a = p(13, 300, s === 1 ? 292 : 42),
         b = p(0, 260, 475)
       const shaft = link(id + ' drive shaft', a, b, -1, i)
-      sleeve(shaft, a, b, 'Half shaft', satin, 13, 0, 1)
+      sleeve(shaft, a, b, 'Half shaft', satin, 13, 0.014, 0.986)
       for (let d of [0, 1]) {
         const t = (d ? -1 : 1) * Math.min(0.26, 80 / V(a).distanceTo(V(b)))
         boot(shaft, a, b, d + t * 0.4, d + t * 1.4, 32, 5)
-        sleeve(shaft, a, b, 'CV housing', forged, 36, d, d + t * 0.42)
+        // Round the cast CV flange and bury the axle end in its register.
+        // Coplanar end caps previously flickered in the suspension view.
+        const profile = [
+          [0, -0.075],
+          [21, -0.075],
+          [23, -0.061],
+          [26, -0.035],
+          [32, -0.014],
+          [35, 0.018],
+          [36, 0.055],
+          [36, 0.11],
+          [35, 0.135],
+          [36, 0.18],
+          [36, 0.221],
+          [34, 0.292],
+          [29, 0.386],
+          [27, 0.425],
+          [0, 0.425],
+        ]
+        journal(
+          shaft,
+          a,
+          b,
+          'CV housing',
+          forged,
+          profile.map(([r, f]) => [r, d + t * f]),
+          32,
+        )
         for (const v of [0.4, 1.4]) sleeve(shaft, a, b, 'CV band', steel, 28, d + t * v, d + t * (v + 0.045))
       }
       const c = p(103, 294, 215),
@@ -263,7 +424,28 @@ export function buildChassis(ctx) {
       cyl(arm, 'Pivot bush', rubber, p(armOffset - 28, armY, 262), p(armOffset + 28, armY, 262), 24)
       bolt(arm, p(armOffset + 34, armY, 262), [1, 0, 0], 9)
       cyl(arm, 'Ball joint cup', satin, ball, p(0, 228, 477), 21)
-      cyl(arm, 'Lower joint dust seal', rubber, p(0, 228, 477), p(0, 246, 477), 20, 28, 12)
+      journal(
+        arm,
+        p(0, 228, 477),
+        p(0, 246, 477),
+        'Lower joint dust seal',
+        rubber,
+        [
+          [10, 0],
+          [19, 0],
+          [20, 0.09],
+          [20, 0.19],
+          [16, 0.28],
+          [18, 0.49],
+          [18, 0.58],
+          [15, 0.77],
+          [13, 0.88],
+          [12, 1],
+          [10, 1],
+        ],
+        24,
+      )
+      cyl(arm, 'Joint retaining spring', steel, p(0, 230, 477), p(0, 231.4, 477), 20.6, 24)
       cyl(spindle, 'Taper pin', steel, p(0, 216, 477), p(0, 264, 477), 10)
       cyl(spindle, 'Outer tie ball', satin, p(91, 247, 478), p(91, 276, 478), 16)
       const lower = p(14, 216, 412),
@@ -310,6 +492,26 @@ export function buildChassis(ctx) {
         cyl(g, 'Pivot nut', zinc, at(456), at(466), 11, 6)
         cyl(g, 'Tab washer', satin, at(453), at(456), 15)
         cyl(g, 'Pivot hex', satin, at(364), at(375), 11, 6)
+        cyl(g, 'Eye tab washer', satin, at(375), at(377), 14.8, 20)
+        for (const z of [380, 448]) {
+          journal(
+            g,
+            at(z - 3),
+            at(z + 3),
+            'Trailing bush lip',
+            rubber,
+            [
+              [11.2, 0],
+              [17, 0.1],
+              [20, 0.34],
+              [22.7, 0.59],
+              [22.7, 0.84],
+              [21, 1],
+              [11.2, 1],
+            ],
+            22,
+          )
+        }
         if (dx === -331) continue
         for (let z of [376, 452]) {
           cyl(spindle, 'Axle fork ear', forged, p(dx, y, z), p(-16, 257, z), 17, 24, 21)
@@ -322,9 +524,43 @@ export function buildChassis(ctx) {
       cyl(spindle, 'Shock bushing', rubber, p(85, 246, 359), p(85, 246, 412), 14)
       cyl(spindle, 'Damper lock nut', zinc, p(85, 246, 417), p(85, 246, 427), 11, 6)
       for (let z of [355, 415]) cyl(spindle, 'Shock mounting lug', forged, p(0, 256, z), p(85, 246, z), 14)
-      cyl(frame, 'Rear bump stop', rubber, p(-27, 507, 448), p(-27, 426, 448), 26, 32, 19)
-      for (let y of [441, 459, 477])
-        cyl(frame, 'Bump buffer rib', rubber, p(-27, y, 448), p(-27, y + 9, 448), 26, 32, 23)
+      journal(
+        frame,
+        p(-27, 426, 448),
+        p(-27, 507, 448),
+        'Rear bump stop',
+        rubber,
+        [
+          [0, 0],
+          [15, 0],
+          [18, 0.018],
+          [20, 0.055],
+          [20, 0.145],
+          [19, 0.17],
+          [22, 0.19],
+          [24, 0.213],
+          [24, 0.26],
+          [21, 0.305],
+          [19, 0.324],
+          [19, 0.364],
+          [24, 0.39],
+          [25, 0.42],
+          [25, 0.482],
+          [21, 0.513],
+          [19, 0.54],
+          [19, 0.58],
+          [24, 0.616],
+          [26, 0.65],
+          [26, 0.712],
+          [23, 0.754],
+          [22, 0.804],
+          [23, 0.91],
+          [26, 0.95],
+          [26, 1],
+          [0, 1],
+        ],
+        32,
+      )
       cyl(spindle, 'Coil dish pedestal', forged, p(-27, 256, 448), p(-27, 270, 448), 49, 48, 59)
       cyl(spindle, 'Socket to beam', forged, p(-27, 254, 448), hub, 26)
       const hubRing = (n, m, z1, z2, r, t) => {

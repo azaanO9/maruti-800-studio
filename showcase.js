@@ -125,6 +125,7 @@ export function mountShowcase({ c, size, draw }) {
     button.onmouseenter = () => zone.classList.add('hovering')
     button.onmouseleave = () => zone.classList.remove('hovering')
   }
+  doors.push($('fuelFlap'))
   function sync() {
     const idx = buttons.findIndex((b) => b.classList.contains('on')),
       sel = $('component'),
@@ -149,7 +150,7 @@ export function mountShowcase({ c, size, draw }) {
       input.style.setProperty('--value', 100 * ratio + '%')
     }
     for (const b of document.querySelectorAll(
-      '#parts button,#modes button,#views button,#light button,#windows,#lamps,#strips,#finish,#nav button,#rails,#beams',
+      '#parts button,#modes button,#views button,#light button,#windows,#fuelFlap,#lamps,#strips,#finish,#nav button,#rails,#beams',
     ))
       b.setAttribute('aria-pressed', b.classList.contains('on'))
   }

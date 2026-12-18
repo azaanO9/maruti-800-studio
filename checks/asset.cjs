@@ -15,17 +15,27 @@ const validator = require('gltf-validator')
     issues.messages.filter((x) => x.severity < 2).slice(0, 3),
   )
   assert.equal(issues.numErrors + issues.numWarnings, 0)
-  assert.equal(info.animationCount, 7)
+  assert.equal(info.animationCount, 8)
+  assert.deepEqual(gltf.animations.map(x => x.name), [
+    'Front L', 'Front R', 'Rear L', 'Rear R', 'Bonnet', 'Tailgate', 'Fuel flap', 'Turn left'
+  ])
   let names = gltf.nodes.filter((n) => n.mesh !== undefined).map((n) => n.name)
   assert.equal(new Set(names).size, names.length)
   const groups = gltf.nodes[gltf.scenes[gltf.scene].nodes[0]].children.map((i) => gltf.nodes[i].name)
   assert.equal(groups.length, 16)
   for (let clip of gltf.animations) {
-    for (let ch of clip.channels) assert.equal(ch.target.path, 'rotation')
+    const moves = clip.channels.filter(ch=>ch.target.path==='translation')
+    const shifts = moves.map(ch=>gltf.nodes[ch.target.node].name.replaceAll('_',' ')).sort()
+    assert.deepEqual(shifts,clip.name==='Bonnet'?['Bonnet stay']:
+      clip.name==='Tailgate'?['Hatch stay barrel L','Hatch stay barrel R']:[])
+    const rotations = clip.channels.filter(ch=>ch.target.path==='rotation')
+    assert.equal(rotations.length,clip.name==='Bonnet'?2:clip.name==='Tailgate'?5:clip.name==='Turn left'?3:1)
+    assert.equal(rotations.length+moves.length,clip.channels.length)
   }
   const input = readline.createInterface({ input: fs.createReadStream('Type3.obj'), crlfDelay: Infinity })
   let V = 0,
     N = 0,
+    UV = 0,
     Q = 0,
     T = 0,
     count = 0,
@@ -48,6 +58,11 @@ const validator = require('gltf-validator')
       V++
     }
     if (line.startsWith('vn ')) N++
+    if (line.startsWith('vt ')) {
+      const uv=line.slice(3).split(' ').map(Number)
+      assert(uv.length===2 && uv.every(Number.isFinite))
+      UV++
+    }
     if (line.startsWith('o ')) count++
     if (line.startsWith('usemtl ')) assert(materials.has(line.slice(7)))
     if (!line.startsWith('f ')) continue
@@ -55,8 +70,8 @@ const validator = require('gltf-validator')
       .slice(2)
       .split(' ')
       .map((pair) => {
-        let [v, n] = pair.split('//').map(Number)
-        assert(v > 0 && v <= V && n > 0 && n <= N)
+        const [v, u, n] = pair.split('/').map(Number)
+        assert(v > 0 && v <= V && u > 0 && u <= UV && n > 0 && n <= N)
         return v
       })
     assert.equal(new Set(indices).size, indices.length)
@@ -82,6 +97,7 @@ const validator = require('gltf-validator')
       materials: materials.size,
       positions: V,
       normals: N,
+      textureCoordinates: UV,
       quads: Q,
       triangles: T,
       quadPercent: +((100 * Q) / (Q + T)).toFixed(2),

@@ -5,7 +5,7 @@ const start = original.lastIndexOf('<script>'), end = original.lastIndexOf('</sc
 if (start < 0 || end < start) throw Error('Rebuild Studio.html before preparing Pages')
 fs.mkdirSync('docs', {recursive:true})
 fs.writeFileSync('docs/.nojekyll','')
-fs.writeFileSync('docs/studio05.js', original.slice(start+8,end))
+fs.writeFileSync('docs/studio06.js', original.slice(start+8,end))
 const html = original.slice(0,start)
  .replace(/<title>.*?<\/title>/, `<title>Maruti Suzuki 800 · Interactive 3D Studio</title>
 <meta name="description" content="Explore the Maruti 800 Type 3 in 3D. Open the doors, separate the parts, inspect the F8D and drive on the test track.">
@@ -28,7 +28,7 @@ body.hide #film{display:none}
 @media(max-width:800px){#film{height:30px;width:30px}body:not(.hide) #nav{position:static;transform:none}}
 @media(max-width:365px){#actions{gap:2px}#actions #hide{display:none}body.hide #actions #hide{display:flex}}
 </style><body>`)
- .replace('<div>Building the vehicle</div><i></i>',`<div id="status">Loading the 3D studio</div><i></i><div><a href="trailer/">Watch trailer</a> · <a href="https://github.com/azaanO9/maruti-800-studio/releases/latest/download/Maruti800-Studio05.zip">Download ZIP</a></div>`)
+ .replace('<div>Building the vehicle</div><i></i>',`<div id="status">Loading the 3D studio</div><i></i><div><a href="trailer/">Watch trailer</a> · <a href="https://github.com/azaanO9/maruti-800-studio/releases/download/v0.6.0/Maruti800-Studio06.zip">Download ZIP</a></div>`)
 fs.writeFileSync('docs/index.html',html+`
 <script>
 function unavailable(text) {
@@ -41,9 +41,8 @@ window.addEventListener('error',function(e) {
  if (!window.ready && e.message) unavailable('The 3D studio could not start. Try a browser with WebGL 2 and hardware acceleration enabled.')
 })
 const script = document.createElement('script')
-script.src='studio05.js?v=${version}'
+script.src='studio06.js?v=${version}'
 script.onerror=()=>unavailable('Download interrupted. Refresh to try again.')
 script.onload=()=>{ if(!window.ready && !document.querySelector('#load i').hidden)document.querySelector('#status').textContent='Building the vehicle' }
 document.body.appendChild(script)
 </script></body></html>`)
-

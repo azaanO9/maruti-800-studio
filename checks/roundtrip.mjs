@@ -24,12 +24,39 @@ const motions = []
 for (const clip of animations) {
   const action = mixer.clipAction(clip).play()
   mixer.setTime(0)
-  const joints = clip.tracks.map((track) => scene.getObjectByName(track.name.split('.')[0]))
+  const joints = clip.tracks.filter(t=>t.name.endsWith('.quaternion'))
+    .map((track) => scene.getObjectByName(track.name.split('.')[0]))
   assert(joints.every(Boolean))
   const neutral = joints.map((j) => j.quaternion.clone())
   mixer.setTime(1.4)
   let travel = joints.map((joint, i) => +((joint.quaternion.angleTo(neutral[i]) * 180) / Math.PI).toFixed(2))
   assert(travel.every((degrees) => degrees > 10))
+  if(clip.name==='Bonnet'||clip.name==='Tailgate') {
+    const spec=JSON.parse(fs.readFileSync('Type3-Assembly.json'))
+    const rest=name=>new Vector3(...spec.pivots[name].at)
+    const get=name=>scene.getObjectByName(name.replaceAll(' ','_'))
+    const at=name=>get(name).getWorldPosition(new Vector3())
+    const stem=clip.name
+    const keys=stem==='Bonnet'?['Bonnet stay']:['Hatch stay barrel L','Hatch stay barrel R']
+    let worst=0
+    for(let n=0;n<=120;n++) {
+      mixer.setTime(1.05*n/120)
+      for(const key of keys) {
+        const goal=rest(key).sub(rest(stem)).applyQuaternion(get(stem).quaternion).add(at(stem))
+        worst=Math.max(worst,at(key).distanceTo(goal)*1000)
+        if(stem==='Tailgate'){
+          const rod=key.replace('barrel','rod')
+          const aligned=rest(key).sub(rest(rod)).normalize().applyQuaternion(get(rod).quaternion)
+          const shaft=at(key).sub(at(rod))
+          assert(shaft.angleTo(aligned)<.001)
+          assert(get(rod).quaternion.angleTo(get(key).quaternion)<.001)
+          assert(shaft.length()>.329 && shaft.length()<.523)
+        }
+      }
+    }
+    assert(worst<.025,'Detached support '+worst+' mm')
+    console.log(stem,'maximum socket drift',worst,'mm')
+  }
   mixer.setTime(3.4)
   assert(joints.every((j, i) => j.quaternion.angleTo(neutral[i]) < 0.001))
   motions.push({ clip: clip.name, travelDegrees: travel })

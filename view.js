@@ -3,13 +3,15 @@ import { survey } from './survey.js'
 import { mountShowcase } from './showcase.js'
 import { catalog, paired, matches, explosion } from './parts.js'
 import { rearViews } from './mirrors.js'
-import { surfaceFinish } from './finish.js'
+import { surfaceFinish, reflectorFinish, combinationFinish } from './finish.js'
 import { plan, elevations, setupPlan, dimensions, probePoint } from './dimensions.js'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { section } from './cutaway.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { car, joints as J, paint, lamp, signal, optical } from './model.mjs'
+import { poseHatchStays } from './hatch-stays.mjs'
+import { poseBonnetStay } from './bonnet.mjs'
 import { batches3D as meshes, beamView, deform, installCrashSkin, runningGear } from './assemble.js'
 import { createAudio } from './audio.js'
 import { createDamage } from './damage.js'
@@ -40,6 +42,8 @@ const env = space(sc, r),
 sc.add(rig)
 rig.add(car, beams)
 surfaceFinish(meshes)
+reflectorFinish(meshes, optical)
+combinationFinish(meshes)
 installCrashSkin()
 const mirrors = rearViews(r, sc, rig, meshes)
 beams.visible = false
@@ -64,40 +68,11 @@ const views = {
   Nose: [-2.79, 0.82, 0.154, -1.45, 0.61, 0, 46],
   Sidecam: [0, 1.14, 6.61, 0, 0.74, 0, 44],
 }
-// Articulated bonnet stay and tailgate struts in the showroom
 let selected = '',
   frameOnly = false
-const supports = []
-for (let [name, a, b] of [
-  ['Bonnet', [-1429, 681, -492], [-1470, 731, -490]],
-  ['Tailgate', [1413, 985, 545], [1321, 1134, 539]],
-  ['Tailgate', [1413, 985, -545], [1321, 1134, -539]],
-]) {
-  let mount = new T.Vector3(...a),
-    pin = new T.Vector3(...b).sub(J[name].position)
-  let rod = new T.Mesh(
-    new T.CylinderGeometry(4, 4, 1, 18),
-    new T.MeshStandardMaterial({ color: 0xbbbdbe, metalness: 0.81, roughness: 0.3 }),
-  )
-  let sleeve = new T.Mesh(
-    new T.CylinderGeometry(9, 9, 1, 20),
-    new T.MeshStandardMaterial({ color: 0x212528 }),
-  )
-  car.add(rod, sleeve)
-  supports.push(() => {
-    let hinge = J[name],
-      p = pin.clone().applyQuaternion(hinge.quaternion).add(hinge.position)
-    let dir = p.clone().sub(mount),
-      length = dir.length()
-    rod.visible = !selected && !driving && Math.abs(hinge.rotation.z) > 0.14
-    sleeve.visible = rod.visible && name == 'Tailgate'
-    rod.position.copy(mount).lerp(p, 0.5)
-    rod.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir.normalize())
-    rod.scale.y = length
-    sleeve.position.copy(mount).addScaledVector(dir, 92)
-    sleeve.quaternion.copy(rod.quaternion)
-    sleeve.scale.y = 184
-  })
+function poseLids() {
+  poseBonnetStay(J)
+  poseHatchStays(J)
 }
 let dirty = true,
   driving = false,
@@ -117,7 +92,12 @@ const keys = new Set(),
     'Drag to orbit   ·   Right drag to pan   ·   Scroll to zoom   ·   Double-click to focus   ·   H to hide controls'
 $('hint').innerText = hint
 function size() {
-  r.setPixelRatio(Math.min(devicePixelRatio, driving ? 1 : 1.45))
+  // Preserve sub-pixel highlights and thin gaps on standard displays.
+  // Bound supersampling for high-DPI screens and keep the track at 1x.
+  const budget = navigator.deviceMemory <= 4 || innerWidth < 800 ? 1800000 : 3700000
+  const scale = Math.max(1, Math.sqrt(budget/(innerWidth*innerHeight)))
+  r.setPixelRatio(driving ? Math.min(devicePixelRatio,1) :
+    Math.min(Math.max(devicePixelRatio,1.45), 1.8, scale))
   r.setSize(innerWidth, innerHeight)
   let presenting = document.body.classList.contains('tour'),
     small = innerWidth <= 800 && (innerHeight > 520 || innerHeight > innerWidth),
@@ -159,6 +139,7 @@ function view(k) {
   }
   if (selected) clearComponent()
   kview = k
+  rearTestPanel()
   probePoint()
   if (driving || !elevations.includes(k)) $('measure').classList.remove('on')
   const drawing = $('measure').classList.contains('on')
@@ -412,11 +393,13 @@ $('component').onchange = () => {
   $('views').firstChild.click()
   if (!key) return
   selected = $('component').value = key
+  rearTestPanel()
   for (const k in controls) {
     controls[k].classList.remove('on')
     state[k] = false
     J[k].rotation.set(0, 0, 0)
   }
+  poseLids()
   $('windows').classList.remove('on')
   $('windows').textContent = 'Front windows ↓'
   windowDrop = 0.01
@@ -496,6 +479,12 @@ buttons(
   },
   false,
 )
+controls['Fuel flap'] = $('fuelFlap')
+$('fuelFlap').onclick = () => {
+  if (cut.visible) $('views').firstChild.click()
+  if (cam === plan) probePoint()
+  state['Fuel flap'] = $('fuelFlap').classList.toggle('on')
+}
 buttons('light', ['Softbox', 'Sunset', 'Night'], (k) => {
   light = k
   env.set(k, false)
@@ -531,7 +520,7 @@ custom.oninput = () => {
 }
 $('finish').onclick = (e) => {
   const matte = e.target.classList.toggle('on')
-  paint.roughness = matte ? 0.845 : 0.248
+  paint.roughness = matte ? 0.845 : 0.19
   paint.clearcoat = matte ? 0.04 : 0.68
   paint.clearcoatRoughness = matte ? 0.75 : 0.139
 }
@@ -539,6 +528,33 @@ $('lamps').onclick = (e) => {
   let on = e.target.classList.toggle('on')
   lamp.emissive.setHex(on ? 0xffedbe : 0)
   optical.emissive.copy(lamp.emissive).multiplyScalar(2.4)
+}
+// Each optical chamber is a separate mesh and material. Light only the
+// selected reflectors, both on the car and in the separated parts view.
+const rearSwitches = [...$('rearTests').querySelectorAll('button')]
+const rearOptics = new Map(meshes.filter(b => b.unit.startsWith('tail'))
+  .map(b => [b.originalMaterial.name, b.originalMaterial]))
+let flashEpoch = 0, lastFlash = false
+function rearTestPanel() {
+  $('rearTests').hidden = !(selected ? /^tail[LR]$/.test(selected)
+    : kview === 'Rear' || kview === 'Quarter')
+  if ($('rearTests').hidden) for (const b of rearSwitches) {
+    b.classList.remove('on')
+    b.setAttribute('aria-pressed','false')
+  }
+}
+for (const b of rearSwitches) b.onclick = () => {
+  const on = b.classList.toggle('on')
+  b.setAttribute('aria-pressed',String(on))
+  if (b.id === 'turnTest' && on) flashEpoch = performance.now()
+  dirty = true
+}
+const testing = id => $(id).classList.contains('on')
+function tailLighting(braking, reversing, blink) {
+  signal.emissive.setHex(braking ? 0xff0702 : lamp.emissive.getHex() ? 0x9b0205 : 0)
+    .multiplyScalar(braking ? 2.45 : 1.25)
+  rearOptics.get('Turn reflector').emissive.setHex(blink ? 0xff5701 : 0).multiplyScalar(2.74)
+  rearOptics.get('Reversing parabola').emissive.setHex(reversing ? 0xffe7bf : 0).multiplyScalar(2.5)
 }
 let windowDrop = 0
 $('windows').onclick = (e) => {
@@ -932,6 +948,11 @@ function frame(t) {
   last = t
   showcase(elapsed)
   let cycling = cut.visible && $('cycle').className == 'on'
+  const flash = !driving && testing('turnTest') && (t-flashEpoch+720)%720 < 360
+  if (flash !== lastFlash) {
+    lastFlash = flash
+    dirty = true
+  }
   if (cycling) cut.update(elapsed, +$('rev').value)
   if (!cycling && !dirty && (!driving || paused)) return
   dirty = false
@@ -959,9 +980,7 @@ function frame(t) {
     if (frameOnly) chassisView(true)
     telemetry()
     if (beams.visible) beams.update(v.cage)
-    signal.emissive
-      .setHex(v.braking || control.hand ? 0xff1803 : lamp.emissive.getHex() ? 0x960405 : 0)
-      .multiplyScalar(1.7)
+    tailLighting(v.braking || control.hand, v.gear < 0, false)
     $('speed').textContent = Math.round(Math.abs(v.u) * 3.6)
     $('gear').textContent = v.gear < 0 ? 'R' : v.gear
     $('rpm').textContent = Math.round(v.rpm)
@@ -975,7 +994,7 @@ function frame(t) {
     }
   } else {
     windows(elapsed)
-    signal.emissive.setHex(lamp.emissive.getHex() ? 0x960405 : 0).multiplyScalar(1.7)
+    tailLighting(testing('stopTest'), testing('backTest'), flash)
     for (let k in controls) {
       let axis = k == 'Bonnet' || k == 'Tailgate' ? 'z' : 'y',
         target = state[k]
@@ -983,9 +1002,11 @@ function frame(t) {
             ? -1.12
             : k == 'Tailgate'
               ? 1.51
-              : k.endsWith('L')
-                ? -1.06
-                : 1.06
+              : k === 'Fuel flap'
+                ? -1.23
+                : k.endsWith('L')
+                  ? -1.06
+                  : 1.06
           : 0,
         o = J[k].rotation
       if (Math.abs(target - o[axis]) > 0.002) {
@@ -1001,11 +1022,21 @@ function frame(t) {
     inside: kview === 'Driver',
     slow,
   })
-  for (let pose of supports) pose()
+  poseLids()
   runningGear(v, driving ? v.steer : (+$('steer').value * Math.PI) / 180)
   depth.uniforms.center.value = cam.position.distanceTo(c.target)
   mirrors(driving && kview === 'Driver' && !showBeams, v.clock)
   dimensions(cam, kview)
+  // Recover depth precision between adjacent flanges at showroom
+  // distance while retaining the original near plane in the cabin.
+  if (cam === perspective) {
+    const near = driving || selected ? 0.009 :
+      T.MathUtils.clamp((cam.position.length()-2.58)*0.12,0.009,0.185)
+    if (cam.near !== near) {
+      cam.near = near
+      cam.updateProjectionMatrix()
+    }
+  }
   r.render(sc, cam)
   if (!window.ready) $('load').hidden = true
   window.ready = true

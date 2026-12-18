@@ -18,6 +18,8 @@ const { pathToFileURL } = require('node:url')
         console.log(m.text().slice(0, 240))
       }
     })
+    p.setDefaultNavigationTimeout(150000)
+    p.setDefaultTimeout(75000)
     await p.goto(pathToFileURL(process.cwd() + '/Studio.html').href)
     await p.waitForFunction(() => window.ready, null, { timeout: 70000 })
     const click = (name) => p.getByRole('button', { name, exact: true }).click()

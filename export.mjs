@@ -1,4 +1,8 @@
-import { car, joints } from './model.mjs'
+import { car, joints, paint } from './model.mjs'
+import { poseBonnetStay } from './bonnet.mjs'
+import { poseHatchStays } from './hatch-stays.mjs'
+import { paintAtlas, localCoordinates } from './paint-uv.mjs'
+import { classify, explosion } from './parts.js'
 import * as T from 'three'
 import fs from 'node:fs'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
@@ -11,8 +15,20 @@ globalThis.FileReader = class {
 car.updateMatrixWorld()
 const ao = fs.readFileSync('shade.bin')
 let offset = 0
+const source = new WeakMap()
+const rig = { units: 'metres', up: 'Y', forward: '-X', pivots: {}, parts: {}, materials: {} }
+rig.linkages = { bonnetStayTurn: joints['Bonnet stay'].userData.lock }
+for (const [key, node] of Object.entries(joints)) {
+  rig.pivots[key] = { at: node.getWorldPosition(new T.Vector3()).toArray(),
+    q: node.getWorldQuaternion(new T.Quaternion()).toArray() }
+}
 car.traverse((o) => {
   if (!o.isMesh) return
+  let joint = null
+  for(let g=o.parent;g && g!==car;g=g.parent) if(joints[g.name]===g) joint=g.name
+  const [unit,layer] = classify(o)
+  const shift = explosion({unit,layer}).map(n=>n/1000)
+  source.set(o,{label:o.name,joint,unit,layer,shift})
   let a = new Uint8Array(o.geometry.attributes.position.count * 3)
   for (let i = 0; i < a.length; i += 3) a[i] = a[i + 1] = a[i + 2] = ao[offset++]
   o.geometry.setAttribute('color', new T.BufferAttribute(a, 3, true))
@@ -93,7 +109,7 @@ function groupFor(name) {
   if (name.startsWith('Electrical')) return electrical
   if (name.startsWith('HVAC')) return hvac
   if (/^(Fuel delivery|Exhaust system)/.test(name)) return fuel
-  if (/^(Front |Rear )[LR]$|^Bonnet$|^Tailgate$/.test(name)) return doors
+  if (/^(Front |Rear )[LR]$|^Bonnet( stay)?$|^Hatch stay |^Tailgate$|^Fuel flap$/.test(name)) return doors
   if (/^(Steer |Axle |Suspension |Structure )/.test(name)) return rolling
   if (/^(Steering|Instrument panel|Speedometer)$/.test(name)) return cabin
   if (/^(Headlamp|Combination|Tail lamp|Repeater)/.test(name)) return lights
@@ -235,13 +251,16 @@ for (let item of root) {
   item.name = aliases.get(item.name) || item.name
   for (let part of item.children.slice()) {
     if (!part.isMesh) continue
-    let name = subgroup(item, part.name)
+    const layer = part.userData.lampLayer
+    let name = layer && layer !== 'body'
+      ? ({glass: 'Lens', optics: 'Optics', housing: 'Housing and fittings'})[layer]
+      : subgroup(item, part.name)
     if (name) folder(item, item.name + ' ' + name).add(part)
   }
 }
 // Give each leaf a stable, unique component name, independent of unrelated
 // meshes being added elsewhere. A slash on a tyre is a moulded glyph.
-const serial = new Map(),
+const serial = new Map(), leafNames = new Set(),
   objGroups = new Map()
 car.traverse((o) => {
   if (!o.isMesh) return
@@ -252,13 +271,23 @@ car.traverse((o) => {
   const base = clean(family + ' ' + n),
     number = (serial.get(base) || 0) + 1
   serial.set(base, number)
-  o.name = base + '_' + String(number).padStart(2, '0')
+  // Keep serials at the end of Blender's 63-byte object names.
+  const short = base.length>58 ? base.slice(0,26)+'_'+base.slice(-31) : base
+  let ordinal = number
+  do { o.name=short+'_'+String(ordinal++).padStart(2,'0') } while(leafNames.has(o.name))
+  leafNames.add(o.name)
   const groups = []
   for (let g = o.parent; g && g != car; g = g.parent) groups.unshift(clean(g.name))
   objGroups.set(o, groups.join('__'))
+  const m=o.material
+  rig.parts[o.name]={...source.get(o),path:groups,material:m.name}
+  rig.materials[m.name]={color:m.color.toArray(),metal:m.metalness,rough:m.roughness,opacity:m.opacity,coat:m.clearcoat||0,coatRough:m.clearcoatRoughness||0}
 })
 car.updateMatrixWorld(true)
 console.log('Collections', collections.join(', '))
+fs.writeFileSync('Type3-Assembly.json',JSON.stringify(rig,null,1)+'\n')
+paintAtlas(car, paint)
+localCoordinates(car, paint)
 
 const cadFile = fs.openSync('Type3-mm.obj', 'w')
 fs.writeSync(
@@ -271,6 +300,7 @@ let file = fs.openSync('Type3.obj', 'w'),
   q = 0,
   t = 0,
   i = 1,
+  texID = 1,
   normalID = 1,
   bounds = new T.Box3()
 fs.writeSync(
@@ -288,6 +318,8 @@ car.traverse((o) => {
     vec = new T.Vector3(),
     map = new Map(),
     ids = [],
+    textures = [],
+    texMap = new Map(),
     normals = [],
     normalMap = new Map(),
     normalMatrix = new T.Matrix3().getNormalMatrix(o.matrixWorld)
@@ -321,6 +353,19 @@ car.traverse((o) => {
     }
     normals.push(normalMap.get(key))
   }
+  // Wavefront UVs have bottom-left origin. Use independent indices so
+  // seam duplicates in the render buffers don't split the editable mesh.
+  const uv=g.attributes.uv
+  for (let j=0;j<a.count;j++) {
+    const u=uv.getX(j),v=1-uv.getY(j)
+    if(!Number.isFinite(u+v))throw Error('Invalid UV on '+o.name)
+    const key=u.toFixed(8)+' '+v.toFixed(8)
+    if(!texMap.has(key)){
+      texMap.set(key,texID++)
+      out.push('vt '+key)
+    }
+    textures.push(texMap.get(key))
+  }
   for (let j = 0; j < index.length;) {
     let quad =
       g.userData.quad || g.type == 'TubeGeometry' || g.type == 'BoxGeometry' || g.type == 'RoundedBoxGeometry'
@@ -336,7 +381,7 @@ car.traverse((o) => {
         position = ids[corner]
       if (!seen.has(position)) {
         seen.add(position)
-        vertices.push(position + '//' + normals[corner])
+        vertices.push(position + '/' + textures[corner] + '/' + normals[corner])
       }
     }
     if (vertices.length >= 3) {
@@ -366,6 +411,13 @@ fs.writeFileSync(
         m.name.replaceAll(' ', '_') +
         '\nKd ' +
         m.color.clone().convertLinearToSRGB().toArray().join(' ') +
+        '\nKs ' +
+        m.color.toArray().map(channel=>(.04*(1-m.metalness)+channel*m.metalness).toFixed(5)).join(' ') +
+        '\nNs ' + Math.min(1000,Math.max(1,2/Math.max(.0001,m.roughness**4)-2)).toFixed(3) +
+        '\nPr ' + m.roughness +
+        '\nPm ' + m.metalness +
+        (m.clearcoat ? '\nPc ' + m.clearcoat + '\nPcr ' + m.clearcoatRoughness : '') +
+        '\nillum ' + (m.transparent?4:2) +
         '\nd ' +
         m.opacity +
         '\n',
@@ -385,11 +437,36 @@ function cycle(name, list) {
       [...base.toArray(), ...to.toArray(), ...to.toArray(), ...base.toArray()],
     )
   })
+  // Preserve the rigid support lengths and moving sockets when a DCC
+  // or a glTF player opens a lid without the live linkage solver.
+  if(name === 'Bonnet' || name === 'Tailgate') {
+    const bonnet=name==='Bonnet'
+    const links=(bonnet ? ['Bonnet stay'] : ['Hatch stay barrel L','Hatch stay rod L',
+      'Hatch stay barrel R','Hatch stay rod R']).map(key=>({key,o:joints[key],p:[],q:[]}))
+    const t=[], count=96
+    const sample=(time,u)=>{
+      joints[name].rotation.z=u*list[0][2]
+      if(bonnet)poseBonnetStay(joints)
+      else poseHatchStays(joints)
+      t.push(time)
+      for(const {o,p,q} of links) {
+        p.push(...o.position.toArray())
+        q.push(...o.quaternion.toArray())
+      }
+    }
+    for(let i=0;i<=count;i++)sample(1.05*i/count,i/count)
+    for(let i=0;i<=count;i++)sample(2.35+1.05*i/count,1-i/count)
+    for(const {o,key,p,q} of links){
+      tracks.push(new T.QuaternionKeyframeTrack(o.uuid+'.quaternion',t,q))
+      if(!key.includes(' rod ')) tracks.push(new T.VectorKeyframeTrack(o.uuid+'.position',t,p))
+    }
+  }
   clips.push(new T.AnimationClip(name, -1, tracks))
 }
 for (let k of ['Front L', 'Front R', 'Rear L', 'Rear R'])
   cycle(k, [[k, [0, 1, 0], k.endsWith('L') ? -1.06 : 1.06]])
 for (let k of ['Bonnet', 'Tailgate']) cycle(k, [[k, [0, 0, 1], k == 'Bonnet' ? -1.12 : 1.51]])
+cycle('Fuel flap', [['Fuel flap', [0, 1, 0], -1.23]])
 cycle('Turn left', [
   ['Steer L', [0, 1, 0], 0.23],
   ['Steer R', [0, 1, 0], 0.204],

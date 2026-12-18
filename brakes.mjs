@@ -1,7 +1,22 @@
 // Surface dimensions from the Maruti 800 0.8 Brembo application listing:
 // https://www.bremboparts.com/europe/en/catalogue/maruti-800-0-8/000008562-1
 // Carrier castings and brackets are an illustrative fit to the model's wheels.
-export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel, graphite, seal, black }) {
+import { arcBody, turned } from './wheel-finish.mjs'
+export function buildBrakes({
+  car,
+  add,
+  mat,
+  grid,
+  box,
+  cyl,
+  path,
+  seq,
+  satin,
+  steel,
+  graphite,
+  seal,
+  black,
+}) {
   const { sin, cos, PI } = Math,
     tau = 2 * PI
   const cast = mat('Brake iron', 0x555353, 0.62, 0.52)
@@ -12,47 +27,14 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
   for (const s of [-1, 1])
     for (const fr of [true, false]) {
       const g = car.getObjectByName((fr ? 'Steer ' : 'Axle ') + (s > 0 ? 'L' : 'R'))
-      for (const o of [...g.children])
-        if (/^(Caliper|Drum|Rotor|Carrier)$/.test(o.name)) {
-          g.remove(o)
-          o.geometry.dispose()
-        }
       const { x, y, z } = g.position
       const p = (a, r, h) => [x + r * sin(a), y + r * cos(a), z + s * h]
       const local = (u, v, h) => [x + u, y + v, z + s * h]
       const bolt = (n, m, a, r, h, k, d, N = 20) => cyl(g, n, m, p(a, r, h), p(a, r, k), d, N)
-      // Revolve a closed section. Both seams are coincident, so this geometry is
-      // already volumetric and must not pass through the sheet thickness routine.
-      function turn(n, m, section, N = 88) {
-        const pts = section.concat([section[0]]),
-          k = Math.floor(section.length / 2)
-        const signed = section.reduce((v, [r, h], i) => v + r * pts[i + 1][1] - h * pts[i + 1][0], 0)
-        const dh = pts[k + 1][1] - pts[k][1],
-          dr = pts[k + 1][0] - pts[k][0]
-        const out = grid(
-          g,
-          n,
-          m,
-          N,
-          section.length,
-          (u, v) => {
-            const [r, h] = pts[Math.round(v * section.length)]
-            return p(tau * u, r, h)
-          },
-          [0, -dh * signed, -s * dr * signed],
-        )
-        const geo = out.geometry
-        geo.userData.closed = true
-        const A = geo.attributes.normal
-        for (let i = 0; i < pts.length; i++) {
-          const a = i * (N + 1),
-            b = a + N
-          const dy = A.getY(a) + A.getY(b),
-            dz = A.getZ(a) + A.getZ(b),
-            mag = Math.hypot(dy, dz) || 1
-          for (const q of [a, b]) A.setXYZ(q, 0, dy / mag, dz / mag)
-        }
-      }
+      const turn = (n, m, section, N = 88, frame = p) => add(g, n, turned(section, N, frame), m)
+      const offset = (a, r) => (t, rad, h) => local(r * sin(a) + rad * sin(t), r * cos(a) + rad * cos(t), h)
+      const forging = (n, m, a, b, r, R, h, t, N = 15, f = 2) =>
+        add(g, n, arcBody(p, a, b, r, R, h, t, N, f), m)
       function arc(n, m, a, b, r, R, h, t, N = 24) {
         const part = grid(g, n, m, N, 3, (u, v) => p(a + (b - a) * u, r + (R - r) * v, h), [0, 0, s])
         part.geometry.userData.mm = t
@@ -62,8 +44,10 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
         'Carrier',
         cast,
         [
-          [21, -34],
-          [34, -34],
+          [21, -33.5],
+          [21.8, -34],
+          [33, -34],
+          [34, -33.8],
           [37, -31],
           [37, 29],
           [39, 31],
@@ -74,11 +58,32 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
           [61, 53],
           [38, 53],
           [35, 55],
-          [21, 55],
+          [34.3, 55],
+          [22.2, 55],
+          [21.5, 54.85],
+          [21, 54.45],
         ],
         64,
       )
-      if (fr) bolt(lead + 'spindle', satin, 0, 0, -34, 55, 21, 40)
+      if (fr) {
+        bolt(lead + 'spindle', satin, 0, 0, -34.2, 55, 21, 48)
+        bolt('Rotor nose washer', steel, 0, 0, 54.95, 57.2, 22.5, 48)
+        bolt('Rotor spindle nut', cal, 0, 0, 57.1, 68.6, 17.2, 6)
+        bolt('Rotor stub end', cast, 0, 0, 68.5, 73.2, 10.7, 24)
+        turn(
+          'Rotor spindle retainer',
+          satin,
+          [
+            [10.4, 68],
+            [13.5, 68],
+            [13.4, 69.6],
+            [13, 70.3],
+            [10.4, 70.3],
+          ],
+          24,
+        )
+        cyl(g, 'Rotor cotter bar', steel, local(-15, 0, 71.4), local(15, 0, 71.4), 1.15, 10)
+      }
       turn(
         lead + 'hub seat',
         face,
@@ -87,13 +92,37 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
           [65, 53],
           [65, 55],
           [64, 56],
-          [35, 56],
+          [63.5, 56],
+          [36, 56],
+          [35.2, 55.65],
+          [35, 55.3],
         ],
         64,
       )
       for (let i = 0; i < 4; i++) {
         const a = (tau * i) / 4
-        bolt(lead + 'stud', steel, a, 57, fr ? 1 : 20, 62, 5.5, 12)
+        const h = fr ? 1 : 20
+        turn(
+          lead + 'stud',
+          steel,
+          [
+            [0, h],
+            [5.5, h],
+            [5.5, 57.6],
+            [5.15, 58.1],
+            [5.5, 58.7],
+            [5.5, 59.3],
+            [5.15, 59.8],
+            [5.5, 60.3],
+            [5.5, 61.5],
+            [5, 61.9],
+            [4.6, 62],
+            [3.9, 62],
+            [0, 62],
+          ],
+          18,
+          offset(a, 57),
+        )
         bolt(lead + 'stud shoulder', cast, a, 57, 28, 34, 8, 12)
       }
       if (fr) {
@@ -104,10 +133,12 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
           [
             [67, -11],
             [70, -11],
+            [105.5, -11],
             [106.6, -11],
             [107.5, -10.1],
             [107.5, -1.9],
             [106.6, -1],
+            [105.5, -1],
             [70, -1],
             [67, -1],
           ],
@@ -166,23 +197,129 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
           arc('Caliper pad backing', cast, A - 0.64, A + 0.64, 68, 106, h < 0 ? -21 : 14.15, 5)
         }
         // The two arched bridges pass over the disc edge, leaving an inspection slot.
-        arc('Caliper', cal, A - 0.48, A + 0.48, 77, 118, 22, 7.8)
-        arc('Caliper carrier', cast, A - 0.73, A + 0.73, 75, 117, -26.2, 9)
+        forging('Caliper', cal, A - 0.48, A + 0.48, 77, 118, 22, 7.8)
+        forging('Caliper carrier', cast, A - 0.73, A + 0.73, 75, 117, -26.2, 9)
         for (const d of [-1, 1]) {
           const angle = A + 0.32 * d
-          arc('Caliper bridge', cal, angle - 0.15, angle + 0.15, 110, 126, 21.8, 56.2, 10)
-          arc('Caliper casting rib', cal, angle - 0.08, angle + 0.08, 85, 118, 24, 3.4, 7)
+          forging('Caliper bridge', cal, angle - 0.15, angle + 0.15, 110, 126, 21.8, 56.2, 10)
+          forging('Caliper casting rib', cal, angle - 0.08, angle + 0.08, 85, 118, 24, 3.4, 7)
           const a = A + 0.69 * d
-          arc('Caliper anchor', cast, a - 0.075, a + 0.075, 73, 116, -14, 14, 7)
-          arc('Caliper ear', cast, a - 0.065, a + 0.065, 110, 118, 14, 40, 7)
+          forging('Caliper anchor', cast, a - 0.075, a + 0.075, 73, 116, -14, 14, 7)
+          forging('Caliper ear', cast, a - 0.065, a + 0.065, 110, 118, 14, 40, 7)
           bolt('Caliper slider', steel, a, 94, -43, -24, 6.5)
           bolt('Caliper pin head', satin, a, 94, -48, -42, 8, 6)
-          for (let i = 0; i < 3; i++) bolt('Caliper boot', seal, a, 94, -41 + i * 4, -38 + i * 4, 8.5, 14)
+          // One folded sleeve over each guide pin, clamped at both ends.
+          turn(
+            'Caliper boot',
+            seal,
+            [
+              [6.2, -42],
+              [7.8, -42],
+              [8.6, -41.6],
+              [8.7, -40],
+              [7.4, -39],
+              [7.4, -38.1],
+              [8.7, -37.5],
+              [8.7, -36],
+              [7.5, -35.5],
+              [7.5, -34.8],
+              [8.5, -34],
+              [8.4, -32],
+              [6.2, -31.7],
+            ],
+            18,
+            offset(a, 94),
+          )
+          bolt('Caliper guide washer', steel, a, 94, -43.5, -41.8, 9.3, 18)
         }
-        bolt('Caliper piston housing', cal, A, 89, -55, -26, 24, 36)
+        turn(
+          'Caliper piston housing',
+          cal,
+          [
+            [0, -55],
+            [18, -55],
+            [21, -54.7],
+            [22.6, -53.3],
+            [23.6, -51.8],
+            [24, -48],
+            [24, -39],
+            [25, -36],
+            [26, -35],
+            [26, -30],
+            [0, -30],
+          ],
+          40,
+          offset(A, 89),
+        )
         bolt('Caliper piston cap', cast, A, 89, -57, -54, 17, 28)
         bolt('Caliper bleed nipple', satin, A - 0.24, 102, -50, -33, 4, 6)
-        bolt('Caliper dust cap', seal, A - 0.24, 102, -54, -49, 4.4, 12)
+        turn(
+          'Caliper dust cap',
+          seal,
+          [
+            [0, -55.3],
+            [3.5, -55.2],
+            [4.5, -54.4],
+            [4.8, -50],
+            [5.1, -49.7],
+            [5, -48.8],
+            [4.6, -48.2],
+            [0, -48.2],
+          ],
+          16,
+          offset(A - 0.24, 102),
+        )
+        path(
+          g,
+          'Caliper bleeder tether',
+          seal,
+          [
+            p(A - 0.24, 98, -50),
+            p(A - 0.29, 94, -53),
+            p(A - 0.34, 94, -48),
+            p(A - 0.29, 98, -42),
+            p(A - 0.24, 99, -42),
+          ],
+          0.88,
+          false,
+          true,
+        )
+        bolt('Caliper hose boss', cal, A + 0.2, 83, -53, -32, 9.5, 20)
+        bolt('Caliper banjo', satin, A + 0.2, 83, -61, -52, 9, 24)
+        bolt('Caliper union hex', steel, A + 0.2, 83, -66, -60, 7.8, 6)
+        path(
+          g,
+          'Caliper feed elbow',
+          satin,
+          [
+            p(A + 0.2, 83, -56),
+            p(A + 0.31, 83, -56),
+            p(A + 0.48, 77, -58),
+            p(A + 0.52, 70, -61),
+            p(A + 0.52, 59, -66),
+          ],
+          3.1,
+          false,
+          true,
+        )
+        cyl(g, 'Caliper pipe union', steel, p(A + 0.52, 63, -64), p(A + 0.52, 56, -67), 5.7, 6)
+        path(
+          g,
+          'Caliper flex hose',
+          seal,
+          [
+            p(A + 0.52, 57, -66),
+            local(48, -17, -74),
+            local(51, 5, -88),
+            local(60, 28, -107),
+            local(55, 40, -119),
+            local(35, 44, -123),
+          ],
+          4.4,
+          false,
+          true,
+        )
+        cyl(g, 'Caliper hose ferrule', satin, local(28, 44, -124), local(43, 44, -121.5), 6.4, 18)
         path(
           g,
           'Caliper pad clip',
@@ -228,6 +365,20 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
           ],
           72,
         )
+        for (const h of [-17, -9, -1])
+          turn(
+            'Drum casting rib',
+            cast,
+            [
+              [96.7, h - 1.9],
+              [98.5, h - 1.4],
+              [99.4, h - 0.7],
+              [99.4, h + 0.7],
+              [98.5, h + 1.4],
+              [96.7, h + 1.9],
+            ],
+            72,
+          )
         turn('Drum friction track', face, [
           [89.95, -29],
           [90.15, -29],
@@ -243,12 +394,42 @@ export function buildBrakes({ car, mat, grid, box, cyl, path, seq, satin, steel,
           [100, -30],
           [39, -30],
         ])
+        // Deep-drawn backplate ribs, shoe retainers and cylinder hardware.
+        // These stay with the axle when the drum rotates.
+        for (const r of [55, 92])
+          turn(
+            'Drum fixed press rib',
+            graphite,
+            [
+              [r - 3, -31.8],
+              [r - 2.2, -33],
+              [r - 1, -34],
+              [r + 1, -34],
+              [r + 2.2, -33],
+              [r + 3, -31.8],
+            ],
+            72,
+          )
+        for (let i = 0; i < 4; i++) {
+          const a = PI / 4 + (i * PI) / 2
+          bolt('Drum fixed plate washer', cast, a, 47.5, -34.8, -31.7, 6.5, 16)
+          bolt('Drum fixed plate fixing', satin, a, 47.5, -39.5, -34.5, 5.1, 6)
+        }
+        box(g, 'Drum fixed cylinder saddle', cast, local(0, 73, -28), [44, 21, 19], 4)
+        for (const j of [-1, 1])
+          cyl(g, 'Drum fixed cylinder bolt', satin, local(j * 16, 73, -42), local(j * 16, 73, -36), 5, 6)
+        bolt('Drum fixed inlet', steel, 0, 73, -44, -37, 6.5, 6)
+        bolt('Drum fixed bleeder', satin, 0.09, 78, -48, -36, 3.7, 6)
+        bolt('Drum fixed bleed cover', seal, 0.09, 78, -51, -46, 4.3, 14)
+        box(g, 'Drum fixed inspection lip', cast, local(0, -72, -33), [27, 14, 3], 1.4)
+        box(g, 'Drum fixed inspection bung', seal, local(0, -72, -35), [23, 11, 4], 1.8)
         for (let d of [-1, 1]) {
           const a = (d * PI) / 2
           arc('Drum fixed shoe', lining, a - 1.13, a + 1.13, 84, 89.6, 5.5, 31, 36)
           arc('Drum fixed shoe table', satin, a - 1.19, a + 1.19, 81, 84, 5.5, 31, 36)
-          arc('Drum fixed shoe web', cal, a - 1.22, a + 1.22, 61, 82, -8, 4, 36)
-          bolt('Drum fixed retaining pin', steel, a, 71, -33, 1, 3)
+          forging('Drum fixed shoe web', cal, a - 1.22, a + 1.22, 61, 82, -8, 4, 32, 0.92)
+          bolt('Drum fixed retaining pin', steel, a, 71, -36, 1, 3)
+          bolt('Drum fixed shoe anchor', cast, a, 71, -35.4, -31.7, 6.6, 16)
           bolt('Drum fixed shoe cup', cast, a, 71, -5, 1, 8)
           const h = d * 61
           path(
